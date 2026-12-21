@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跨境电商视觉设计作品集 | Cross-Border E-Commerce Design Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+            --tag-bg: rgba(56, 189, 248, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding-bottom: 60px; }
+        
+        header { background: var(--card-bg); border-bottom: 1px solid var(--border); padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        .logo h1 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+        .logo p { font-size: 0.8rem; color: var(--text-sub); }
+        
+        .platform-tabs { display: flex; gap: 10px; background: rgba(15, 23, 42, 0.6); padding: 6px; border-radius: 30px; border: 1px solid var(--border); }
+        .tab-btn { background: transparent; border: none; color: var(--text-sub); padding: 6px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.3s; }
+        .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #0f172a; }
+
+        .container { max-width: 1280px; margin: 30px auto; padding: 0 20px; }
+        
+        .control-panel { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; background: var(--card-bg); padding: 16px 24px; border-radius: 12px; border: 1px solid var(--border); }
+        .product-select { background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; outline: none; }
+        .view-modes { display: flex; gap: 10px; }
+        .mode-btn { background: var(--bg-color); border: 1px solid var(--border); color: var(--text-sub); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+        .mode-btn.active { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); }
+
+        .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); padding: 30px; margin-bottom: 40px; }
+        @media(max-width: 900px) { .product-layout { grid-template-columns: 1fr; } }
+
+        /* Gallery Section */
+        .gallery-container { display: flex; gap: 16px; }
+        .thumbs-list { display: flex; flex-direction: column; gap: 10px; max-height: 450px; overflow-y: auto; }
+        .thumb-item { width: 70px; height: 70px; border-radius: 8px; border: 2px solid var(--border); overflow: pointer; cursor: pointer; position: relative; flex-shrink: 0; }
+        .thumb-item.active { border-color: var(--accent); }
+        .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .main-stage { flex-grow: 1; position: relative; border-radius: 12px; overflow: hidden; background: #fff; height: 450px; display: flex; align-items: center; justify-content: center; }
+        .main-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .image-tag-badge { position: absolute; bottom: 12px; left: 12px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; backdrop-filter: blur(4px); }
+
+        /* Meta Info Section */
+        .meta-info h2 { font-size: 1.5rem; margin-bottom: 12px; }
+        .meta-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .tag { background: var(--tag-bg); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(56,189,248,0.2); }
+        .meta-desc { color: var(--text-sub); font-size: 0.9rem; margin-bottom: 20px; }
+        .caption-box { background: rgba(15,23,42,0.5); border-left: 3px solid var(--accent); padding: 12px; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: var(--text-sub); }
+
+        /* Rich Content Section */
+        .rich-section { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); padding: 30px; }
+        .rich-header { font-size: 1.2rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        
+        .modules-wrapper { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        .modules-wrapper.mobile-view { width: 380px; margin: 0 auto; border: 12px solid #334155; border-radius: 36px; padding: 10px; background: #000; }
+        .module-card { width: 100%; background: #fff; border-radius: 8px; overflow: hidden; position: relative; }
+        .module-card img { width: 100%; display: block; object-fit: cover; }
+        .module-info { padding: 10px 15px; background: #1e293b; color: var(--text-sub); font-size: 0.8rem; display: flex; justify-content: space-between; }
+        
+        .designer-spec { display: none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.8); color: var(--accent); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; border: 1px dashed var(--accent); }
+        .show-spec .designer-spec { display: block; }
+
+        .loading { text-align: center; padding: 50px; color: var(--text-sub); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Cross-Border UI/UX Portfolio</h1>
+            <p>Amazon & Walmart & Wayfair & eBay Design Showcase</p>
+        </div>
+        <div class="platform-tabs" id="platformTabs">
+            <button class="tab-btn active" data-platform="all">全部平台</button>
+            <button class="tab-btn" data-platform="amazon">Amazon</button>
+            <button class="tab-btn" data-platform="walmart">Walmart</button>
+            <button class="tab-btn" data-platform="wayfair">Wayfair</button>
+            <button class="tab-btn" data-platform="ebay">eBay</button>
+        </div>
+    </header>
+
+    <div class="container" id="app">
+        <div class="loading">正在加载设计作品数据...</div>
+    </div>
+
+    <script>
+        let allProducts = [];
+        let currentPlatform = 'all';
+        let currentProductId = null;
+        let activeThumbIndex = 0;
+        let isMobileView = false;
+        let isDesignerMode = false;
+
+        async function init() {
+            try {
+                const response = await fetch('./products.json');
+                allProducts = await response.json();
+                if (allProducts.length > 0) {
+                    currentProductId = allProducts[0].id;
+                }
+                render();
+            } catch (e) {
+                document.getElementById('app').innerHTML = `<div class="loading">数据加载失败，请检查 products.json 格式是否正确。</div>`;
+            }
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            const filteredProducts = currentPlatform === 'all' 
+                ? allProducts 
+                : allProducts.filter(p => p.platform === currentPlatform);
+
+            if (filteredProducts.length === 0) {
+                app.innerHTML = `<div class="loading">该平台暂无上架的设计作品。</div>`;
+                return;
+            }
+
+            const currentProduct = filteredProducts.find(p => p.id === currentProductId) || filteredProducts[0];
+            currentProductId = currentProduct.id;
+
+            const currentGalleryItem = currentProduct.gallery[activeThumbIndex] || currentProduct.gallery[0];
+
+            let html = `
+                <div class="control-panel">
+                    <div>
+                        <label style="font-size: 0.85rem; color: var(--text-sub); margin-right: 10px;">选择作品:</label>
+                        <select class="product-select" id="productSelect" onchange="handleProductChange(this.value)">
+                            ${filteredProducts.map(p => `<option value="${p.id}" ${p.id === currentProductId ? 'selected' : ''}>[${p.platform.toUpperCase()}] ${p.title}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="view-modes">
+                        <button class="mode-btn ${isMobileView ? 'active' : ''}" onclick="toggleMobileView()">📱 手机仿真视图</button>
+                        <button class="mode-btn ${isDesignerMode ? 'active' : ''}" onclick="toggleDesignerMode()">📐 设计师标注模式</button>
+                    </div>
+                </div>
+
+                <div class="product-layout">
+                    <div class="gallery-container">
+                        <div class="thumbs-list">
+                            ${currentProduct.gallery.map((item, idx) => `
+                                <div class="thumb-item ${idx === activeThumbIndex ? 'active' : ''}" onclick="switchThumb(${idx})">
+                                    <img src="${item.url}" alt="thumb">
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="main-stage">
+                            <img src="${currentGalleryItem.url}" alt="Main Image">
+                            <div class="image-tag-badge">${currentGalleryItem.tag}</div>
+                        </div>
+                    </div>
+
+                    <div class="meta-info">
+                        <h2>${currentProduct.title}</h2>
+                        <div class="meta-tags">
+                            <span class="tag">平台: ${currentProduct.platform.toUpperCase()}</span>
+                            <span class="tag">类目: ${currentProduct.category}</span>
+                            ${currentProduct.tools.map(t => `<span class="tag" style="background:rgba(16,185,129,0.1); color:#34d399; border-color:rgba(16,185,129,0.2);">${t}</span>`).join('')}
+                        </div>
+                        <p class="meta-desc"><strong>设计解析：</strong>${currentProduct.designHighlights}</p>
+                        <div class="caption-box">
+                            <strong>当前视角说明：</strong>${currentGalleryItem.caption || '暂无详细注解'}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rich-section">
+                    <div class="rich-header">
+                        <span>详情页 / A+ 模块化全景流</span>
+                        <span style="font-size: 0.8rem; color: var(--text-sub);">Type: ${currentProduct.richContent.type}</span>
+                    </div>
+                    <div class="modules-wrapper ${isMobileView ? 'mobile-view' : ''} ${isDesignerMode ? 'show-spec' : ''}">
+                        ${currentProduct.richContent.modules.map(mod => `
+                            <div class="module-card">
+                                <span class="designer-spec">规范尺寸: ${mod.specSize || '标准流'}</span>
+                                <img src="${isMobileView && mod.mobileImageUrl ? mod.mobileImageUrl : mod.imageUrl}" alt="A+ Module">
+                                <div class="module-info">
+                                    <span>${mod.title}</span>
+                                    <span>${mod.specSize || ''}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            app.innerHTML = html;
+        }
+
+        function handleProductChange(id) {
+            currentProductId = id;
+            activeThumbIndex = 0;
+            render();
+        }
+
+        function switchThumb(idx) {
+            activeThumbIndex = idx;
+            render();
+        }
+
+        function toggleMobileView() {
+            isMobileView = !isMobileView;
+            render();
+        }
+
+        function toggleDesignerMode() {
+            isDesignerMode = !isDesignerMode;
+            render();
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentPlatform = e.target.getAttribute('data-platform');
+                activeThumbIndex = 0;
+                render();
+            });
+        });
+
+        init();
+    </script>
+</body>
+</html>
