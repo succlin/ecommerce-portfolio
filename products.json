@@ -1,32 +1,51 @@
-{
-  "id": "amz-bounce-house",
-  "platform": "amazon",
-  "title": "Children's Backyard Inflatable Bounce House with Air Blower",
-  "category": "Outdoor Play & Toys",
-  "tools": ["Blender", "KeyShot", "Photoshop"],
-  "gallery": [
-    {
-      "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
-      "tag": "首图/白底",
-      "caption": "合规纯白底，正45度主视角突出整体结构"
-    },
-    {
-      "url": "assets/products/amz-sample/main/fast-setup-blow-up-castle-blower.jpg",
-      "tag": "功能/充气泵",
-      "caption": "大功率鼓风机疾速充气演示与收纳分解"
-    },
-    {
-      "url": "assets/products/amz-sample/main/heavy-duty-pvc-bouncing-castle-slide.jpg",
-      "tag": "材质/安全",
-      "caption": "加厚夹网 PVC 耐磨防穿刺微距特写"
-    },
-    {
-      "url": "assets/products/amz-sample/main/kids-jumping-castle-water-park-playhouse.jpg",
-      "tag": "场景/水上乐园",
-      "caption": "后院水上滑梯实景渲染，突出清凉互动感"
+[
+  {
+    "id": "amz-bounce-house",
+    "platform": "amazon",
+    "title": "Children's Backyard Inflatable Bounce House with Air Blower",
+    "category": "Outdoor Play & Toys",
+    "tools": ["Blender", "KeyShot", "Photoshop"],
+    "gallery": [
+      {
+        "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "首图/白底",
+        "caption": "合规纯白底，正45度主视角突出整体结构"
+      },
+      {
+        "url": "assets/products/amz-sample/main/fast-setup-blow-up-castle-blower.jpg",
+        "tag": "功能/充气泵",
+        "caption": "大功率鼓风机疾速充气演示与收纳分解"
+      },
+      {
+        "url": "assets/products/amz-sample/main/heavy-duty-pvc-bouncing-castle-slide.jpg",
+        "tag": "材质/安全",
+        "caption": "加厚夹网 PVC 耐磨防穿刺微距特写"
+      },
+      {
+        "url": "assets/products/amz-sample/main/kids-jumping-castle-water-park-playhouse.jpg",
+        "tag": "场景/水上乐园",
+        "caption": "后院水上滑梯实景渲染，突出清凉互动感"
+      }
+    ],
+    "richContent": {
+      "type": "Amazon Standard A+",
+      "modules": [
+        {
+          "title": "后院欢乐水乐园 · 场景化多功能分区",
+          "specSize": "970 × 600 px",
+          "imageUrl": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg"
+        },
+        {
+          "title": "大功率鼓风机 · 3分钟极速澎湃充气",
+          "specSize": "970 × 600 px",
+          "imageUrl": "assets/products/amz-sample/main/fast-setup-blow-up-castle-blower.jpg"
+        },
+        {
+          "title": "加厚抗撕裂 PVC · 欧盟安全认证面料",
+          "specSize": "970 × 600 px",
+          "imageUrl": "assets/products/amz-sample/main/heavy-duty-pvc-bouncing-castle-slide.jpg"
+        }
+      ]
     }
-  ],
-  "richContent": {
-    "...": "保持原有 A+ 数据不变"
   }
-}
+]
