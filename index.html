@@ -223,12 +223,36 @@
         
         /* 左栏：1+6 竖排相册与主舞台 */
         .pdp-gallery-wrap { display: flex; gap: 16px; }
-        .pdp-thumbs-col { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; scrollbar-width: none; }
+        .pdp-thumbs-col { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+            width: 78px; 
+            min-width: 78px; 
+            flex-shrink: 0; 
+            max-height: 560px; 
+            overflow-y: auto; 
+            overflow-x: hidden; 
+            padding: 4px 6px 4px 4px; 
+            scrollbar-width: none; 
+        }
         .pdp-thumbs-col::-webkit-scrollbar { display: none; }
-        .pdp-thumb { width: 68px; height: 68px; border-radius: 6px; border: 1.5px solid var(--card-border); background: #000; cursor: pointer; overflow: hidden; opacity: 0.45; transition: all 0.2s; flex-shrink: 0; }
-        .pdp-thumb:hover { opacity: 0.85; }
-        .pdp-thumb.active { border-color: var(--amz-gold); opacity: 1; box-shadow: 0 0 10px rgba(254,189,105,0.3); }
-        .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .pdp-thumb { 
+            width: 68px; 
+            height: 68px; 
+            border-radius: 6px; 
+            border: 1.5px solid var(--card-border); 
+            background: #000; 
+            cursor: pointer; 
+            overflow: hidden; 
+            opacity: 0.55; 
+            transition: all 0.2s ease; 
+            flex-shrink: 0; 
+            box-sizing: border-box;
+        }
+        .pdp-thumb:hover { opacity: 0.9; border-color: rgba(254,189,105,0.5); }
+        .pdp-thumb.active { border-color: var(--amz-gold); opacity: 1; box-shadow: 0 0 8px rgba(254,189,105,0.35); }
+        .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
         .pdp-main-stage { 
             flex-grow: 1; 
@@ -338,11 +362,42 @@
 
         .loading { text-align: center; padding: 120px; color: var(--text-sub); font-size: 1rem; }
 
-        @media(max-width: 960px) {
-            .pdp-hero-layout { grid-template-columns: 1fr; }
-            .store-hero-banner { height: auto; min-height: 280px; }
-            .banner-title { font-size: 1.6rem; }
-            .aplus-standard-container { max-width: 100%; }
+        /* 底部定制版权徽标 (SODA-达) */
+        .site-footer {
+            margin-top: 80px;
+            padding: 40px 20px 60px 20px;
+            text-align: center;
+            position: relative;
+        }
+        .footer-divider-glow {
+            width: 240px;
+            height: 1.5px;
+            margin: 0 auto 24px auto;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), rgba(254, 189, 105, 0.6), rgba(248, 113, 113, 0.4), transparent);
+            border-radius: 2px;
+        }
+        .footer-text {
+            font-size: 0.88rem;
+            letter-spacing: 0.14em;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 500;
+        }
+        .footer-quote {
+            color: #b96b5e;
+            letter-spacing: 0.16em;
+        }
+        .footer-sep {
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.8rem;
+        }
+        .footer-copy {
+            color: #8fa0b5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            letter-spacing: 0.12em;
+        }
+    </style>
         }
     </style>
 </head>
@@ -384,6 +439,16 @@
     <main class="container" id="app">
         <div class="loading">正在加载官方旗舰店货架数据...</div>
     </main>
+
+    <!-- 底部专属版权徽标 -->
+    <footer class="site-footer">
+        <div class="footer-divider-glow"></div>
+        <div class="footer-text">
+            <span class="footer-quote">思之所向 · 行之必达</span>
+            <span class="footer-sep">|</span>
+            <span class="footer-copy">© 2026 SODA–达!</span>
+        </div>
+    </footer>
 
     <script>
         let allProducts = [];
