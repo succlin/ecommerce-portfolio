@@ -1,0 +1,76 @@
+[
+  {
+    "id": "amz-inflatable-bounce",
+    "platform": "amazon",
+    "title": "Children's Backyard Inflatable Bounce House with Air Blower",
+    "category": "Outdoor Play & Toys",
+    "year": "2026",
+    "tools": ["Blender", "KeyShot", "Photoshop"],
+    "designHighlights": "强化首图白底视觉冲击力，通过 7 张图完整讲述产品安全性、材质耐用性与全场景组装逻辑；A+ 页面采用沉浸式纵向故事流。",
+    "gallery": [
+      {
+        "url": "./assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "首图/白底",
+        "caption": "合规纯白底，正45度透视，无多余修饰，突出产品整体结构与色彩。"
+      },
+      {
+        "url": "./assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "核心卖点",
+        "caption": "多层加厚 420D 尼龙牛津布材质特写，突出耐穿刺与抗撕裂性能。"
+      },
+      {
+        "url": "./assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "场景氛围",
+        "caption": "阳光草坪实景渲染，向买家传递欢乐、安全的家庭户外使用体验。"
+      },
+      {
+        "url": "./assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "尺寸标注",
+        "caption": "直观的 3D 空间尺寸与高度标线，避免买家因尺寸不符产生退货。"
+      }
+    ],
+    "richContent": {
+      "type": "aplus",
+      "modules": [
+        {
+          "title": "Brand Story - 品牌初心与安全承诺",
+          "imageUrl": "./assets/products/amz-sample/aplus/backyard-inflatable-bounce-house-lawn-playground.jpg",
+          "mobileImageUrl": "./assets/products/amz-sample/aplus/backyard-inflatable-bounce-house-lawn-playground.jpg",
+          "specSize": "970 x 600 px"
+        },
+        {
+          "title": "全方位安全防护网与锚固桩设计",
+          "imageUrl": "./assets/products/amz-sample/aplus/backyard-inflatable-bounce-house-lawn-playground.jpg",
+          "mobileImageUrl": "./assets/products/amz-sample/aplus/backyard-inflatable-bounce-house-lawn-playground.jpg",
+          "specSize": "970 x 600 px"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ebay-outdoor-tool",
+    "platform": "ebay",
+    "title": "Professional Heavy-Duty Multi-Function Camping Tool Set",
+    "category": "Outdoor & Survival",
+    "year": "2026",
+    "tools": ["Cinema 4D", "Photoshop"],
+    "designHighlights": "针对 eBay 平台独立站长图模板设计，排版紧凑、重点突出，最大化提升转化率。",
+    "gallery": [
+      {
+        "url": "./assets/products/ebay-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "主图展示",
+        "caption": "多功能组合工具全套展示，金属拉丝质感高光处理。"
+      }
+    ],
+    "richContent": {
+      "type": "long-scroll",
+      "modules": [
+        {
+          "title": "eBay 独立品牌定制长图模块",
+          "imageUrl": "./assets/products/ebay-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+          "specSize": "1200 x 2500 px"
+        }
+      ]
+    }
+  }
+]
