@@ -15,59 +15,222 @@
             --tag-bg: rgba(56, 189, 248, 0.1);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding-bottom: 60px; }
         
-        header { background: var(--card-bg); border-bottom: 1px solid var(--border); padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        /* 核心防爆锁：严防任何超大分辨率原图溢出容器 */
+        img { max-width: 100%; height: auto; display: block; }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            padding-bottom: 80px; 
+            overflow-x: hidden;
+        }
+        
+        /* 顶部导航栏 */
+        header { 
+            background: var(--card-bg); 
+            border-bottom: 1px solid var(--border); 
+            padding: 18px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            backdrop-filter: blur(8px); 
+        }
         .logo h1 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
         .logo p { font-size: 0.8rem; color: var(--text-sub); }
         
-        .platform-tabs { display: flex; gap: 10px; background: rgba(15, 23, 42, 0.6); padding: 6px; border-radius: 30px; border: 1px solid var(--border); }
-        .tab-btn { background: transparent; border: none; color: var(--text-sub); padding: 6px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.3s; }
+        .platform-tabs { display: flex; gap: 8px; background: rgba(15, 23, 42, 0.6); padding: 5px; border-radius: 30px; border: 1px solid var(--border); }
+        .tab-btn { background: transparent; border: none; color: var(--text-sub); padding: 6px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.25s ease; }
         .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #0f172a; }
 
-        .container { max-width: 1280px; margin: 30px auto; padding: 0 20px; }
+        .container { max-width: 1240px; margin: 24px auto; padding: 0 24px; }
         
-        .control-panel { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; background: var(--card-bg); padding: 16px 24px; border-radius: 12px; border: 1px solid var(--border); }
-        .product-select { background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; outline: none; }
+        /* 控制操作条 */
+        .control-panel { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 24px; 
+            background: var(--card-bg); 
+            padding: 14px 20px; 
+            border-radius: 12px; 
+            border: 1px solid var(--border); 
+        }
+        .product-select { 
+            background: var(--bg-color); 
+            color: var(--text-main); 
+            border: 1px solid var(--border); 
+            padding: 8px 14px; 
+            border-radius: 8px; 
+            font-size: 0.88rem; 
+            outline: none; 
+            cursor: pointer;
+            max-width: 520px;
+        }
         .view-modes { display: flex; gap: 10px; }
-        .mode-btn { background: var(--bg-color); border: 1px solid var(--border); color: var(--text-sub); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
-        .mode-btn.active { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); }
+        .mode-btn { background: var(--bg-color); border: 1px solid var(--border); color: var(--text-sub); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
+        .mode-btn.active { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); font-weight: 600; }
 
-        .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); padding: 30px; margin-bottom: 40px; }
-        @media(max-width: 900px) { .product-layout { grid-template-columns: 1fr; } }
-
-        /* Gallery Section */
-        .gallery-container { display: flex; gap: 16px; }
-        .thumbs-list { display: flex; flex-direction: column; gap: 10px; max-height: 450px; overflow-y: auto; }
-        .thumb-item { width: 70px; height: 70px; border-radius: 8px; border: 2px solid var(--border); overflow: pointer; cursor: pointer; position: relative; flex-shrink: 0; }
-        .thumb-item.active { border-color: var(--accent); }
-        .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
-        
-        .main-stage { flex-grow: 1; position: relative; border-radius: 12px; overflow: hidden; background: #fff; height: 450px; display: flex; align-items: center; justify-content: center; }
-        .main-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
-        .image-tag-badge { position: absolute; bottom: 12px; left: 12px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; backdrop-filter: blur(4px); }
-
-        /* Meta Info Section */
-        .meta-info h2 { font-size: 1.5rem; margin-bottom: 12px; }
-        .meta-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        /* 居中巨幕展厅流 (Cinema Stage) */
+        .showcase-stage-card { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            border: 1px solid var(--border); 
+            padding: 28px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+        }
+        .stage-hud { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 12px; 
+            margin-bottom: 20px; 
+            padding-bottom: 16px; 
+            border-bottom: 1px solid rgba(255,255,255,0.06); 
+        }
+        .stage-title-wrap h2 { font-size: 1.35rem; font-weight: 700; color: var(--text-main); }
+        .stage-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .tag { background: var(--tag-bg); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(56,189,248,0.2); }
-        .meta-desc { color: var(--text-sub); font-size: 0.9rem; margin-bottom: 20px; }
-        .caption-box { background: rgba(15,23,42,0.5); border-left: 3px solid var(--accent); padding: 12px; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: var(--text-sub); }
+        .tag-tool { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
 
-        /* Rich Content Section */
-        .rich-section { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); padding: 30px; }
-        .rich-header { font-size: 1.2rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        /* 剧场主图视窗：定高限宽，绝对居中截断 */
+        .cinema-viewport { 
+            width: 100%; 
+            height: 520px; 
+            max-height: 520px;
+            background: radial-gradient(circle at center, #1e293b 0%, #0b1120 100%); 
+            border-radius: 14px; 
+            border: 1px solid rgba(255,255,255,0.06); 
+            position: relative; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow: hidden; 
+        }
+        .cinema-viewport img { 
+            max-width: 94%; 
+            max-height: 94%; 
+            width: auto;
+            height: auto;
+            object-fit: contain; 
+            filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45)); 
+            transition: transform 0.3s ease; 
+        }
+        .cinema-viewport:hover img { transform: scale(1.015); }
         
-        .modules-wrapper { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        /* 视窗毛玻璃焦点浮层 */
+        .stage-frosted-badge { 
+            position: absolute; 
+            bottom: 16px; 
+            left: 16px; 
+            background: rgba(15, 23, 42, 0.78); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255,255,255,0.12); 
+            padding: 8px 16px; 
+            border-radius: 8px; 
+            font-size: 0.8rem; 
+            color: #e2e8f0; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        .stage-frosted-badge strong { color: var(--accent); }
+
+        /* 底部胶卷画廊 (Filmstrip) */
+        .filmstrip-row { 
+            display: flex; 
+            gap: 14px; 
+            justify-content: center; 
+            align-items: center; 
+            padding-top: 22px; 
+            overflow-x: auto; 
+            scrollbar-width: thin; 
+        }
+        .filmstrip-thumb { 
+            width: 76px; 
+            height: 76px; 
+            border-radius: 10px; 
+            border: 2px solid var(--border); 
+            overflow: hidden; 
+            cursor: pointer; 
+            position: relative; 
+            flex-shrink: 0; 
+            background: #000; 
+            opacity: 0.55; 
+            transition: all 0.25s ease; 
+        }
+        .filmstrip-thumb:hover { 
+            opacity: 0.85; 
+            border-color: rgba(56,189,248,0.5); 
+            transform: translateY(-2px); 
+        }
+        .filmstrip-thumb.active { 
+            opacity: 1; 
+            border-color: var(--accent); 
+            transform: translateY(-3px); 
+            box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35); 
+        }
+        .filmstrip-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* 引导下滚流分割线 */
+        .stream-divider { 
+            text-align: center; 
+            margin: 36px 0 28px 0; 
+            color: var(--text-sub); 
+            font-size: 0.75rem; 
+            letter-spacing: 0.12em; 
+            text-transform: uppercase; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 14px; 
+            opacity: 0.65; 
+        }
+        .stream-divider::before, .stream-divider::after { content: ''; width: 80px; height: 1px; background: var(--border); }
+
+        /* Rich Content Section (A+ 模块化全景流) */
+        .rich-section { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            border: 1px solid var(--border); 
+            padding: 30px; 
+        }
+        .rich-header { 
+            font-size: 1.15rem; 
+            font-weight: 700;
+            margin-bottom: 24px; 
+            padding-bottom: 12px; 
+            border-bottom: 1px solid var(--border); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .modules-wrapper { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; }
         .modules-wrapper.mobile-view { width: 380px; margin: 0 auto; border: 12px solid #334155; border-radius: 36px; padding: 10px; background: #000; }
-        .module-card { width: 100%; background: #fff; border-radius: 8px; overflow: hidden; position: relative; }
+        .module-card { width: 100%; background: #000; border-radius: 10px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.05); }
         .module-card img { width: 100%; display: block; object-fit: cover; }
-        .module-info { padding: 10px 15px; background: #1e293b; color: var(--text-sub); font-size: 0.8rem; display: flex; justify-content: space-between; }
+        .module-info { padding: 10px 16px; background: #162032; color: var(--text-sub); font-size: 0.8rem; display: flex; justify-content: space-between; }
         
-        .designer-spec { display: none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.8); color: var(--accent); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; border: 1px dashed var(--accent); }
+        .designer-spec { display: none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.85); color: var(--accent); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; border: 1px dashed var(--accent); backdrop-filter: blur(4px); }
         .show-spec .designer-spec { display: block; }
 
-        .loading { text-align: center; padding: 50px; color: var(--text-sub); }
+        .loading { text-align: center; padding: 60px; color: var(--text-sub); font-size: 1rem; }
+        
+        @media(max-width: 768px) {
+            header { padding: 16px 20px; flex-direction: column; gap: 14px; }
+            .control-panel { flex-direction: column; gap: 12px; align-items: stretch; }
+            .product-select { max-width: 100%; }
+            .cinema-viewport { height: 360px; }
+            .filmstrip-thumb { width: 60px; height: 60px; }
+        }
     </style>
 </head>
 <body>
@@ -107,7 +270,7 @@
                 }
                 render();
             } catch (e) {
-                document.getElementById('app').innerHTML = `<div class="loading">数据加载失败，请检查 products.json 格式是否正确。</div>`;
+                document.getElementById('app').innerHTML = `<div class="loading">数据加载失败，请检查 products.json 路径与格式是否正确。</div>`;
             }
         }
 
@@ -118,16 +281,19 @@
                 : allProducts.filter(p => p.platform === currentPlatform);
 
             if (filteredProducts.length === 0) {
-                app.innerHTML = `<div class="loading">该平台暂无上架的设计作品。</div>`;
+                app.innerHTML = `<div class="loading">该平台分类下暂无设计作品。</div>`;
                 return;
             }
 
             const currentProduct = filteredProducts.find(p => p.id === currentProductId) || filteredProducts[0];
             currentProductId = currentProduct.id;
 
+            // 安全防越界保护
+            if (activeThumbIndex >= currentProduct.gallery.length) {
+                activeThumbIndex = 0;
+            }
             const currentGalleryItem = currentProduct.gallery[activeThumbIndex] || currentProduct.gallery[0];
 
-            // 🟢 替换为以下新代码:
             let html = `
         <div class="control-panel">
             <div>
@@ -151,18 +317,19 @@
                 <div class="stage-tags">
                     <span class="tag">平台: ${currentProduct.platform.toUpperCase()}</span>
                     <span class="tag">类目: ${currentProduct.category}</span>
-                    ${currentProduct.tools.map(t => `<span class="tag tag-tool">${t}</span>`).join('')}
+                    ${currentProduct.tools ? currentProduct.tools.map(t => `<span class="tag tag-tool">${t}</span>`).join('') : ''}
                 </div>
             </div>
 
+            <!-- 主图舞台 -->
             <div class="cinema-viewport">
-                <img src="${currentGalleryItem.url}" alt="Hero Render">
+                <img src="${currentGalleryItem.url}" alt="${currentGalleryItem.tag || 'Hero Render'}">
                 <div class="stage-frosted-badge">
-                    <strong>🎨 视窗焦点:</strong> ${currentGalleryItem.tag} — ${currentGalleryItem.caption || '高精商业视觉呈现'}
+                    <strong>🎨 视窗焦点:</strong> ${currentGalleryItem.tag || '主视角'} — ${currentGalleryItem.caption || '高精商业视觉呈现'}
                 </div>
             </div>
 
-            <!-- 横向胶卷栏 (Filmstrip) -->
+            <!-- 底部胶卷缩略图栏 (Filmstrip) -->
             <div class="filmstrip-row">
                 ${currentProduct.gallery.map((item, idx) => `
                     <div class="filmstrip-thumb ${idx === activeThumbIndex ? 'active' : ''}" onclick="switchThumb(${idx})" title="${item.tag}">
@@ -173,26 +340,26 @@
         </div>
 
         <div class="stream-divider">
-            <span>Scroll Down to Rich Content / A+ 模块化全景流</span>
+            <span>Scroll Down · A+ 模块化全景流</span>
         </div>
 
-        <!-- 富媒体全景流 (A+ Modules) -->
+        <!-- A+ 富媒体内容流 -->
         <div class="rich-section">
             <div class="rich-header">
                 <span>详情页 / A+ 模块化全景流</span>
-                <span style="font-size: 0.8rem; color: var(--text-sub);">Format: ${currentProduct.richContent.type}</span>
+                <span style="font-size: 0.8rem; color: var(--text-sub);">Format: ${currentProduct.richContent ? currentProduct.richContent.type : 'Standard Module'}</span>
             </div>
             <div class="modules-wrapper ${isMobileView ? 'mobile-view' : ''} ${isDesignerMode ? 'show-spec' : ''}">
-                ${currentProduct.richContent.modules.map(mod => `
+                ${(currentProduct.richContent && currentProduct.richContent.modules) ? currentProduct.richContent.modules.map(mod => `
                     <div class="module-card">
                         <span class="designer-spec">规范尺寸: ${mod.specSize || '标准流'}</span>
                         <img src="${isMobileView && mod.mobileImageUrl ? mod.mobileImageUrl : mod.imageUrl}" alt="A+ Module">
                         <div class="module-info">
-                            <span>${mod.title}</span>
+                            <span>${mod.title || '模块展示'}</span>
                             <span>${mod.specSize || ''}</span>
                         </div>
                     </div>
-                `).join('')}
+                `).join('') : '<div style="color:var(--text-sub); font-size:0.85rem; padding:20px;">暂无富媒体模块</div>'}
             </div>
         </div>
             `;
