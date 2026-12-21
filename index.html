@@ -127,6 +127,7 @@
 
             const currentGalleryItem = currentProduct.gallery[activeThumbIndex] || currentProduct.gallery[0];
 
+            // 🟢 替换为以下新代码:
             let html = `
         <div class="control-panel">
             <div>
@@ -141,56 +142,59 @@
             </div>
         </div>
 
-        <div class="product-layout">
-            <div class="gallery-container">
-                <div class="thumbs-list">
-                    ${currentProduct.gallery.map((item, idx) => `
-                        <div class="thumb-item ${idx === activeThumbIndex ? 'active' : ''}" onclick="switchThumb(${idx})">
-                            <img src="${item.url}" alt="thumb">
-                        </div>
-                    `).join('')}
+        <!-- 居中巨幕展厅流 (Cinema Stage) -->
+        <div class="showcase-stage-card">
+            <div class="stage-hud">
+                <div class="stage-title-wrap">
+                    <h2>${currentProduct.title}</h2>
                 </div>
-                <div class="main-stage">
-                    <img src="${currentGalleryItem.url}" alt="Main Image">
-                    <div class="image-tag-badge">${currentGalleryItem.tag}</div>
+                <div class="stage-tags">
+                    <span class="tag">平台: ${currentProduct.platform.toUpperCase()}</span>
+                    <span class="tag">类目: ${currentProduct.category}</span>
+                    ${currentProduct.tools.map(t => `<span class="tag tag-tool">${t}</span>`).join('')}
                 </div>
             </div>
 
-            <div class="meta-info">
-                <h2>${currentProduct.title}</h2>
-                <div class="meta-tags">
-                    <span class="tag">平台: ${currentProduct.platform.toUpperCase()}</span>
-                    <span class="tag">类目: ${currentProduct.category}</span>
-                    ${currentProduct.tools.map(t => `<span class="tag" style="background:rgba(16,185,129,0.1); color:#34d399; border-color:rgba(16,185,129,0.2);">${t}</span>`).join('')}
+            <div class="cinema-viewport">
+                <img src="${currentGalleryItem.url}" alt="Hero Render">
+                <div class="stage-frosted-badge">
+                    <strong>🎨 视窗焦点:</strong> ${currentGalleryItem.tag} — ${currentGalleryItem.caption || '高精商业视觉呈现'}
                 </div>
-                <div class="caption-box" style="margin-top: 20px;">
-                    <strong>🎨 视窗焦点:</strong> ${currentGalleryItem.tag} — ${currentGalleryItem.caption || '精细化电商视觉表达'}
-                </div>
+            </div>
+
+            <!-- 横向胶卷栏 (Filmstrip) -->
+            <div class="filmstrip-row">
+                ${currentProduct.gallery.map((item, idx) => `
+                    <div class="filmstrip-thumb ${idx === activeThumbIndex ? 'active' : ''}" onclick="switchThumb(${idx})" title="${item.tag}">
+                        <img src="${item.url}" alt="thumb-${idx}">
+                    </div>
+                `).join('')}
             </div>
         </div>
 
+        <div class="stream-divider">
+            <span>Scroll Down to Rich Content / A+ 模块化全景流</span>
+        </div>
+
+        <!-- 富媒体全景流 (A+ Modules) -->
         <div class="rich-section">
             <div class="rich-header">
                 <span>详情页 / A+ 模块化全景流</span>
-                    <span style="font-size: 0.8rem; color: var(--text-sub);">Type: ${currentProduct.richContent.type}</span>
-                </div>
-                    <div class="rich-header">
-                        <span>详情页 / A+ 模块化全景流</span>
-                        <span style="font-size: 0.8rem; color: var(--text-sub);">Type: ${currentProduct.richContent.type}</span>
+                <span style="font-size: 0.8rem; color: var(--text-sub);">Format: ${currentProduct.richContent.type}</span>
+            </div>
+            <div class="modules-wrapper ${isMobileView ? 'mobile-view' : ''} ${isDesignerMode ? 'show-spec' : ''}">
+                ${currentProduct.richContent.modules.map(mod => `
+                    <div class="module-card">
+                        <span class="designer-spec">规范尺寸: ${mod.specSize || '标准流'}</span>
+                        <img src="${isMobileView && mod.mobileImageUrl ? mod.mobileImageUrl : mod.imageUrl}" alt="A+ Module">
+                        <div class="module-info">
+                            <span>${mod.title}</span>
+                            <span>${mod.specSize || ''}</span>
+                        </div>
                     </div>
-                    <div class="modules-wrapper ${isMobileView ? 'mobile-view' : ''} ${isDesignerMode ? 'show-spec' : ''}">
-                        ${currentProduct.richContent.modules.map(mod => `
-                            <div class="module-card">
-                                <span class="designer-spec">规范尺寸: ${mod.specSize || '标准流'}</span>
-                                <img src="${isMobileView && mod.mobileImageUrl ? mod.mobileImageUrl : mod.imageUrl}" alt="A+ Module">
-                                <div class="module-info">
-                                    <span>${mod.title}</span>
-                                    <span>${mod.specSize || ''}</span>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
+                `).join('')}
+            </div>
+        </div>
             `;
 
             app.innerHTML = html;
