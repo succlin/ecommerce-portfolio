@@ -3,268 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazon Inflatable Visual Portfolio | 亚马逊大型充气生态视觉作品集</title>
+    <title>Amazon Visual Portfolio | 亚马逊大型充气生态视觉作品集</title>
     <style>
         :root {
-            --bg-color: #0b1120;
-            --card-bg: #1e293b;
-            --card-sub: #162032;
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
+            --bg-color: #06080d;
+            --surface-color: rgba(255, 255, 255, 0.03);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #8492a6;
+            --text-muted: #4b5563;
             --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.25);
-            --border: #334155;
-            --tag-bg: rgba(56, 189, 248, 0.1);
+            --accent-glow: rgba(56, 189, 248, 0.3);
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
-        /* 核心防爆锁：严禁任何超大尺寸渲染图溢出视窗 */
+        /* 严防任何超高精度图溢出视窗 */
         img { max-width: 100%; height: auto; display: block; }
-        
+
         body { 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-color); 
-            color: var(--text-main); 
-            line-height: 1.6; 
-            padding-bottom: 80px; 
+            color: var(--text-primary); 
+            line-height: 1.5; 
+            padding-bottom: 120px; 
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-        
-        /* 顶部品牌导航 */
+
+        /* 顶部极简品牌条 */
         header { 
-            background: rgba(30, 41, 59, 0.95); 
-            border-bottom: 1px solid var(--border); 
-            padding: 16px 36px; 
+            background: rgba(6, 8, 13, 0.85); 
+            border-bottom: 1px solid var(--surface-border); 
+            padding: 18px 48px; 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
             position: sticky; 
             top: 0; 
             z-index: 100; 
-            backdrop-filter: blur(12px); 
+            backdrop-filter: blur(20px); 
         }
-        .logo-wrap h1 { font-size: 1.2rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
-        .logo-wrap p { font-size: 0.78rem; color: var(--text-sub); }
-        .brand-badge { background: #ff9900; color: #111; font-weight: 800; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; margin-right: 8px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-badge { background: #ff9900; color: #000; font-weight: 800; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; }
+        .brand-title { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+        .brand-sub { font-size: 0.78rem; color: var(--text-secondary); margin-left: 8px; border-left: 1px solid var(--surface-border); padding-left: 12px; }
 
-        .container { max-width: 1200px; margin: 24px auto; padding: 0 20px; }
-        
-        /* 一级：四大类目胶囊切换栏 */
-        .category-capsules { display: flex; gap: 10px; margin-bottom: 18px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-        .category-capsules::-webkit-scrollbar { display: none; }
-        .capsule-btn { 
-            background: var(--card-bg); 
-            border: 1px solid var(--border); 
-            color: var(--text-sub); 
-            padding: 8px 18px; 
-            border-radius: 24px; 
+        .container { max-width: 1140px; margin: 36px auto; padding: 0 24px; }
+
+        /* 一级：四大类目轻质胶囊 */
+        .category-rail { display: flex; gap: 10px; margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; }
+        .category-rail::-webkit-scrollbar { display: none; }
+        .cat-pill { 
+            background: transparent; 
+            border: 1px solid var(--surface-border); 
+            color: var(--text-secondary); 
+            padding: 8px 20px; 
+            border-radius: 30px; 
             cursor: pointer; 
-            font-size: 0.85rem; 
-            font-weight: 600; 
+            font-size: 0.82rem; 
+            font-weight: 500; 
             white-space: nowrap; 
             transition: all 0.25s ease; 
-            display: flex; 
-            align-items: center; 
-            gap: 6px; 
         }
-        .capsule-btn:hover { border-color: var(--accent); color: var(--text-main); }
-        .capsule-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 700; box-shadow: 0 0 16px var(--accent-glow); }
-        .capsule-count { font-size: 0.75rem; opacity: 0.8; }
+        .cat-pill:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
+        .cat-pill.active { background: #fff; color: #000; border-color: #fff; font-weight: 600; box-shadow: 0 0 20px rgba(255,255,255,0.15); }
+        .cat-count { font-size: 0.75rem; opacity: 0.7; margin-left: 4px; }
 
-        /* 二级：方式 B 结构化控制面板 */
-        .control-panel { 
+        /* 二级：紧凑无缝控制面板 */
+        .hud-bar { 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            margin-bottom: 24px; 
-            background: var(--card-bg); 
-            padding: 14px 20px; 
-            border-radius: 14px; 
-            border: 1px solid var(--border); 
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2); 
-            gap: 16px; 
+            margin-bottom: 40px; 
+            gap: 20px; 
+            flex-wrap: wrap;
         }
-        .sku-selector-wrap { display: flex; align-items: center; gap: 10px; flex-grow: 1; }
-        .sku-selector-wrap label { font-size: 0.82rem; color: var(--text-sub); white-space: nowrap; font-weight: 600; }
+        .sku-picker-box { display: flex; align-items: center; gap: 12px; flex-grow: 1; }
         .sku-select { 
-            background: var(--bg-color); 
-            color: var(--text-main); 
-            border: 1px solid var(--border); 
-            padding: 8px 14px; 
-            border-radius: 8px; 
-            font-size: 0.88rem; 
+            background: rgba(255, 255, 255, 0.04); 
+            color: var(--text-primary); 
+            border: 1px solid var(--surface-border); 
+            padding: 10px 16px; 
+            border-radius: 10px; 
+            font-size: 0.9rem; 
             outline: none; 
             cursor: pointer; 
-            max-width: 580px; 
+            max-width: 600px; 
             width: 100%; 
-            font-weight: 500; 
+            transition: border-color 0.2s;
         }
-        .sku-select optgroup { font-weight: 700; color: var(--accent); background: #0f172a; }
-        .sku-select option { font-weight: 400; color: var(--text-main); background: #1e293b; }
-        
-        .view-modes { display: flex; gap: 10px; flex-shrink: 0; }
-        .mode-btn { background: var(--bg-color); border: 1px solid var(--border); color: var(--text-sub); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
-        .mode-btn.active { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); font-weight: 600; }
+        .sku-select:focus { border-color: var(--accent); }
+        .sku-select optgroup { color: var(--accent); background: #0f141f; font-weight: 600; }
+        .sku-select option { color: #fff; background: #141a28; }
 
-        /* 居中巨幕展厅卡片 (Hero Cinema Stage) */
-        .showcase-stage-card { 
-            background: var(--card-bg); 
-            border-radius: 20px; 
-            border: 1px solid var(--border); 
-            padding: 26px; 
-            margin-bottom: 30px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+        .view-actions { display: flex; gap: 10px; }
+        .action-btn { 
+            background: transparent; 
+            border: 1px solid var(--surface-border); 
+            color: var(--text-secondary); 
+            padding: 8px 16px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 0.8rem; 
+            transition: all 0.2s; 
         }
-        .stage-hud { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            flex-wrap: wrap; 
-            gap: 12px; 
-            margin-bottom: 18px; 
-            padding-bottom: 14px; 
-            border-bottom: 1px solid rgba(255,255,255,0.06); 
-        }
-        .stage-title-wrap h2 { font-size: 1.3rem; font-weight: 700; color: var(--text-main); }
-        .stage-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .tag { background: var(--tag-bg); color: var(--accent); padding: 3px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(56,189,248,0.2); }
-        .tag-tool { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+        .action-btn:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
+        .action-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); font-weight: 600; }
 
-        /* 剧场视窗：硬核锁死高度，柔光暗角背景 */
-        .cinema-viewport { 
+        /* 展厅中心：纯粹标题排版 */
+        .stage-header { margin-bottom: 24px; }
+        .stage-crumb { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+        .stage-title { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.03em; color: #fff; line-height: 1.25; }
+
+        /* 主舞台 (Hero Viewport)：无卡片套娃，暗夜浮空 */
+        .stage-canvas { 
             width: 100%; 
-            height: 520px; 
-            max-height: 520px; 
-            background: radial-gradient(circle at center, #1e293b 0%, #080d1a 100%); 
-            border-radius: 14px; 
-            border: 1px solid rgba(255,255,255,0.06); 
+            height: 560px; 
+            background: radial-gradient(circle at center, #131926 0%, #06080d 100%); 
+            border-radius: 16px; 
+            border: 1px solid var(--surface-border); 
             position: relative; 
             display: flex; 
             align-items: center; 
             justify-content: center; 
             overflow: hidden; 
+            margin-bottom: 20px;
         }
-        .cinema-viewport img { 
-            max-width: 92%; 
-            max-height: 92%; 
+        .stage-canvas img { 
+            max-width: 90%; 
+            max-height: 90%; 
             width: auto; 
             height: auto; 
             object-fit: contain; 
-            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.55)); 
-            transition: transform 0.3s ease; 
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.7)); 
+            transition: transform 0.4s ease; 
         }
-        .cinema-viewport:hover img { transform: scale(1.015); }
-        
-        /* 视窗毛玻璃焦点浮层 */
-        .stage-frosted-badge { 
-            position: absolute; 
-            bottom: 14px; 
-            left: 14px; 
-            background: rgba(11, 17, 32, 0.82); 
-            backdrop-filter: blur(12px); 
-            border: 1px solid rgba(255,255,255,0.12); 
-            padding: 8px 16px; 
-            border-radius: 8px; 
-            font-size: 0.8rem; 
-            color: #e2e8f0; 
-            display: flex; 
-            align-items: center; 
-            gap: 8px; 
-        }
-        .stage-frosted-badge strong { color: var(--accent); }
+        .stage-canvas:hover img { transform: scale(1.02); }
 
-        /* 底部胶卷缩略图相册 (Filmstrip) */
-        .filmstrip-row { 
+        .stage-focus-tag { 
+            position: absolute; 
+            bottom: 20px; 
+            left: 20px; 
+            background: rgba(6, 8, 13, 0.7); 
+            backdrop-filter: blur(16px); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            padding: 6px 14px; 
+            border-radius: 20px; 
+            font-size: 0.78rem; 
+            color: #e2e8f0; 
+        }
+
+        /* 底部胶卷缩略图栏 (Filmstrip) */
+        .filmstrip { 
             display: flex; 
             gap: 12px; 
             justify-content: center; 
             align-items: center; 
-            padding-top: 20px; 
+            margin-bottom: 70px; 
             overflow-x: auto; 
-            scrollbar-width: thin; 
+            padding: 6px;
         }
-        .filmstrip-thumb { 
-            width: 74px; 
-            height: 74px; 
+        .filmstrip-item { 
+            width: 72px; 
+            height: 72px; 
             border-radius: 10px; 
-            border: 2px solid var(--border); 
+            border: 1.5px solid transparent; 
             overflow: hidden; 
             cursor: pointer; 
-            position: relative; 
-            flex-shrink: 0; 
             background: #000; 
-            opacity: 0.55; 
+            opacity: 0.4; 
             transition: all 0.25s ease; 
+            flex-shrink: 0;
         }
-        .filmstrip-thumb:hover { opacity: 0.85; border-color: rgba(56,189,248,0.5); transform: translateY(-2px); }
-        .filmstrip-thumb.active { opacity: 1; border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 4px 16px var(--accent-glow); }
-        .filmstrip-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .filmstrip-item:hover { opacity: 0.8; transform: translateY(-2px); }
+        .filmstrip-item.active { 
+            opacity: 1; 
+            border-color: #fff; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2); 
+        }
+        .filmstrip-item img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* 下滚引流分割线 */
-        .stream-divider { 
-            text-align: center; 
-            margin: 32px 0 24px 0; 
-            color: var(--text-sub); 
-            font-size: 0.75rem; 
-            letter-spacing: 0.12em; 
+        /* A+ 全景无缝画卷流 (Seamless Vertical Scroll) */
+        .aplus-showcase { width: 100%; margin: 0 auto; }
+        .aplus-section-title { 
+            font-size: 0.85rem; 
             text-transform: uppercase; 
+            letter-spacing: 0.12em; 
+            color: var(--text-muted); 
+            text-align: center; 
+            margin-bottom: 30px; 
             display: flex; 
             align-items: center; 
             justify-content: center; 
-            gap: 14px; 
-            opacity: 0.65; 
+            gap: 16px;
         }
-        .stream-divider::before, .stream-divider::after { content: ''; width: 80px; height: 1px; background: var(--border); }
+        .aplus-section-title::before, .aplus-section-title::after { content: ''; width: 60px; height: 1px; background: var(--surface-border); }
 
-        /* A+ 全景流模块 */
-        .rich-section { 
-            background: var(--card-bg); 
-            border-radius: 20px; 
-            border: 1px solid var(--border); 
-            padding: 30px; 
-        }
-        .rich-header { 
-            font-size: 1.15rem; 
-            font-weight: 700; 
-            margin-bottom: 22px; 
-            padding-bottom: 12px; 
-            border-bottom: 1px solid var(--border); 
+        /* A+ 无缝长图编排：移除所有卡片框与下边栏 */
+        .aplus-stream { 
+            width: 100%; 
             display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
+            flex-direction: column; 
+            gap: 0; /* 绝对无缝拼合 */
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
         }
-        
-        .modules-wrapper { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; }
-        .modules-wrapper.mobile-view { width: 380px; margin: 0 auto; border: 12px solid #334155; border-radius: 36px; padding: 10px; background: #000; }
-        .module-card { width: 100%; background: #000; border-radius: 10px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.06); }
-        .module-card img { width: 100%; display: block; object-fit: cover; }
-        .module-info { padding: 10px 16px; background: var(--card-sub); color: var(--text-sub); font-size: 0.8rem; display: flex; justify-content: space-between; }
-        
-        .designer-spec { display: none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.85); color: var(--accent); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; border: 1px dashed var(--accent); backdrop-filter: blur(4px); }
-        .show-spec .designer-spec { display: block; }
+        .aplus-slice { width: 100%; background: #000; position: relative; }
+        .aplus-slice img { width: 100%; display: block; object-fit: cover; }
 
-        .loading { text-align: center; padding: 60px; color: var(--text-sub); font-size: 1rem; }
+        /* 手机仿真模式：包裹为高端 iPhone 视窗 */
+        .aplus-stream.mobile-frame { 
+            width: 390px; 
+            margin: 0 auto; 
+            border: 12px solid #1e2433; 
+            border-radius: 46px; 
+            padding: 0; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+        }
+
+        .loading { text-align: center; padding: 100px; color: var(--text-secondary); font-size: 1rem; }
 
         @media(max-width: 768px) {
-            header { padding: 14px 20px; flex-direction: column; gap: 10px; }
-            .control-panel { flex-direction: column; align-items: stretch; }
-            .sku-select { max-width: 100%; }
-            .cinema-viewport { height: 350px; }
-            .filmstrip-thumb { width: 60px; height: 60px; }
+            header { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 10px; }
+            .brand-sub { display: none; }
+            .hud-bar { flex-direction: column; align-items: stretch; }
+            .stage-title { font-size: 1.4rem; }
+            .stage-canvas { height: 360px; }
+            .filmstrip-item { width: 60px; height: 60px; }
+            .aplus-stream.mobile-frame { width: 100%; border: none; border-radius: 0; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo-wrap">
-            <h1><span class="brand-badge">AMAZON</span>大型充气类视觉设计作品集</h1>
-            <p>Inflatable Architecture · 3D Commercial Renders · PDP & A+ Showcase</p>
+        <div class="brand">
+            <span class="brand-badge">AMAZON</span>
+            <span class="brand-title">大型充气视觉全案作品集</span>
+            <span class="brand-sub">Listing Architecture & 3D Commercial Art</span>
         </div>
     </header>
 
     <div class="container" id="app">
-        <div class="loading">正在加载设计作品数据...</div>
+        <div class="loading">正在加载高精设计作品...</div>
     </div>
 
     <script>
@@ -273,9 +258,7 @@
         let currentProductId = null;
         let activeThumbIndex = 0;
         let isMobileView = false;
-        let isDesignerMode = false;
 
-        // 四大核心类目定义
         const categoryMap = [
             { key: 'all', name: '全部作品' },
             { key: 'bouncers-slides', name: '🏰 城堡跳滑与庭院水滑梯' },
@@ -295,9 +278,8 @@
             } catch (e) {
                 document.getElementById('app').innerHTML = `
                     <div class="loading" style="color:#ef4444;">
-                        <h3>⚠️ 数据加载失败</h3>
-                        <p style="font-size:0.85rem; margin-top:8px; color:var(--text-sub);">${e.message}</p>
-                        <p style="font-size:0.8rem; margin-top:4px; color:var(--text-sub);">请检查 products.json 语法是否合规（最外层必须是中括号 [ ]）。</p>
+                        <h3>⚠️ 数据读取异常</h3>
+                        <p style="font-size:0.85rem; margin-top:8px;">${e.message}</p>
                     </div>`;
             }
         }
@@ -305,57 +287,48 @@
         function render() {
             const app = document.getElementById('app');
 
-            // 过滤当前类目下的产品
+            // 过滤类目
             const filteredProducts = currentCategory === 'all'
                 ? allProducts
                 : allProducts.filter(p => p.categoryKey === currentCategory);
 
             if (filteredProducts.length === 0) {
-                app.innerHTML = `<div class="loading">该类目下暂无上架作品，请先切换其他类目。</div>`;
+                app.innerHTML = `<div class="loading">该类目下暂无上架作品。</div>`;
                 return;
             }
 
-            // 保持当前选中的 SKU 或默认取第一个
-            let currentProduct = filteredProducts.find(p => p.id === currentProductId);
-            if (!currentProduct) {
-                currentProduct = filteredProducts[0];
-                currentProductId = currentProduct.id;
-                activeThumbIndex = 0;
-            }
+            let currentProduct = filteredProducts.find(p => p.id === currentProductId) || filteredProducts[0];
+            currentProductId = currentProduct.id;
 
-            // 越界保护
             if (activeThumbIndex >= currentProduct.gallery.length) {
                 activeThumbIndex = 0;
             }
             const currentGalleryItem = currentProduct.gallery[activeThumbIndex] || currentProduct.gallery[0];
 
-            // 组织 <optgroup> 数据结构
+            // 组织分组下拉结构
             const groupedOptions = {};
             filteredProducts.forEach(p => {
-                if (!groupedOptions[p.categoryName]) {
-                    groupedOptions[p.categoryName] = [];
-                }
-                groupedOptions[p.categoryName].push(p);
+                const groupName = p.categoryName || '精品专区';
+                if (!groupedOptions[groupName]) groupedOptions[groupName] = [];
+                groupedOptions[groupName].push(p);
             });
 
             let html = `
-        <!-- 一级：四大类目胶囊切换栏 -->
-        <div class="category-capsules">
+        <!-- 一级：类目切换轨 -->
+        <div class="category-rail">
             ${categoryMap.map(cat => {
                 const count = cat.key === 'all' ? allProducts.length : allProducts.filter(p => p.categoryKey === cat.key).length;
                 return `
-                    <button class="capsule-btn ${currentCategory === cat.key ? 'active' : ''}" onclick="switchCategory('${cat.key}')">
-                        <span>${cat.name}</span>
-                        <span class="capsule-count">(${count})</span>
+                    <button class="cat-pill ${currentCategory === cat.key ? 'active' : ''}" onclick="switchCategory('${cat.key}')">
+                        ${cat.name} <span class="cat-count">${count}</span>
                     </button>
                 `;
             }).join('')}
         </div>
 
-        <!-- 二级：方式 B 结构化下拉选择器 + 模式切换 -->
-        <div class="control-panel">
-            <div class="sku-selector-wrap">
-                <label>🎯 选择产品 (SKU):</label>
+        <!-- 二级：轻量控制栏 -->
+        <div class="hud-bar">
+            <div class="sku-picker-box">
                 <select class="sku-select" onchange="handleProductChange(this.value)">
                     ${Object.keys(groupedOptions).map(catName => `
                         <optgroup label="${catName}">
@@ -368,63 +341,42 @@
                     `).join('')}
                 </select>
             </div>
-            <div class="view-modes">
-                <button class="mode-btn ${isMobileView ? 'active' : ''}" onclick="toggleMobileView()">📱 手机仿真视图</button>
-                <button class="mode-btn ${isDesignerMode ? 'active' : ''}" onclick="toggleDesignerMode()">📐 亚马逊Listing合规模式</button>
+            <div class="view-actions">
+                <button class="action-btn ${isMobileView ? 'active' : ''}" onclick="toggleMobileView()">
+                    📱 ${isMobileView ? '还原宽屏' : '移动端视口'}
+                </button>
             </div>
         </div>
 
-        <!-- 三级：居中巨幕展厅流 (Hero Cinema Stage) -->
-        <div class="showcase-stage-card">
-            <div class="stage-hud">
-                <div class="stage-title-wrap">
-                    <h2>${currentProduct.title}</h2>
-                </div>
-                <div class="stage-tags">
-                    <span class="tag">品类: ${currentProduct.categoryName}</span>
-                    <span class="tag" style="background:rgba(234,179,8,0.1); color:#facc15; border-color:rgba(234,179,8,0.25);">规格: ${currentProduct.compliance || 'ASTM-F963 / CPSC'}</span>
-                    ${currentProduct.tools ? currentProduct.tools.map(t => `<span class="tag tag-tool">${t}</span>`).join('') : ''}
-                </div>
-            </div>
-
-            <div class="cinema-viewport">
-                <img src="${currentGalleryItem.url}" alt="${currentGalleryItem.tag || 'Hero Render'}">
-                <div class="stage-frosted-badge">
-                    <strong>🎨 视窗焦点:</strong> ${currentGalleryItem.tag || '主视角'} — ${currentGalleryItem.caption || '高精商业视觉呈现'}
-                </div>
-            </div>
-
-            <!-- 底部胶卷缩略图栏 (Filmstrip) -->
-            <div class="filmstrip-row">
-                ${currentProduct.gallery.map((item, idx) => `
-                    <div class="filmstrip-thumb ${idx === activeThumbIndex ? 'active' : ''}" onclick="switchThumb(${idx})" title="${item.tag}">
-                        <img src="${item.url}" alt="thumb-${idx}">
-                    </div>
-                `).join('')}
-            </div>
+        <!-- 三级：主展厅 (Hero Stage) -->
+        <div class="stage-header">
+            <div class="stage-crumb">${currentProduct.categoryName || 'Amazon Commercial Series'}</div>
+            <h1 class="stage-title">${currentProduct.title}</h1>
         </div>
 
-        <div class="stream-divider">
-            <span>Scroll Down · A+ 模块化全景流</span>
+        <div class="stage-canvas">
+            <img src="${currentGalleryItem.url}" alt="Hero View">
+            <div class="stage-focus-tag">${currentGalleryItem.tag || '主视角渲染'}</div>
         </div>
 
-        <!-- A+ 富媒体内容流 -->
-        <div class="rich-section">
-            <div class="rich-header">
-                <span>详情页 / A+ 模块化全景流</span>
-                <span style="font-size: 0.8rem; color: var(--text-sub);">Format: ${currentProduct.richContent ? currentProduct.richContent.type : 'Amazon Standard A+'}</span>
-            </div>
-            <div class="modules-wrapper ${isMobileView ? 'mobile-view' : ''} ${isDesignerMode ? 'show-spec' : ''}">
-                ${(currentProduct.richContent && currentProduct.richContent.modules) ? currentProduct.richContent.modules.map(mod => `
-                    <div class="module-card">
-                        <span class="designer-spec">规范尺寸: ${mod.specSize || '标准流'}</span>
+        <!-- 胶卷缩略图栏 -->
+        <div class="filmstrip">
+            ${currentProduct.gallery.map((item, idx) => `
+                <div class="filmstrip-item ${idx === activeThumbIndex ? 'active' : ''}" onclick="switchThumb(${idx})">
+                    <img src="${item.url}" alt="thumb-${idx}">
+                </div>
+            `).join('')}
+        </div>
+
+        <!-- 四级：A+ 详情无缝长卷画卷 -->
+        <div class="aplus-showcase">
+            <div class="aplus-section-title">A+ Enhanced Brand Content / 品牌全景叙事</div>
+            <div class="aplus-stream ${isMobileView ? 'mobile-frame' : ''}">
+                ${(currentProduct.richContent && currentProduct.richContent.modules && currentProduct.richContent.modules.length > 0) ? currentProduct.richContent.modules.map(mod => `
+                    <div class="aplus-slice">
                         <img src="${isMobileView && mod.mobileImageUrl ? mod.mobileImageUrl : mod.imageUrl}" alt="A+ Module">
-                        <div class="module-info">
-                            <span>${mod.title || '模块展示'}</span>
-                            <span>${mod.specSize || ''}</span>
-                        </div>
                     </div>
-                `).join('') : '<div style="color:var(--text-sub); font-size:0.85rem; padding:20px;">暂无富媒体模块</div>'}
+                `).join('') : '<div style="color:var(--text-muted); text-align:center; padding:50px;">暂无详情长图</div>'}
             </div>
         </div>
             `;
@@ -457,11 +409,6 @@
 
         function toggleMobileView() {
             isMobileView = !isMobileView;
-            render();
-        }
-
-        function toggleDesignerMode() {
-            isDesignerMode = !isDesignerMode;
             render();
         }
 
