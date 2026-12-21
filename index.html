@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KING INFLATABLES | 官方品牌旗舰店</title>
+    <title>Amazon.com: KING 品牌官方旗舰店</title>
     <style>
         :root {
-            --amz-dark: #131921;
-            --amz-sub: #232f3e;
+            --amz-black: #131921;
+            --amz-navy: #232f3e;
             --amz-gold: #febd69;
+            --amz-orange: #c45500;
             --amz-star: #ffa41c;
             --amz-prime-blue: #00a8e1;
             --amz-link: #007185;
@@ -25,7 +26,7 @@
         img { max-width: 100%; height: auto; display: block; }
 
         body { 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
             background-color: var(--bg-color); 
             color: var(--text-main); 
             line-height: 1.5; 
@@ -33,8 +34,8 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 顶部状态与辅助栏 */
-        .amz-top-utility {
+        /* 亚马逊官方全站极简顶通导航 */
+        .amz-global-bar {
             background: #000;
             padding: 8px 36px;
             display: flex;
@@ -44,48 +45,47 @@
             color: var(--text-sub);
             border-bottom: 1px solid rgba(255,255,255,0.06);
         }
-        .amz-top-utility a { color: var(--amz-gold); text-decoration: none; margin-left: 14px; font-weight: 500; }
-        .amz-top-utility a:hover { text-decoration: underline; }
+        .amz-global-bar a { color: var(--amz-gold); text-decoration: none; margin-left: 12px; }
+        .amz-global-bar a:hover { text-decoration: underline; }
 
-        /* 品牌旗舰店主头部 */
-        .store-header {
-            background: var(--amz-dark);
+        /* 品牌旗舰店品牌认证栏 */
+        .store-brand-bar {
+            background: var(--amz-black);
             padding: 16px 36px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
         }
-        .brand-block { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-        .brand-badge-logo { 
+        .brand-meta { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+        .brand-logo-box { 
             background: var(--amz-gold); 
             color: #000; 
             font-weight: 900; 
             font-size: 1.15rem; 
-            padding: 6px 12px; 
+            padding: 5px 12px; 
             border-radius: 4px; 
             letter-spacing: 0.05em; 
         }
-        .brand-title-wrap h1 { font-size: 1.25rem; font-weight: 700; color: #fff; line-height: 1.2; }
-        .brand-verified { font-size: 0.75rem; color: #34d399; display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+        .brand-name-group h1 { font-size: 1.25rem; font-weight: 700; color: #fff; line-height: 1.2; }
+        .brand-verify-tag { font-size: 0.72rem; color: #34d399; display: flex; align-items: center; gap: 4px; margin-top: 2px; }
 
-        .store-actions { display: flex; align-items: center; gap: 12px; }
         .btn-follow { 
             background: transparent; 
             border: 1px solid var(--amz-gold); 
             color: var(--amz-gold); 
-            padding: 7px 18px; 
+            padding: 6px 18px; 
             border-radius: 20px; 
-            font-size: 0.82rem; 
+            font-size: 0.8rem; 
             font-weight: 600; 
             cursor: pointer; 
             transition: all 0.2s;
         }
         .btn-follow:hover { background: var(--amz-gold); color: #000; }
 
-        /* 旗舰店专属专区导航栏 */
-        .store-nav {
-            background: var(--amz-sub);
+        /* 旗舰店专区导航栏 */
+        .store-nav-track {
+            background: var(--amz-navy);
             display: flex;
             padding: 0 36px;
             gap: 28px;
@@ -96,8 +96,8 @@
             overflow-x: auto;
             scrollbar-width: none;
         }
-        .store-nav::-webkit-scrollbar { display: none; }
-        .nav-item {
+        .store-nav-track::-webkit-scrollbar { display: none; }
+        .nav-btn {
             background: none;
             border: none;
             color: #c9d1d9;
@@ -109,9 +109,9 @@
             position: relative;
             transition: color 0.2s;
         }
-        .nav-item:hover { color: #fff; }
-        .nav-item.active { color: var(--amz-gold); font-weight: 700; }
-        .nav-item.active::after {
+        .nav-btn:hover { color: #fff; }
+        .nav-btn.active { color: var(--amz-gold); font-weight: 700; }
+        .nav-btn.active::after {
             content: '';
             position: absolute;
             bottom: 0;
@@ -122,93 +122,54 @@
             border-radius: 3px 3px 0 0;
         }
 
-        .container { max-width: 1320px; margin: 0 auto; padding: 28px 30px; }
+        .container { max-width: 1320px; margin: 0 auto; padding: 24px 30px; }
 
-        /* ================= 1. 店铺首页与货架专区 ================= */
-        /* 巨幅品牌广告看板 (Billboard) */
-        .store-billboard {
+        /* ================= 1. 交互式店招模块 (Store Banner Carousel) ================= */
+        .store-hero-banner {
             width: 100%;
             height: 340px;
             border-radius: 12px;
-            background: radial-gradient(circle at 80% 50%, #1e293b 0%, #0d1117 80%);
             border: 1px solid var(--card-border);
             position: relative;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            padding: 0 54px;
-            margin-bottom: 32px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-        }
-        .billboard-content { z-index: 2; max-width: 650px; }
-        .billboard-tag { color: var(--amz-gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
-        .billboard-title { font-size: 2.3rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
-        .billboard-desc { color: var(--text-sub); font-size: 0.95rem; line-height: 1.6; margin-bottom: 22px; }
-        .btn-primary { 
-            background: var(--amz-gold); 
-            color: #000; 
-            border: none; 
-            padding: 10px 24px; 
-            border-radius: 20px; 
-            font-size: 0.88rem; 
-            font-weight: 700; 
-            cursor: pointer; 
-            transition: all 0.2s;
-        }
-        .btn-primary:hover { background: #f3a847; }
-
-        /* 三大品质核心保障条 */
-        .store-features-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
             margin-bottom: 36px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .feature-box {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 18px 24px;
+        .banner-slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.6s ease;
             display: flex;
             align-items: center;
-            gap: 16px;
+            padding: 0 60px;
+            background-size: cover;
+            background-position: center;
         }
-        .feature-icon { font-size: 1.6rem; color: var(--amz-gold); }
-        .feature-text h4 { font-size: 0.92rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
-        .feature-text p { font-size: 0.78rem; color: var(--text-sub); }
+        .banner-slide.active { opacity: 1; z-index: 2; }
+        .banner-mask { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,17,23,0.95) 0%, rgba(13,17,23,0.7) 45%, rgba(13,17,23,0.1) 100%); }
+        .banner-content { position: relative; z-index: 3; max-width: 600px; }
+        .banner-pill { display: inline-block; background: rgba(254,189,105,0.15); color: var(--amz-gold); border: 1px solid rgba(254,189,105,0.3); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 12px; letter-spacing: 0.05em; }
+        .banner-title { font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
+        .banner-desc { color: var(--text-sub); font-size: 0.92rem; line-height: 1.6; margin-bottom: 22px; }
+        .banner-btn { background: var(--amz-gold); color: #000; border: none; padding: 10px 26px; border-radius: 20px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+        .banner-btn:hover { background: #f3a847; }
 
-        /* 四大类目视觉磁贴 (支持交互点击跳转) */
-        .category-tiles-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-        .cat-tile {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .cat-tile:hover {
-            border-color: var(--amz-gold);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 24px rgba(0,0,0,0.5);
-        }
-        .cat-tile-title { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
-        .cat-tile-img { height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
-        .cat-tile-img img { max-height: 100%; object-fit: contain; }
-        .cat-tile-link { font-size: 0.8rem; color: var(--amz-link); font-weight: 600; text-decoration: none; }
+        /* 店招轮播控制器 */
+        .banner-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.2s; }
+        .banner-arrow:hover { background: rgba(0,0,0,0.8); border-color: #fff; }
+        .arrow-prev { left: 16px; }
+        .arrow-next { right: 16px; }
+        .banner-dots { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
+        .dot.active { background: var(--amz-gold); width: 22px; border-radius: 4px; }
 
         /* 货架商品展台 */
-        .shelf-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--card-border); }
-        .shelf-title { font-size: 1.35rem; font-weight: 700; color: #fff; }
+        .shelf-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--card-border); }
+        .shelf-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
         .shelf-count { font-size: 0.85rem; color: var(--text-sub); }
 
         .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; margin-bottom: 60px; }
@@ -238,31 +199,27 @@
             position: relative;
         }
         .card-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-        .card-sku-badge { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.8); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.12); }
+        .card-sku-badge { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.85); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15); }
         
         .card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
-        .card-category { font-size: 0.72rem; color: var(--amz-gold); text-transform: uppercase; font-weight: 600; margin-bottom: 6px; }
+        .card-category { font-size: 0.72rem; color: var(--amz-gold); font-weight: 600; margin-bottom: 6px; }
         .card-title { font-size: 0.92rem; font-weight: 600; color: #fff; line-height: 1.4; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         
         .card-rating { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--amz-star); margin-bottom: 8px; }
         .card-reviews { color: var(--text-sub); font-size: 0.75rem; }
         .card-price-row { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; }
-        .card-price { font-size: 1.25rem; font-weight: 700; color: #fff; }
-        .card-price sup { font-size: 0.75rem; }
+        .card-price { font-size: 1.3rem; font-weight: 700; color: #fff; }
+        .card-price sup { font-size: 0.8rem; }
         .prime-badge { background: var(--amz-prime-blue); color: #fff; font-size: 0.65rem; font-weight: 800; padding: 2px 5px; border-radius: 3px; font-style: italic; }
-        
-        .card-btn { margin-top: 14px; background: rgba(255,255,255,0.06); color: #fff; border: 1px solid var(--card-border); padding: 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; text-align: center; }
-        .product-card:hover .card-btn { background: var(--amz-gold); color: #000; border-color: var(--amz-gold); }
 
-
-        /* ================= 2. 真实亚马逊 Listing 详情页 (PDP) ================= */
+        /* ================= 2. 原生亚马逊 PDP 详情页 ================= */
         .pdp-back-bar { margin-bottom: 24px; }
         .pdp-back-btn { background: transparent; border: 1px solid var(--card-border); color: #c9d1d9; padding: 8px 18px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
-        .pdp-back-btn:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: #fff; }
+        .pdp-back-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
 
         .pdp-hero-layout { display: grid; grid-template-columns: 55% 45%; gap: 40px; margin-bottom: 60px; }
         
-        /* 左栏：1+6 竖排胶卷相册与主视窗 */
+        /* 左栏：1+6 竖排相册与主舞台 */
         .pdp-gallery-wrap { display: flex; gap: 16px; }
         .pdp-thumbs-col { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; scrollbar-width: none; }
         .pdp-thumbs-col::-webkit-scrollbar { display: none; }
@@ -275,7 +232,7 @@
         .pdp-main-stage img { max-width: 92%; max-height: 92%; object-fit: contain; }
         .pdp-stage-badge { position: absolute; bottom: 14px; left: 14px; background: rgba(0,0,0,0.85); color: #fff; font-size: 0.75rem; padding: 4px 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15); }
 
-        /* 右栏：真实转化要素与五点卖点 */
+        /* 右栏：真实转化要素与核心五点 */
         .pdp-info-col { display: flex; flex-direction: column; }
         .pdp-store-link { font-size: 0.82rem; color: var(--amz-link); text-decoration: none; font-weight: 500; margin-bottom: 6px; }
         .pdp-store-link:hover { text-decoration: underline; color: #ff9900; }
@@ -285,7 +242,7 @@
         .pdp-stars { color: var(--amz-star); font-size: 0.95rem; }
         .pdp-rating-score { color: #fff; font-weight: 600; }
         .pdp-rating-count { color: var(--amz-link); text-decoration: none; }
-        .choice-badge { background: var(--amz-dark); color: #fff; font-size: 0.72rem; padding: 3px 8px; border-radius: 3px; font-weight: 700; margin-left: auto; border: 1px solid rgba(255,255,255,0.2); }
+        .choice-badge { background: var(--amz-black); color: #fff; font-size: 0.72rem; padding: 3px 8px; border-radius: 3px; font-weight: 700; margin-left: auto; border: 1px solid rgba(255,255,255,0.2); }
         .choice-badge span { color: #ff9900; }
 
         /* 价格与现货服务 */
@@ -308,63 +265,104 @@
         .pdp-bullet::before { content: '•'; position: absolute; left: 4px; color: var(--amz-gold); font-size: 1.1rem; top: -1px; }
         .pdp-bullet strong { color: #fff; }
 
-        /* 下滚直通：A+ 官方品牌长卷流 (绝对无缝拼合) */
-        .pdp-aplus-section { width: 100%; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--card-border); }
-        .aplus-heading { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 12px; }
-        .aplus-heading::after { content: ''; flex-grow: 1; height: 1px; background: var(--card-border); }
+        /* ================= 3. 亚马逊官方标准 970px A+ 模块流 (有标准缝隙) ================= */
+        .pdp-aplus-wrapper { 
+            width: 100%; 
+            margin-top: 50px; 
+            padding-top: 40px; 
+            border-top: 1px solid var(--card-border); 
+        }
+        .aplus-brand-header {
+            max-width: 970px;
+            margin: 0 auto 24px auto;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .aplus-brand-header span:last-child {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
 
-        .aplus-flow { width: 100%; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; gap: 0; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
-        .aplus-slice { width: 100%; background: #000; }
-        .aplus-slice img { width: 100%; display: block; object-fit: cover; }
+        /* 严格采用 970px 亚马逊 A+ 标准宽度，切片之间保留 24px 标准模块间距 */
+        .aplus-standard-container {
+            max-width: 970px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px; /* 亚马逊官方标准模块垂直间隔 */
+        }
+        .aplus-module-block {
+            width: 100%;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            transition: transform 0.2s ease;
+        }
+        .aplus-module-block:hover {
+            border-color: rgba(255,255,255,0.18);
+        }
+        .aplus-module-block img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
 
         .loading { text-align: center; padding: 120px; color: var(--text-sub); font-size: 1rem; }
 
         @media(max-width: 960px) {
             .pdp-hero-layout { grid-template-columns: 1fr; }
-            .store-features-strip { grid-template-columns: 1fr; }
-            .category-tiles-grid { grid-template-columns: 1fr 1fr; }
-            .store-billboard { height: auto; padding: 40px 24px; }
-            .billboard-title { font-size: 1.7rem; }
+            .store-hero-banner { height: auto; min-height: 280px; }
+            .banner-title { font-size: 1.6rem; }
+            .aplus-standard-container { max-width: 100%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 顶部状态条 -->
-    <div class="amz-top-utility">
-        <span>KING 品牌官方旗舰店 · 商用充气模型出海专区</span>
+    <!-- 顶部状态栏 -->
+    <div class="amz-global-bar">
+        <span>Amazon.com 官方认证品牌旗舰店</span>
         <div>
-            <span>官方认证供货商</span>
+            <span>正品认证保障</span>
             <a href="javascript:void(0)" onclick="switchNav('home')">旗舰店首页</a>
         </div>
     </div>
 
-    <!-- 品牌旗舰店主头部 -->
-    <header class="store-header">
-        <div class="brand-block" onclick="switchNav('home')">
-            <div class="brand-badge-logo">KING</div>
-            <div class="brand-title-wrap">
-                <h1>KING INFLATABLES</h1>
-                <div class="brand-verified">✓ 亚马逊品牌注册 (Brand Registry) 官方认证</div>
+    <!-- 品牌旗舰店认证栏 -->
+    <header class="store-brand-bar">
+        <div class="brand-meta" onclick="switchNav('home')">
+            <div class="brand-logo-box">KING</div>
+            <div class="brand-name-group">
+                <h1>KING 官方品牌旗舰店</h1>
+                <div class="brand-verify-tag">✓ 亚马逊品牌注册 (Brand Registry) 官方认证</div>
             </div>
         </div>
-        <div class="store-actions">
-            <button class="btn-follow" onclick="alert('感谢关注 KING 品牌官方旗舰店！')">+ 关注店铺</button>
+        <div>
+            <button class="btn-follow" onclick="alert('已关注 KING 品牌官方旗舰店！')">+ 关注店铺</button>
         </div>
     </header>
 
-    <!-- 旗舰店官方专区导航栏 -->
-    <nav class="store-nav" id="storeNav">
-        <button class="nav-item active" data-tab="home" onclick="switchNav('home')">店铺首页</button>
-        <button class="nav-item" data-tab="bouncers-slides" onclick="switchNav('bouncers-slides')">🏰 城堡跳滑与水滑梯</button>
-        <button class="nav-item" data-tab="sports-games" onclick="switchNav('sports-games')">🏅 体育竞技与拓展互动</button>
-        <button class="nav-item" data-tab="holiday-decor" onclick="switchNav('holiday-decor')">🎄 圣诞冬季与节日美陈</button>
-        <button class="nav-item" data-tab="aesthetic-bubble" onclick="switchNav('aesthetic-bubble')">🔮 网红观景与美学泡泡屋</button>
+    <!-- 旗舰店专区导航栏 -->
+    <nav class="store-nav-track" id="storeNav">
+        <button class="nav-btn active" data-tab="home" onclick="switchNav('home')">店铺首页</button>
+        <button class="nav-btn" data-tab="bouncers-slides" onclick="switchNav('bouncers-slides')">城堡跳滑与水滑梯</button>
+        <button class="nav-btn" data-tab="sports-games" onclick="switchNav('sports-games')">体育竞技与互动拓展</button>
+        <button class="nav-btn" data-tab="holiday-decor" onclick="switchNav('holiday-decor')">圣诞冬季与节日美陈</button>
+        <button class="nav-btn" data-tab="aesthetic-bubble" onclick="switchNav('aesthetic-bubble')">网红泡泡屋露营打卡</button>
     </nav>
 
-    <!-- 主视窗挂载容器 -->
+    <!-- 主挂载视窗 -->
     <main class="container" id="app">
-        <div class="loading">正在加载旗舰店商品货架...</div>
+        <div class="loading">正在加载官方旗舰店货架数据...</div>
     </main>
 
     <script>
@@ -372,24 +370,53 @@
         let currentTab = 'home';
         let currentPDPId = null;
         let pdpActiveThumb = 0;
+        let currentBannerIndex = 0;
+        let bannerTimer = null;
 
-        // 类目中文元数据
+        // 交互式店招轮播数据
+        const storeBanners = [
+            {
+                tag: "2025 品牌旗舰首发",
+                title: "商用级耐磨充气设备生态",
+                desc: "全线采用 0.55mm 加厚高密度夹网 PVC，严苛符合北美 ASTM-F963 安全合规，搭载大功率动力风机，为商业营运提供稳定回弹保障。",
+                btnText: "查看城堡滑梯系列",
+                targetTab: "bouncers-slides",
+                bgGradient: "radial-gradient(circle at 85% 50%, #1e293b 0%, #0d1117 80%)"
+            },
+            {
+                tag: "节日季现货大促",
+                title: "巨型商用充气圣诞美陈系列",
+                desc: "20英尺至33英尺超高视觉冲击力，高透光内置高亮 LED 光效，耐低温严寒抗风拉力设计，打造顶级节日客流地标。",
+                btnText: "浏览节日美陈专区",
+                targetTab: "holiday-decor",
+                bgGradient: "radial-gradient(circle at 85% 50%, #311313 0%, #0d1117 80%)"
+            },
+            {
+                tag: "轻奢露营 · 美学打卡",
+                title: "360° 全景高透光学级泡泡屋",
+                desc: "航天级高纯净耐磨透光 TPU 材质，多重抗风压门闸风道设计，商业户外营地与网红拍摄首选爆款。",
+                btnText: "探索泡泡屋专区",
+                targetTab: "aesthetic-bubble",
+                bgGradient: "radial-gradient(circle at 85% 50%, #152636 0%, #0d1117 80%)"
+            }
+        ];
+
         const categoryMeta = {
             'bouncers-slides': {
-                name: '🏰 城堡跳滑与庭院水滑梯专区',
-                desc: '商用加厚 0.55mm PVC 充气跳床、双滑道竞技水滑梯及大型障碍冲关系列。'
+                name: '城堡跳滑与水滑梯专区',
+                desc: '商用加厚 0.55mm PVC 充气跳床、双滑道水上乐园及大型障碍冲关系列。'
             },
             'sports-games': {
-                name: '🏅 体育竞技与拓展互动专区',
-                desc: '充气足球标靶、互动竞技球场、攀岩斜坡与多用途球网围挡全案。'
+                name: '体育竞技与拓展互动专区',
+                desc: '充气足球飞镖靶、多用途排球场围挡、攀岩斜坡等拓展互动设备。'
             },
             'holiday-decor': {
-                name: '🎄 圣诞冬季与节日美陈专区',
-                desc: '超大型商用充气圣诞老人、发光雪人、充气雪花球及节日亮化美陈展品。'
+                name: '圣诞冬季与节日美陈专区',
+                desc: '巨型商用充气圣诞老人、发光雪人及全彩 LED 节日美陈亮化展品。'
             },
             'aesthetic-bubble': {
-                name: '🔮 网红观景与美学打卡专区',
-                desc: '360° 全景高透光学级商用泡泡屋，专为轻奢露营、商业打卡与网红拍摄设计。'
+                name: '网红观景与美学泡泡屋专区',
+                desc: '360° 高透商用泡泡屋，专为轻奢露营体验与商业场景打卡定制。'
             }
         };
 
@@ -401,7 +428,7 @@
             } catch (e) {
                 document.getElementById('app').innerHTML = `
                     <div class="loading" style="color:#ef4444;">
-                        <h3>⚠️ 旗舰店数据加载异常</h3>
+                        <h3>⚠️ 旗舰店数据加载失败</h3>
                         <p style="font-size:0.85rem; margin-top:8px;">${e.message}</p>
                     </div>`;
             }
@@ -412,7 +439,7 @@
             currentPDPId = null;
             pdpActiveThumb = 0;
 
-            document.querySelectorAll('.nav-item').forEach(btn => {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
             });
 
@@ -435,18 +462,18 @@
         function render() {
             const app = document.getElementById('app');
 
-            // 模式 1：进入了原生亚马逊详情页 (PDP)
+            // 1. PDP 真实亚马逊详情页模式
             if (currentPDPId) {
                 const product = allProducts.find(p => p.id === currentPDPId) || allProducts[0];
                 renderPDP(app, product);
                 return;
             }
 
-            // 模式 2：亚马逊旗舰店货架流
+            // 2. 旗舰店货架模式
             renderStorefront(app);
         }
 
-        // 渲染店铺首页及专区货架
+        // 渲染旗舰店首页与专区货架
         function renderStorefront(app) {
             const isHome = currentTab === 'home';
             const displayProducts = isHome 
@@ -454,87 +481,46 @@
                 : allProducts.filter(p => p.categoryKey === currentTab);
 
             let html = `
-                <!-- 1. 品牌巨幅广告看板 (仅在首页显示) -->
+                <!-- 1. 交互式品牌店招模块 (Banner Carousel - 仅首页显示) -->
                 ${isHome ? `
-                <div class="store-billboard">
-                    <div class="billboard-content">
-                        <div class="billboard-tag">商用级高强度充气设备</div>
-                        <h1 class="billboard-title">专为欢乐与商业营运而生</h1>
-                        <p class="billboard-desc">严选 0.55mm 加厚夹网 PVC，严苛符合北美 ASTM-F963 安全合规，搭载大功率鼓风动力系统，打造具备极强商业吸引力的大型游乐与美陈空间。</p>
-                        <button class="btn-primary" onclick="switchNav('bouncers-slides')">浏览全系热销产品</button>
-                    </div>
-                </div>
+                <div class="store-hero-banner" id="heroBanner">
+                    ${storeBanners.map((b, idx) => `
+                        <div class="banner-slide ${idx === currentBannerIndex ? 'active' : ''}" style="background-image:${b.bgGradient};">
+                            <div class="banner-mask"></div>
+                            <div class="banner-content">
+                                <span class="banner-pill">${b.tag}</span>
+                                <h2 class="banner-title">${b.title}</h2>
+                                <p class="banner-desc">${b.desc}</p>
+                                <button class="banner-btn" onclick="switchNav('${b.targetTab}')">${b.btnText}</button>
+                            </div>
+                        </div>
+                    `).join('')}
 
-                <!-- 2. 三大品质核心保障专栏 -->
-                <div class="store-features-strip">
-                    <div class="feature-box">
-                        <div class="feature-icon">🛡️</div>
-                        <div class="feature-text">
-                            <h4>0.55mm 商用夹网 PVC</h4>
-                            <p>耐磨抗撕裂，关键承重与跳跃受力点双至四道车缝加固。</p>
-                        </div>
-                    </div>
-                    <div class="feature-box">
-                        <div class="feature-icon">⚡</div>
-                        <div class="feature-text">
-                            <h4>配备 950W 强劲鼓风机</h4>
-                            <p>3分钟极速安全充气，高风压持续支撑澎湃回弹。</p>
-                        </div>
-                    </div>
-                    <div class="feature-box">
-                        <div class="feature-icon">🏅</div>
-                        <div class="feature-text">
-                            <h4>ASTM & CPSC 国际安全认证</h4>
-                            <p>符合北美严苛玩具安全标准与商业充气设备合规要求。</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. 四大类目视觉磁贴 (支持交互点击跳转) -->
-                <div class="category-tiles-grid">
-                    <div class="cat-tile" onclick="switchNav('bouncers-slides')">
-                        <h3 class="cat-tile-title">🏰 城堡跳滑与水滑梯</h3>
-                        <div class="cat-tile-img">
-                            <img src="${getCategorySampleImg('bouncers-slides')}" alt="城堡跳滑">
-                        </div>
-                        <span class="cat-tile-link">进入专区货架 &rarr;</span>
-                    </div>
-                    <div class="cat-tile" onclick="switchNav('sports-games')">
-                        <h3 class="cat-tile-title">🏅 体育竞技与互动拓展</h3>
-                        <div class="cat-tile-img">
-                            <img src="${getCategorySampleImg('sports-games')}" alt="体育竞技">
-                        </div>
-                        <span class="cat-tile-link">进入专区货架 &rarr;</span>
-                    </div>
-                    <div class="cat-tile" onclick="switchNav('holiday-decor')">
-                        <h3 class="cat-tile-title">🎄 圣诞冬季与节日美陈</h3>
-                        <div class="cat-tile-img">
-                            <img src="${getCategorySampleImg('holiday-decor')}" alt="节日美陈">
-                        </div>
-                        <span class="cat-tile-link">进入专区货架 &rarr;</span>
-                    </div>
-                    <div class="cat-tile" onclick="switchNav('aesthetic-bubble')">
-                        <h3 class="cat-tile-title">🔮 网红泡泡屋露营打卡</h3>
-                        <div class="cat-tile-img">
-                            <img src="${getCategorySampleImg('aesthetic-bubble')}" alt="泡泡屋">
-                        </div>
-                        <span class="cat-tile-link">进入专区货架 &rarr;</span>
+                    <!-- 交互轮播箭头与圆点 -->
+                    <div class="banner-arrow arrow-prev" onclick="prevBanner()">&larr;</div>
+                    <div class="banner-arrow arrow-next" onclick="nextBanner()">&rarr;</div>
+                    <div class="banner-dots">
+                        ${storeBanners.map((_, idx) => `
+                            <div class="dot ${idx === currentBannerIndex ? 'active' : ''}" onclick="setBanner(${idx})"></div>
+                        `).join('')}
                     </div>
                 </div>
                 ` : `
                 <!-- 分类专区顶通横幅 -->
-                <div class="store-billboard" style="height: 220px; margin-bottom: 28px;">
-                    <div class="billboard-content">
-                        <div class="billboard-tag">官方旗舰店专区</div>
-                        <h1 class="billboard-title" style="font-size: 1.8rem;">${categoryMeta[currentTab] ? categoryMeta[currentTab].name : '专区产品'}</h1>
-                        <p class="billboard-desc" style="margin-bottom:0;">${categoryMeta[currentTab] ? categoryMeta[currentTab].desc : ''}</p>
+                <div class="store-hero-banner" style="height: 220px; margin-bottom: 28px;">
+                    <div class="banner-slide active" style="background: radial-gradient(circle at 85% 50%, #1e293b 0%, #0d1117 80%);">
+                        <div class="banner-content">
+                            <span class="banner-pill">官方正品货架</span>
+                            <h2 class="banner-title" style="font-size: 1.8rem;">${categoryMeta[currentTab] ? categoryMeta[currentTab].name : '专区产品'}</h2>
+                            <p class="banner-desc" style="margin-bottom:0;">${categoryMeta[currentTab] ? categoryMeta[currentTab].desc : ''}</p>
+                        </div>
                     </div>
                 </div>
                 `}
 
-                <!-- 4. 货架商品展台 -->
+                <!-- 2. 商品陈列货架 -->
                 <div class="shelf-header">
-                    <h2 class="shelf-title">${isHome ? '精选热销爆款矩阵' : '在售产品款号'}</h2>
+                    <h2 class="shelf-title">${isHome ? '热销在售推荐' : '在售产品款号'}</h2>
                     <span class="shelf-count">共 ${displayProducts.length} 款产品在线</span>
                 </div>
 
@@ -555,13 +541,12 @@
                                 <div class="card-rating">
                                     <span>★★★★★</span>
                                     <span>4.9</span>
-                                    <span class="card-reviews">(${reviews}+ 真实评价)</span>
+                                    <span class="card-reviews">(${reviews}+ 条真实评价)</span>
                                 </div>
                                 <div class="card-price-row">
                                     <span class="card-price"><sup>$</sup>${price}</span>
                                     <span class="prime-badge">prime</span>
                                 </div>
-                                <div class="card-btn">查看 Listing 详情 & A+</div>
                             </div>
                         </div>
                         `;
@@ -570,10 +555,12 @@
             `;
 
             app.innerHTML = html;
+            startBannerAutoPlay();
         }
 
-        // 渲染原生亚马逊 PDP 详情页
+        // 渲染原生亚马逊 PDP 详情页（970px 间隔 A+）
         function renderPDP(app, p) {
+            clearInterval(bannerTimer);
             if (pdpActiveThumb >= p.gallery.length) pdpActiveThumb = 0;
             const currentImg = p.gallery[pdpActiveThumb] || { url: '', tag: '主视角' };
             const price = (799.99).toFixed(2);
@@ -582,13 +569,13 @@
                 <!-- 返回店铺导航 -->
                 <div class="pdp-back-bar">
                     <button class="pdp-back-btn" onclick="switchNav('${p.categoryKey || 'home'}')">
-                        &larr; 返回 ${getCategoryShortName(p.categoryKey)} 专区货架
+                        &larr; 返回 ${getCategoryShortName(p.categoryKey)} 专区
                     </button>
                 </div>
 
-                <!-- 真实亚马逊 Listing 2 栏布局 -->
+                <!-- 真实两栏 PDP 布局 -->
                 <div class="pdp-hero-layout">
-                    <!-- 左栏：1+6 胶卷相册与主视窗 -->
+                    <!-- 左栏：1+6 相册与主视窗 -->
                     <div class="pdp-gallery-wrap">
                         <div class="pdp-thumbs-col">
                             ${p.gallery.map((item, idx) => `
@@ -599,19 +586,19 @@
                         </div>
                         <div class="pdp-main-stage" id="pdpMainStage">
                             <img src="${currentImg.url}" alt="${p.title}">
-                            <div class="pdp-stage-badge">${currentImg.tag || '主视角渲染'}</div>
+                            <div class="pdp-stage-badge">${currentImg.tag || '主视角'}</div>
                         </div>
                     </div>
 
                     <!-- 右栏：核心卖点与转化要素 -->
                     <div class="pdp-info-col">
-                        <a href="javascript:void(0)" onclick="switchNav('home')" class="pdp-store-link">访问 KING INFLATABLES 官方品牌店铺</a>
+                        <a href="javascript:void(0)" onclick="switchNav('home')" class="pdp-store-link">访问 KING 品牌官方旗舰店</a>
                         <h1 class="pdp-title">${p.title}</h1>
                         
                         <div class="pdp-rating-row">
                             <span class="pdp-stars">★★★★★</span>
                             <span class="pdp-rating-score">4.9 颗星</span>
-                            <a href="#reviews" class="pdp-rating-count">(2,418 条真实好评)</a>
+                            <a href="#reviews" class="pdp-rating-count">(2,418 条买家好评)</a>
                             <div class="choice-badge">Amazon's <span>Choice</span></div>
                         </div>
 
@@ -622,17 +609,17 @@
                             <div class="in-stock">现货在售 · 亚马逊自营物流发货</div>
                         </div>
 
-                        <!-- 工业级核心参数表 -->
+                        <!-- 规格参数表 -->
                         <div class="pdp-specs-grid">
                             <div class="spec-item">产品款号: <strong>${p.id}</strong></div>
-                            <div class="spec-item">执行标准: <strong>${p.compliance || 'ASTM-F963 & CPSC'}</strong></div>
+                            <div class="spec-item">安全标准: <strong>${p.compliance || 'ASTM-F963 & CPSC'}</strong></div>
                             <div class="spec-item">核心材质: <strong>0.55mm 夹网 PVC</strong></div>
-                            <div class="spec-item">动力配置: <strong>配备 950W 工业级风机</strong></div>
+                            <div class="spec-item">配套动力: <strong>950W 工业级防水风机</strong></div>
                         </div>
 
                         <!-- 核心五点卖点描述 (About this item) -->
                         <div class="pdp-bullets-box">
-                            <h3>关于该商品 (核心卖点)</h3>
+                            <h3>关于该商品</h3>
                             <ul class="pdp-bullets-list">
                                 <li class="pdp-bullet">
                                     <strong>【商用级耐磨耐用】:</strong> 采用 0.55mm 高强度抗撕裂加厚夹网 PVC，关键承重与跳跃受力点均经过双针至四道车缝精密加固。
@@ -647,20 +634,24 @@
                                     <strong>【开箱即玩全套配件】:</strong> 出厂标配重型地锚地钉、高韧性修补包与加厚加大便携收纳包，运输存放省心便捷。
                                 </li>
                                 <li class="pdp-bullet">
-                                    <strong>【全天候防风防紫外线】:</strong> 外层防紫外线 UV 涂层与专业防水面料，有效抵御户外烈日曝晒与雨雪天气，经久耐用。
+                                    <strong>【全天候防风防雨】:</strong> 外层防紫外线 UV 涂层与专业防水面料，有效抵御户外烈日曝晒与雨雪天气，经久耐用。
                                 </li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
-                <!-- 下方：A+ 官方品牌长卷流 (绝对无缝拼合) -->
-                <div class="pdp-aplus-section">
-                    <div class="aplus-heading">来自制造商 · A+ 官方品牌故事长卷</div>
-                    <div class="aplus-flow">
+                <!-- 3. 亚马逊官方标准 970px A+ 模块流 (模块之间保留 24px 标准缝隙) -->
+                <div class="pdp-aplus-wrapper">
+                    <div class="aplus-brand-header">
+                        <span>来自制造商 · 商品描述 (A+ 页面)</span>
+                        <span>Amazon Standard A+ Content</span>
+                    </div>
+
+                    <div class="aplus-standard-container">
                         ${(p.richContent && p.richContent.modules && p.richContent.modules.length > 0) ? p.richContent.modules.map(mod => `
-                            <div class="aplus-slice">
-                                <img src="${mod.imageUrl}" alt="A+ 详情切片" loading="lazy">
+                            <div class="aplus-module-block">
+                                <img src="${mod.imageUrl}" alt="A+ 模块展示" loading="lazy">
                             </div>
                         `).join('') : '<div style="color:var(--text-muted); padding:60px; text-align:center;">商品图纸与 A+ 正在上传中</div>'}
                     </div>
@@ -670,6 +661,7 @@
             app.innerHTML = html;
         }
 
+        // 主图視窗单独更新
         function renderPDPStageOnly() {
             const product = allProducts.find(p => p.id === currentPDPId);
             if (!product) return;
@@ -683,9 +675,41 @@
             if (stage) {
                 stage.innerHTML = `
                     <img src="${currentImg.url}" alt="${product.title}">
-                    <div class="pdp-stage-badge">${currentImg.tag || '主视角渲染'}</div>
+                    <div class="pdp-stage-badge">${currentImg.tag || '主视角'}</div>
                 `;
             }
+        }
+
+        // 店招轮播逻辑
+        function nextBanner() {
+            currentBannerIndex = (currentBannerIndex + 1) % storeBanners.length;
+            updateBannerUI();
+        }
+
+        function prevBanner() {
+            currentBannerIndex = (currentBannerIndex - 1 + storeBanners.length) % storeBanners.length;
+            updateBannerUI();
+        }
+
+        function setBanner(idx) {
+            currentBannerIndex = idx;
+            updateBannerUI();
+        }
+
+        function updateBannerUI() {
+            document.querySelectorAll('.banner-slide').forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentBannerIndex);
+            });
+            document.querySelectorAll('.dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentBannerIndex);
+            });
+        }
+
+        function startBannerAutoPlay() {
+            clearInterval(bannerTimer);
+            bannerTimer = setInterval(() => {
+                nextBanner();
+            }, 6000);
         }
 
         function getCategoryShortName(key) {
@@ -696,11 +720,6 @@
                 'aesthetic-bubble': '网红露营泡泡屋'
             };
             return map[key] || '商用充气系列';
-        }
-
-        function getCategorySampleImg(key) {
-            const match = allProducts.find(p => p.categoryKey === key && p.gallery && p.gallery.length > 0);
-            return match ? match.gallery[0].url : '';
         }
 
         init();
