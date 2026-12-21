@@ -230,9 +230,27 @@
         .pdp-thumb.active { border-color: var(--amz-gold); opacity: 1; box-shadow: 0 0 10px rgba(254,189,105,0.3); }
         .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
         
-        .pdp-main-stage { flex-grow: 1; height: 540px; background: #000; border-radius: 12px; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-        .pdp-main-stage img { max-width: 92%; max-height: 92%; object-fit: contain; }
-        .pdp-stage-badge { position: absolute; bottom: 14px; left: 14px; background: rgba(0,0,0,0.85); color: #fff; font-size: 0.75rem; padding: 4px 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15); }
+        .pdp-main-stage { 
+            flex-grow: 1; 
+            aspect-ratio: 1 / 1; 
+            width: 100%;
+            height: auto;
+            max-height: 560px; 
+            background: #000; 
+            border-radius: 12px; 
+            border: 1px solid var(--card-border); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .pdp-main-stage img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block;
+        }
 
         /* 右栏：真实转化要素与核心五点 */
         .pdp-info-col { display: flex; flex-direction: column; }
@@ -543,11 +561,7 @@
                                     <span>4.9</span>
                                     <span class="card-reviews">(${reviews})</span>
                                 </div>
-                                <div class="card-price-row">
-                                    <span class="card-price"><sup>$</sup>${price}</span>
-                                    <span class="prime-badge">prime</span>
                                 </div>
-                            </div>
                         </div>
                         `;
                     }).join('')}
@@ -586,7 +600,6 @@
                         </div>
                         <div class="pdp-main-stage" id="pdpMainStage">
                             <img src="${currentImg.url}" alt="${p.title}">
-                            <div class="pdp-stage-badge">${currentImg.tag || '主视角'}</div>
                         </div>
                     </div>
 
@@ -641,13 +654,8 @@
                     </div>
                 </div>
 
-                <!-- 3. 亚马逊官方标准 970px A+ 模块流 (模块之间保留 24px 标准缝隙) -->
+                <!-- 3. 亚马逊官方标准 970px A+ 模块流 (无杂音标题，保留 24px 标准缝隙) -->
                 <div class="pdp-aplus-wrapper">
-                    <div class="aplus-brand-header">
-                        <span>来自制造商 · 商品描述 (A+ 页面)</span>
-                        <span>Amazon Standard A+ Content</span>
-                    </div>
-
                     <div class="aplus-standard-container">
                         ${(p.richContent && p.richContent.modules && p.richContent.modules.length > 0) ? p.richContent.modules.map(mod => `
                             <div class="aplus-module-block">
@@ -675,7 +683,6 @@
             if (stage) {
                 stage.innerHTML = `
                     <img src="${currentImg.url}" alt="${product.title}">
-                    <div class="pdp-stage-badge">${currentImg.tag || '主视角'}</div>
                 `;
             }
         }
