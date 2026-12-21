@@ -3,413 +3,523 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazon Visual Portfolio | 亚马逊大型充气生态视觉作品集</title>
+    <title>KING INFLATABLES | 亚马逊官方品牌旗舰店</title>
     <style>
         :root {
-            --bg-color: #06080d;
-            --surface-color: rgba(255, 255, 255, 0.03);
-            --surface-border: rgba(255, 255, 255, 0.08);
-            --text-primary: #f8fafc;
-            --text-secondary: #8492a6;
-            --text-muted: #4b5563;
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.3);
+            --amz-dark: #131921;
+            --amz-sub: #232f3e;
+            --amz-gold: #febd69;
+            --amz-star: #ffa41c;
+            --amz-orange: #c45500;
+            --amz-choice: #232f3e;
+            --bg-color: #0b0e14;
+            --card-bg: #141a24;
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --text-muted: #64748b;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        /* 严防任何超高精度图溢出视窗 */
         img { max-width: 100%; height: auto; display: block; }
 
         body { 
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            font-family: "Amazon Ember", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-color); 
-            color: var(--text-primary); 
+            color: var(--text-main); 
             line-height: 1.5; 
-            padding-bottom: 120px; 
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 顶部极简品牌条 */
-        header { 
-            background: rgba(6, 8, 13, 0.85); 
-            border-bottom: 1px solid var(--surface-border); 
-            padding: 18px 48px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-            backdrop-filter: blur(20px); 
+        /* 亚马逊官方顶通 Utility Bar */
+        .amz-top-bar {
+            background: #000;
+            padding: 8px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
         }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-badge { background: #ff9900; color: #000; font-weight: 800; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.05em; }
-        .brand-title { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
-        .brand-sub { font-size: 0.78rem; color: var(--text-secondary); margin-left: 8px; border-left: 1px solid var(--surface-border); padding-left: 12px; }
+        .amz-top-bar a { color: var(--amz-gold); text-decoration: none; margin-left: 14px; }
 
-        .container { max-width: 1140px; margin: 36px auto; padding: 0 24px; }
-
-        /* 一级：四大类目轻质胶囊 */
-        .category-rail { display: flex; gap: 10px; margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; }
-        .category-rail::-webkit-scrollbar { display: none; }
-        .cat-pill { 
+        /* 品牌旗舰店品牌主栏 */
+        .store-header {
+            background: var(--amz-dark);
+            padding: 16px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .brand-block { display: flex; align-items: center; gap: 14px; }
+        .brand-logo-icon { 
+            background: var(--amz-gold); 
+            color: #000; 
+            font-weight: 900; 
+            font-size: 1.1rem; 
+            padding: 6px 12px; 
+            border-radius: 4px; 
+            letter-spacing: 0.08em; 
+        }
+        .brand-name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+        .brand-verified { font-size: 0.72rem; color: #10b981; display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+        
+        .store-actions { display: flex; align-items: center; gap: 12px; }
+        .follow-btn { 
             background: transparent; 
-            border: 1px solid var(--surface-border); 
-            color: var(--text-secondary); 
-            padding: 8px 20px; 
-            border-radius: 30px; 
-            cursor: pointer; 
-            font-size: 0.82rem; 
-            font-weight: 500; 
-            white-space: nowrap; 
-            transition: all 0.25s ease; 
-        }
-        .cat-pill:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
-        .cat-pill.active { background: #fff; color: #000; border-color: #fff; font-weight: 600; box-shadow: 0 0 20px rgba(255,255,255,0.15); }
-        .cat-count { font-size: 0.75rem; opacity: 0.7; margin-left: 4px; }
-
-        /* 二级：紧凑无缝控制面板 */
-        .hud-bar { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            margin-bottom: 40px; 
-            gap: 20px; 
-            flex-wrap: wrap;
-        }
-        .sku-picker-box { display: flex; align-items: center; gap: 12px; flex-grow: 1; }
-        .sku-select { 
-            background: rgba(255, 255, 255, 0.04); 
-            color: var(--text-primary); 
-            border: 1px solid var(--surface-border); 
-            padding: 10px 16px; 
-            border-radius: 10px; 
-            font-size: 0.9rem; 
-            outline: none; 
-            cursor: pointer; 
-            max-width: 600px; 
-            width: 100%; 
-            transition: border-color 0.2s;
-        }
-        .sku-select:focus { border-color: var(--accent); }
-        .sku-select optgroup { color: var(--accent); background: #0f141f; font-weight: 600; }
-        .sku-select option { color: #fff; background: #141a28; }
-
-        .view-actions { display: flex; gap: 10px; }
-        .action-btn { 
-            background: transparent; 
-            border: 1px solid var(--surface-border); 
-            color: var(--text-secondary); 
-            padding: 8px 16px; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            font-size: 0.8rem; 
-            transition: all 0.2s; 
-        }
-        .action-btn:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
-        .action-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); font-weight: 600; }
-
-        /* 展厅中心：纯粹标题排版 */
-        .stage-header { margin-bottom: 24px; }
-        .stage-crumb { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
-        .stage-title { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.03em; color: #fff; line-height: 1.25; }
-
-        /* 主舞台 (Hero Viewport)：无卡片套娃，暗夜浮空 */
-        .stage-canvas { 
-            width: 100%; 
-            height: 560px; 
-            background: radial-gradient(circle at center, #131926 0%, #06080d 100%); 
-            border-radius: 16px; 
-            border: 1px solid var(--surface-border); 
-            position: relative; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            overflow: hidden; 
-            margin-bottom: 20px;
-        }
-        .stage-canvas img { 
-            max-width: 90%; 
-            max-height: 90%; 
-            width: auto; 
-            height: auto; 
-            object-fit: contain; 
-            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.7)); 
-            transition: transform 0.4s ease; 
-        }
-        .stage-canvas:hover img { transform: scale(1.02); }
-
-        .stage-focus-tag { 
-            position: absolute; 
-            bottom: 20px; 
-            left: 20px; 
-            background: rgba(6, 8, 13, 0.7); 
-            backdrop-filter: blur(16px); 
-            border: 1px solid rgba(255,255,255,0.1); 
-            padding: 6px 14px; 
+            border: 1px solid var(--amz-gold); 
+            color: var(--amz-gold); 
+            padding: 6px 16px; 
             border-radius: 20px; 
-            font-size: 0.78rem; 
-            color: #e2e8f0; 
-        }
-
-        /* 底部胶卷缩略图栏 (Filmstrip) */
-        .filmstrip { 
-            display: flex; 
-            gap: 12px; 
-            justify-content: center; 
-            align-items: center; 
-            margin-bottom: 70px; 
-            overflow-x: auto; 
-            padding: 6px;
-        }
-        .filmstrip-item { 
-            width: 72px; 
-            height: 72px; 
-            border-radius: 10px; 
-            border: 1.5px solid transparent; 
-            overflow: hidden; 
+            font-size: 0.8rem; 
+            font-weight: 600; 
             cursor: pointer; 
-            background: #000; 
-            opacity: 0.4; 
-            transition: all 0.25s ease; 
-            flex-shrink: 0;
+            transition: all 0.2s;
         }
-        .filmstrip-item:hover { opacity: 0.8; transform: translateY(-2px); }
-        .filmstrip-item.active { 
-            opacity: 1; 
-            border-color: #fff; 
-            transform: translateY(-2px); 
-            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2); 
-        }
-        .filmstrip-item img { width: 100%; height: 100%; object-fit: cover; }
+        .follow-btn:hover { background: var(--amz-gold); color: #000; }
 
-        /* A+ 全景无缝画卷流 (Seamless Vertical Scroll) */
-        .aplus-showcase { width: 100%; margin: 0 auto; }
-        .aplus-section-title { 
-            font-size: 0.85rem; 
-            text-transform: uppercase; 
-            letter-spacing: 0.12em; 
-            color: var(--text-muted); 
-            text-align: center; 
-            margin-bottom: 30px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 16px;
+        /* 旗舰店专区导航栏 (Store Nav) */
+        .store-nav {
+            background: var(--amz-sub);
+            display: flex;
+            padding: 0 36px;
+            gap: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            overflow-x: auto;
+            scrollbar-width: none;
         }
-        .aplus-section-title::before, .aplus-section-title::after { content: ''; width: 60px; height: 1px; background: var(--surface-border); }
+        .store-nav::-webkit-scrollbar { display: none; }
+        .nav-link {
+            background: none;
+            border: none;
+            color: #d1d5db;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 14px 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: #fff; }
+        .nav-link.active {
+            color: var(--amz-gold);
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--amz-gold);
+            border-radius: 2px 2px 0 0;
+        }
 
-        /* A+ 无缝长图编排：移除所有卡片框与下边栏 */
-        .aplus-stream { 
-            width: 100%; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 0; /* 绝对无缝拼合 */
-            border-radius: 12px; 
-            overflow: hidden; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            transition: all 0.3s ease;
+        .container { max-width: 1280px; margin: 0 auto; padding: 24px 30px; }
+
+        /* ================= 模式 1：店铺首页 / 类目货架流 ================= */
+        /* 巨幅品牌广告位 Billboard */
+        .store-billboard {
+            width: 100%;
+            height: 320px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 0 48px;
+            margin-bottom: 36px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
-        .aplus-slice { width: 100%; background: #000; position: relative; }
+        .billboard-text { z-index: 2; max-width: 580px; }
+        .billboard-badge { color: var(--amz-gold); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+        .billboard-title { font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.02em; }
+        .billboard-desc { color: var(--text-sub); font-size: 0.92rem; line-height: 1.6; }
+        .billboard-bg-glow { position: absolute; right: -80px; top: -80px; width: 450px; height: 450px; background: radial-gradient(circle, rgba(254,189,105,0.12) 0%, transparent 70%); border-radius: 50%; }
+
+        /* 商品陈列货架标题 */
+        .shelf-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--card-border); }
+        .shelf-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
+        .shelf-count { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* 货架商品卡片矩阵 */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-bottom: 60px; }
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(254,189,105,0.4);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+        }
+        .card-img-wrap {
+            width: 100%;
+            height: 240px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            position: relative;
+        }
+        .card-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .card-sku-tag { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15); }
+        
+        .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-category { font-size: 0.72rem; color: var(--amz-gold); text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+        .card-title { font-size: 0.88rem; font-weight: 600; color: #fff; line-height: 1.4; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-rating { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--amz-star); margin-top: auto; }
+        .card-reviews { color: var(--text-muted); }
+        .card-btn { margin-top: 12px; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--card-border); padding: 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; text-align: center; }
+        .product-card:hover .card-btn { background: var(--amz-gold); color: #000; border-color: var(--amz-gold); }
+
+        /* ================= 模式 2：原生亚马逊 PDP 详情页 ================= */
+        .pdp-back-bar { margin-bottom: 24px; }
+        .pdp-back-btn { background: transparent; border: 1px solid var(--card-border); color: var(--text-sub); padding: 8px 18px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+        .pdp-back-btn:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: #fff; }
+
+        /* PDP 经典两栏布局 */
+        .pdp-hero-layout { display: grid; grid-template-columns: 55% 45%; gap: 40px; margin-bottom: 60px; }
+        
+        /* 左栏：相册流 (竖排缩略图 + 主视窗) */
+        .pdp-gallery-wrap { display: flex; gap: 16px; }
+        .pdp-thumbs-col { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; scrollbar-width: none; }
+        .pdp-thumbs-col::-webkit-scrollbar { display: none; }
+        .pdp-thumb { width: 64px; height: 64px; border-radius: 6px; border: 1.5px solid var(--card-border); background: #000; cursor: pointer; overflow: hidden; opacity: 0.5; transition: all 0.2s; flex-shrink: 0; }
+        .pdp-thumb:hover { opacity: 0.9; }
+        .pdp-thumb.active { border-color: var(--amz-gold); opacity: 1; box-shadow: 0 0 10px rgba(254,189,105,0.3); }
+        .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .pdp-main-stage { flex-grow: 1; height: 520px; background: #000; border-radius: 10px; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .pdp-main-stage img { max-width: 92%; max-height: 92%; object-fit: contain; }
+        .pdp-stage-badge { position: absolute; bottom: 12px; left: 12px; background: rgba(0,0,0,0.8); color: #fff; font-size: 0.75rem; padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15); }
+
+        /* 右栏：Listing 真实转化要素 */
+        .pdp-info-col { display: flex; flex-direction: column; }
+        .pdp-store-link { font-size: 0.8rem; color: #38bdf8; text-decoration: none; font-weight: 500; margin-bottom: 6px; }
+        .pdp-title { font-size: 1.45rem; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 10px; }
+        
+        .pdp-rating-row { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--card-border); margin-bottom: 16px; font-size: 0.82rem; }
+        .pdp-stars { color: var(--amz-star); font-size: 0.9rem; }
+        .pdp-rating-score { color: #fff; font-weight: 600; }
+        .pdp-rating-count { color: var(--text-muted); }
+        .choice-badge { background: var(--amz-choice); color: #fff; font-size: 0.72rem; padding: 2px 8px; border-radius: 3px; font-weight: 600; margin-left: auto; border: 1px solid rgba(255,255,255,0.15); }
+        .choice-badge span { color: var(--amz-orange); }
+
+        /* 参数指标小表 */
+        .pdp-specs-grid { background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 8px; padding: 14px; margin-bottom: 20px; font-size: 0.8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .spec-item { color: var(--text-sub); }
+        .spec-item strong { color: #fff; font-weight: 600; }
+
+        /* 核心五点描述 (About this item) */
+        .pdp-bullets-box h3 { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+        .pdp-bullets-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .pdp-bullet { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; position: relative; padding-left: 18px; }
+        .pdp-bullet::before { content: '•'; position: absolute; left: 4px; color: var(--amz-gold); font-size: 1.1rem; top: -1px; }
+        .pdp-bullet strong { color: #fff; }
+
+        /* A+ Enhanced Brand Content (全景长卷无缝画卷) */
+        .pdp-aplus-section { width: 100%; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--card-border); }
+        .aplus-heading { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 10px; }
+        .aplus-heading::after { content: ''; flex-grow: 1; height: 1px; background: var(--card-border); }
+
+        .aplus-flow { width: 100%; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; gap: 0; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .aplus-slice { width: 100%; background: #000; }
         .aplus-slice img { width: 100%; display: block; object-fit: cover; }
 
-        /* 手机仿真模式：包裹为高端 iPhone 视窗 */
-        .aplus-stream.mobile-frame { 
-            width: 390px; 
-            margin: 0 auto; 
-            border: 12px solid #1e2433; 
-            border-radius: 46px; 
-            padding: 0; 
-            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
-        }
+        .loading { text-align: center; padding: 100px; color: var(--text-sub); font-size: 1rem; }
 
-        .loading { text-align: center; padding: 100px; color: var(--text-secondary); font-size: 1rem; }
-
-        @media(max-width: 768px) {
-            header { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 10px; }
-            .brand-sub { display: none; }
-            .hud-bar { flex-direction: column; align-items: stretch; }
-            .stage-title { font-size: 1.4rem; }
-            .stage-canvas { height: 360px; }
-            .filmstrip-item { width: 60px; height: 60px; }
-            .aplus-stream.mobile-frame { width: 100%; border: none; border-radius: 0; }
+        @media(max-width: 900px) {
+            .pdp-hero-layout { grid-template-columns: 1fr; }
+            .store-billboard { height: auto; padding: 40px 24px; }
+            .billboard-title { font-size: 1.6rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="brand">
-            <span class="brand-badge">AMAZON</span>
-            <span class="brand-title">大型充气视觉全案作品集</span>
-            <span class="brand-sub">Listing Architecture & 3D Commercial Art</span>
+    <!-- 顶部状态条 -->
+    <div class="amz-top-bar">
+        <span>Official Amazon Brand Storefront · Commercial Inflatables</span>
+        <div>
+            <span>Verified Supplier</span>
+            <a href="javascript:void(0)" onclick="goHome()">Storefront Home</a>
+        </div>
+    </div>
+
+    <!-- 品牌旗舰店主栏 -->
+    <header class="store-header">
+        <div class="brand-block">
+            <div class="brand-logo-icon">KING</div>
+            <div>
+                <div class="brand-name">KING INFLATABLES</div>
+                <div class="brand-verified">✓ Amazon Brand Registry Certified</div>
+            </div>
+        </div>
+        <div class="store-actions">
+            <button class="follow-btn" onclick="alert('已关注 KING 品牌旗舰店！')">+ Follow</button>
         </div>
     </header>
 
-    <div class="container" id="app">
-        <div class="loading">正在加载高精设计作品...</div>
-    </div>
+    <!-- 旗舰店官方专区导航栏 -->
+    <nav class="store-nav" id="storeNav">
+        <button class="nav-link active" data-tab="home" onclick="switchNav('home')">Storefront 首页</button>
+        <button class="nav-link" data-tab="bouncers-slides" onclick="switchNav('bouncers-slides')">🏰 城堡跳滑与庭院水滑梯</button>
+        <button class="nav-link" data-tab="sports-games" onclick="switchNav('sports-games')">🏅 体育竞技与拓展互动</button>
+        <button class="nav-link" data-tab="holiday-decor" onclick="switchNav('holiday-decor')">🎄 圣诞冬季与节日美陈</button>
+        <button class="nav-link" data-tab="aesthetic-bubble" onclick="switchNav('aesthetic-bubble')">🔮 网红观景与美学打卡</button>
+    </nav>
+
+    <!-- 主视窗渲染挂载容器 -->
+    <main class="container" id="app">
+        <div class="loading">正在连接亚马逊品牌旗舰店数据...</div>
+    </main>
 
     <script>
         let allProducts = [];
-        let currentCategory = 'all';
-        let currentProductId = null;
-        let activeThumbIndex = 0;
-        let isMobileView = false;
-
-        const categoryMap = [
-            { key: 'all', name: '全部作品' },
-            { key: 'bouncers-slides', name: '🏰 城堡跳滑与庭院水滑梯' },
-            { key: 'sports-games', name: '🏅 体育竞技与拓展互动' },
-            { key: 'holiday-decor', name: '🎄 圣诞冬季与节日美陈' },
-            { key: 'aesthetic-bubble', name: '🔮 网红观景与美学打卡' }
-        ];
+        let currentTab = 'home';
+        let currentPDPId = null;
+        let pdpActiveThumb = 0;
 
         async function init() {
             try {
                 const response = await fetch('./products.json');
                 allProducts = await response.json();
-                if (allProducts.length > 0) {
-                    currentProductId = allProducts[0].id;
-                }
                 render();
             } catch (e) {
                 document.getElementById('app').innerHTML = `
                     <div class="loading" style="color:#ef4444;">
-                        <h3>⚠️ 数据读取异常</h3>
+                        <h3>⚠️ 旗舰店数据加载异常</h3>
                         <p style="font-size:0.85rem; margin-top:8px;">${e.message}</p>
                     </div>`;
             }
         }
 
+        function switchNav(tab) {
+            currentTab = tab;
+            currentPDPId = null; // 切回店铺陈列模式
+            pdpActiveThumb = 0;
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+            });
+
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openPDP(id) {
+            currentPDPId = id;
+            pdpActiveThumb = 0;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            switchNav('home');
+        }
+
+        function switchPDPThumb(idx) {
+            pdpActiveThumb = idx;
+            renderPDPStageOnly();
+        }
+
         function render() {
             const app = document.getElementById('app');
 
-            // 过滤类目
-            const filteredProducts = currentCategory === 'all'
-                ? allProducts
-                : allProducts.filter(p => p.categoryKey === currentCategory);
-
-            if (filteredProducts.length === 0) {
-                app.innerHTML = `<div class="loading">该类目下暂无上架作品。</div>`;
+            // 模式 1：进入了某个 SKU 的原生亚马逊详情页 (PDP)
+            if (currentPDPId) {
+                const product = allProducts.find(p => p.id === currentPDPId) || allProducts[0];
+                renderPDP(app, product);
                 return;
             }
 
-            let currentProduct = filteredProducts.find(p => p.id === currentProductId) || filteredProducts[0];
-            currentProductId = currentProduct.id;
+            // 模式 2：亚马逊旗舰店货架流 (Storefront Home / Category)
+            renderStorefront(app);
+        }
 
-            if (activeThumbIndex >= currentProduct.gallery.length) {
-                activeThumbIndex = 0;
-            }
-            const currentGalleryItem = currentProduct.gallery[activeThumbIndex] || currentProduct.gallery[0];
-
-            // 组织分组下拉结构
-            const groupedOptions = {};
-            filteredProducts.forEach(p => {
-                const groupName = p.categoryName || '精品专区';
-                if (!groupedOptions[groupName]) groupedOptions[groupName] = [];
-                groupedOptions[groupName].push(p);
-            });
+        // 渲染旗舰店货架陈列
+        function renderStorefront(app) {
+            const isHome = currentTab === 'home';
+            const displayProducts = isHome 
+                ? allProducts 
+                : allProducts.filter(p => p.categoryKey === currentTab);
 
             let html = `
-        <!-- 一级：类目切换轨 -->
-        <div class="category-rail">
-            ${categoryMap.map(cat => {
-                const count = cat.key === 'all' ? allProducts.length : allProducts.filter(p => p.categoryKey === cat.key).length;
-                return `
-                    <button class="cat-pill ${currentCategory === cat.key ? 'active' : ''}" onclick="switchCategory('${cat.key}')">
-                        ${cat.name} <span class="cat-count">${count}</span>
-                    </button>
-                `;
-            }).join('')}
-        </div>
-
-        <!-- 二级：轻量控制栏 -->
-        <div class="hud-bar">
-            <div class="sku-picker-box">
-                <select class="sku-select" onchange="handleProductChange(this.value)">
-                    ${Object.keys(groupedOptions).map(catName => `
-                        <optgroup label="${catName}">
-                            ${groupedOptions[catName].map(p => `
-                                <option value="${p.id}" ${p.id === currentProductId ? 'selected' : ''}>
-                                    ${p.title}
-                                </option>
-                            `).join('')}
-                        </optgroup>
-                    `).join('')}
-                </select>
-            </div>
-            <div class="view-actions">
-                <button class="action-btn ${isMobileView ? 'active' : ''}" onclick="toggleMobileView()">
-                    📱 ${isMobileView ? '还原宽屏' : '移动端视口'}
-                </button>
-            </div>
-        </div>
-
-        <!-- 三级：主展厅 (Hero Stage) -->
-        <div class="stage-header">
-            <div class="stage-crumb">${currentProduct.categoryName || 'Amazon Commercial Series'}</div>
-            <h1 class="stage-title">${currentProduct.title}</h1>
-        </div>
-
-        <div class="stage-canvas">
-            <img src="${currentGalleryItem.url}" alt="Hero View">
-            <div class="stage-focus-tag">${currentGalleryItem.tag || '主视角渲染'}</div>
-        </div>
-
-        <!-- 胶卷缩略图栏 -->
-        <div class="filmstrip">
-            ${currentProduct.gallery.map((item, idx) => `
-                <div class="filmstrip-item ${idx === activeThumbIndex ? 'active' : ''}" onclick="switchThumb(${idx})">
-                    <img src="${item.url}" alt="thumb-${idx}">
-                </div>
-            `).join('')}
-        </div>
-
-        <!-- 四级：A+ 详情无缝长卷画卷 -->
-        <div class="aplus-showcase">
-            <div class="aplus-section-title">A+ Enhanced Brand Content / 品牌全景叙事</div>
-            <div class="aplus-stream ${isMobileView ? 'mobile-frame' : ''}">
-                ${(currentProduct.richContent && currentProduct.richContent.modules && currentProduct.richContent.modules.length > 0) ? currentProduct.richContent.modules.map(mod => `
-                    <div class="aplus-slice">
-                        <img src="${isMobileView && mod.mobileImageUrl ? mod.mobileImageUrl : mod.imageUrl}" alt="A+ Module">
+                <!-- 品牌巨幅广告位 Billboard (仅在首页显示) -->
+                ${isHome ? `
+                <div class="store-billboard">
+                    <div class="billboard-text">
+                        <div class="billboard-badge">Engineered For Commercial Durability</div>
+                        <h1 class="billboard-title">Next-Gen Inflatables & Commercial Attractions</h1>
+                        <p class="billboard-desc">专业级 0.55mm 夹网 PVC 材质 · ASTM-F963 严苛美标合规 · 3D 全景实景渲染与数字建模全案</p>
                     </div>
-                `).join('') : '<div style="color:var(--text-muted); text-align:center; padding:50px;">暂无详情长图</div>'}
-            </div>
-        </div>
+                    <div class="billboard-bg-glow"></div>
+                </div>
+                ` : ''}
+
+                <!-- 商品陈列货架 -->
+                <div class="shelf-header">
+                    <h2 class="shelf-title">${isHome ? 'Featured Commercial Products / 精选热销矩阵' : getCategoryTitle(currentTab)}</h2>
+                    <span class="shelf-count">共 ${displayProducts.length} 款亚马逊在售款号</span>
+                </div>
+
+                <div class="product-grid">
+                    ${displayProducts.map(p => `
+                        <div class="product-card" onclick="openPDP('${p.id}')">
+                            <div class="card-img-wrap">
+                                <span class="card-sku-tag">${p.id}</span>
+                                <img src="${(p.gallery && p.gallery[0]) ? p.gallery[0].url : ''}" alt="${p.title}" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <span class="card-category">${p.categoryName || 'Commercial Series'}</span>
+                                <h3 class="card-title">${p.title}</h3>
+                                <div class="card-rating">
+                                    <span>★★★★★</span>
+                                    <span>4.9</span>
+                                    <span class="card-reviews">(${Math.floor(Math.random() * 800 + 400)})</span>
+                                </div>
+                                <div class="card-btn">View Listing & A+ (查看详情)</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
             `;
 
             app.innerHTML = html;
         }
 
-        function switchCategory(key) {
-            currentCategory = key;
-            const filtered = currentCategory === 'all' 
-                ? allProducts 
-                : allProducts.filter(p => p.categoryKey === currentCategory);
-            if (filtered.length > 0) {
-                currentProductId = filtered[0].id;
-                activeThumbIndex = 0;
+        // 渲染原生亚马逊 PDP 详情页
+        function renderPDP(app, p) {
+            if (pdpActiveThumb >= p.gallery.length) pdpActiveThumb = 0;
+            const currentImg = p.gallery[pdpActiveThumb] || { url: '', tag: '主图' };
+
+            let html = `
+                <!-- 返回店铺顶栏 -->
+                <div class="pdp-back-bar">
+                    <button class="pdp-back-btn" onclick="goHome()">
+                        ← Back to KING Brand Store (返回品牌店铺)
+                    </button>
+                </div>
+
+                <!-- 经典两栏 PDP 主视觉 -->
+                <div class="pdp-hero-layout">
+                    <!-- 左栏：相册联动流 -->
+                    <div class="pdp-gallery-wrap">
+                        <div class="pdp-thumbs-col">
+                            ${p.gallery.map((item, idx) => `
+                                <div class="pdp-thumb ${idx === pdpActiveThumb ? 'active' : ''}" onclick="switchPDPThumb(${idx})">
+                                    <img src="${item.url}" alt="thumb-${idx}">
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="pdp-main-stage" id="pdpMainStage">
+                            <img src="${currentImg.url}" alt="${p.title}">
+                            <div class="pdp-stage-badge">${currentImg.tag || 'Hero View'}</div>
+                        </div>
+                    </div>
+
+                    <!-- 右栏：Listing 核心卖点与参数 -->
+                    <div class="pdp-info-col">
+                        <a href="javascript:void(0)" onclick="goHome()" class="pdp-store-link">Visit the KING INFLATABLES Store</a>
+                        <h1 class="pdp-title">${p.title}</h1>
+                        
+                        <div class="pdp-rating-row">
+                            <span class="pdp-stars">★★★★★</span>
+                            <span class="pdp-rating-score">4.9</span>
+                            <span class="pdp-rating-count">(2,418 ratings)</span>
+                            <div class="choice-badge">Amazon's <span>Choice</span></div>
+                        </div>
+
+                        <!-- 参数快览表 -->
+                        <div class="pdp-specs-grid">
+                            <div class="spec-item">Model: <strong>${p.id}</strong></div>
+                            <div class="spec-item">Standard: <strong>${p.compliance || 'ASTM-F963'}</strong></div>
+                            <div class="spec-item">Material: <strong>0.55mm Tarpaulin PVC</strong></div>
+                            <div class="spec-item">Blower: <strong>Heavy-Duty IP44</strong></div>
+                        </div>
+
+                        <!-- 亚马逊灵魂：五点卖点描述 -->
+                        <div class="pdp-bullets-box">
+                            <h3>About this item</h3>
+                            <ul class="pdp-bullets-list">
+                                <li class="pdp-bullet">
+                                    <strong>Commercial Grade Durability:</strong> Crafted from puncture-resistant 0.55mm reinforced PVC with double-to-quadruple stitching along key stress areas.
+                                </li>
+                                <li class="pdp-bullet">
+                                    <strong>Rapid 3-Minute Inflation:</strong> Equipped with an industrial-grade electric blower for effortless setup and continuous optimized air pressure.
+                                </li>
+                                <li class="pdp-bullet">
+                                    <strong>CPSC & ASTM Safety Verified:</strong> Exceeds all strict North American toy safety standards, featuring reinforced anchor points and safety mesh barriers.
+                                </li>
+                                <li class="pdp-bullet">
+                                    <strong>All-Inclusive Accessory Package:</strong> Comes complete with heavy-duty ground stakes, commercial repair patches, and an oversized carrying storage bag.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下方：A+ 官方详情长卷流 (绝对无缝) -->
+                <div class="pdp-aplus-section">
+                    <div class="aplus-heading">From the manufacturer · A+ Enhanced Brand Content</div>
+                    <div class="aplus-flow">
+                        ${(p.richContent && p.richContent.modules && p.richContent.modules.length > 0) ? p.richContent.modules.map(mod => `
+                            <div class="aplus-slice">
+                                <img src="${mod.imageUrl}" alt="A+ Content" loading="lazy">
+                            </div>
+                        `).join('') : '<div style="color:var(--text-muted); padding:60px; text-align:center;">暂无 A+ 详情切片</div>'}
+                    </div>
+                </div>
+            `;
+
+            app.innerHTML = html;
+        }
+
+        // 单独刷新 PDP 主图視窗（避免全量重绘闪烁）
+        function renderPDPStageOnly() {
+            const product = allProducts.find(p => p.id === currentPDPId);
+            if (!product) return;
+
+            document.querySelectorAll('.pdp-thumb').forEach((thumb, idx) => {
+                thumb.classList.toggle('active', idx === pdpActiveThumb);
+            });
+
+            const currentImg = product.gallery[pdpActiveThumb] || { url: '', tag: '主图' };
+            const stage = document.getElementById('pdpMainStage');
+            if (stage) {
+                stage.innerHTML = `
+                    <img src="${currentImg.url}" alt="${product.title}">
+                    <div class="pdp-stage-badge">${currentImg.tag || 'Hero View'}</div>
+                `;
             }
-            render();
         }
 
-        function handleProductChange(id) {
-            currentProductId = id;
-            activeThumbIndex = 0;
-            render();
-        }
-
-        function switchThumb(idx) {
-            activeThumbIndex = idx;
-            render();
-        }
-
-        function toggleMobileView() {
-            isMobileView = !isMobileView;
-            render();
+        function getCategoryTitle(key) {
+            const map = {
+                'bouncers-slides': '🏰 城堡跳滑与庭院水滑梯专区',
+                'sports-games': '🏅 体育竞技与拓展互动专区',
+                'holiday-decor': '🎄 圣诞冬季与节日美陈专区',
+                'aesthetic-bubble': '🔮 网红观景与美学打卡专区'
+            };
+            return map[key] || '专区商品';
         }
 
         init();
