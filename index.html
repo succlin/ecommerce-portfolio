@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>跨境电商视觉设计作品集 | Cross-Border E-Commerce Design Portfolio</title>
+    <title>Amazon Inflatable Visual Portfolio | 亚马逊大型充气生态视觉作品集</title>
     <style>
         :root {
-            --bg-color: #0f172a;
+            --bg-color: #0b1120;
             --card-bg: #1e293b;
+            --card-sub: #162032;
             --text-main: #f8fafc;
             --text-sub: #94a3b8;
             --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.25);
             --border: #334155;
             --tag-bg: rgba(56, 189, 248, 0.1);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
-        /* 核心防爆锁：严防任何超大分辨率原图溢出容器 */
+        /* 核心防爆锁：严禁任何超大尺寸渲染图溢出视窗 */
         img { max-width: 100%; height: auto; display: block; }
         
         body { 
@@ -28,29 +30,48 @@
             overflow-x: hidden;
         }
         
-        /* 顶部导航栏 */
+        /* 顶部品牌导航 */
         header { 
-            background: var(--card-bg); 
+            background: rgba(30, 41, 59, 0.95); 
             border-bottom: 1px solid var(--border); 
-            padding: 18px 40px; 
+            padding: 16px 36px; 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
             position: sticky; 
             top: 0; 
             z-index: 100; 
-            backdrop-filter: blur(8px); 
+            backdrop-filter: blur(12px); 
         }
-        .logo h1 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
-        .logo p { font-size: 0.8rem; color: var(--text-sub); }
-        
-        .platform-tabs { display: flex; gap: 8px; background: rgba(15, 23, 42, 0.6); padding: 5px; border-radius: 30px; border: 1px solid var(--border); }
-        .tab-btn { background: transparent; border: none; color: var(--text-sub); padding: 6px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.25s ease; }
-        .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #0f172a; }
+        .logo-wrap h1 { font-size: 1.2rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+        .logo-wrap p { font-size: 0.78rem; color: var(--text-sub); }
+        .brand-badge { background: #ff9900; color: #111; font-weight: 800; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; margin-right: 8px; }
 
-        .container { max-width: 1240px; margin: 24px auto; padding: 0 24px; }
+        .container { max-width: 1200px; margin: 24px auto; padding: 0 20px; }
         
-        /* 控制操作条 */
+        /* 一级：四大类目胶囊切换栏 */
+        .category-capsules { display: flex; gap: 10px; margin-bottom: 18px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+        .category-capsules::-webkit-scrollbar { display: none; }
+        .capsule-btn { 
+            background: var(--card-bg); 
+            border: 1px solid var(--border); 
+            color: var(--text-sub); 
+            padding: 8px 18px; 
+            border-radius: 24px; 
+            cursor: pointer; 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            white-space: nowrap; 
+            transition: all 0.25s ease; 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+        }
+        .capsule-btn:hover { border-color: var(--accent); color: var(--text-main); }
+        .capsule-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 700; box-shadow: 0 0 16px var(--accent-glow); }
+        .capsule-count { font-size: 0.75rem; opacity: 0.8; }
+
+        /* 二级：方式 B 结构化控制面板 */
         .control-panel { 
             display: flex; 
             justify-content: space-between; 
@@ -58,10 +79,14 @@
             margin-bottom: 24px; 
             background: var(--card-bg); 
             padding: 14px 20px; 
-            border-radius: 12px; 
+            border-radius: 14px; 
             border: 1px solid var(--border); 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2); 
+            gap: 16px; 
         }
-        .product-select { 
+        .sku-selector-wrap { display: flex; align-items: center; gap: 10px; flex-grow: 1; }
+        .sku-selector-wrap label { font-size: 0.82rem; color: var(--text-sub); white-space: nowrap; font-weight: 600; }
+        .sku-select { 
             background: var(--bg-color); 
             color: var(--text-main); 
             border: 1px solid var(--border); 
@@ -69,19 +94,24 @@
             border-radius: 8px; 
             font-size: 0.88rem; 
             outline: none; 
-            cursor: pointer;
-            max-width: 520px;
+            cursor: pointer; 
+            max-width: 580px; 
+            width: 100%; 
+            font-weight: 500; 
         }
-        .view-modes { display: flex; gap: 10px; }
+        .sku-select optgroup { font-weight: 700; color: var(--accent); background: #0f172a; }
+        .sku-select option { font-weight: 400; color: var(--text-main); background: #1e293b; }
+        
+        .view-modes { display: flex; gap: 10px; flex-shrink: 0; }
         .mode-btn { background: var(--bg-color); border: 1px solid var(--border); color: var(--text-sub); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
         .mode-btn.active { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); font-weight: 600; }
 
-        /* 居中巨幕展厅流 (Cinema Stage) */
+        /* 居中巨幕展厅卡片 (Hero Cinema Stage) */
         .showcase-stage-card { 
             background: var(--card-bg); 
             border-radius: 20px; 
             border: 1px solid var(--border); 
-            padding: 28px; 
+            padding: 26px; 
             margin-bottom: 30px; 
             box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
         }
@@ -91,21 +121,21 @@
             align-items: center; 
             flex-wrap: wrap; 
             gap: 12px; 
-            margin-bottom: 20px; 
-            padding-bottom: 16px; 
+            margin-bottom: 18px; 
+            padding-bottom: 14px; 
             border-bottom: 1px solid rgba(255,255,255,0.06); 
         }
-        .stage-title-wrap h2 { font-size: 1.35rem; font-weight: 700; color: var(--text-main); }
+        .stage-title-wrap h2 { font-size: 1.3rem; font-weight: 700; color: var(--text-main); }
         .stage-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .tag { background: var(--tag-bg); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(56,189,248,0.2); }
+        .tag { background: var(--tag-bg); color: var(--accent); padding: 3px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(56,189,248,0.2); }
         .tag-tool { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
 
-        /* 剧场主图视窗：定高限宽，绝对居中截断 */
+        /* 剧场视窗：硬核锁死高度，柔光暗角背景 */
         .cinema-viewport { 
             width: 100%; 
             height: 520px; 
-            max-height: 520px;
-            background: radial-gradient(circle at center, #1e293b 0%, #0b1120 100%); 
+            max-height: 520px; 
+            background: radial-gradient(circle at center, #1e293b 0%, #080d1a 100%); 
             border-radius: 14px; 
             border: 1px solid rgba(255,255,255,0.06); 
             position: relative; 
@@ -115,12 +145,12 @@
             overflow: hidden; 
         }
         .cinema-viewport img { 
-            max-width: 94%; 
-            max-height: 94%; 
-            width: auto;
-            height: auto;
+            max-width: 92%; 
+            max-height: 92%; 
+            width: auto; 
+            height: auto; 
             object-fit: contain; 
-            filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45)); 
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.55)); 
             transition: transform 0.3s ease; 
         }
         .cinema-viewport:hover img { transform: scale(1.015); }
@@ -128,9 +158,9 @@
         /* 视窗毛玻璃焦点浮层 */
         .stage-frosted-badge { 
             position: absolute; 
-            bottom: 16px; 
-            left: 16px; 
-            background: rgba(15, 23, 42, 0.78); 
+            bottom: 14px; 
+            left: 14px; 
+            background: rgba(11, 17, 32, 0.82); 
             backdrop-filter: blur(12px); 
             border: 1px solid rgba(255,255,255,0.12); 
             padding: 8px 16px; 
@@ -143,19 +173,19 @@
         }
         .stage-frosted-badge strong { color: var(--accent); }
 
-        /* 底部胶卷画廊 (Filmstrip) */
+        /* 底部胶卷缩略图相册 (Filmstrip) */
         .filmstrip-row { 
             display: flex; 
-            gap: 14px; 
+            gap: 12px; 
             justify-content: center; 
             align-items: center; 
-            padding-top: 22px; 
+            padding-top: 20px; 
             overflow-x: auto; 
             scrollbar-width: thin; 
         }
         .filmstrip-thumb { 
-            width: 76px; 
-            height: 76px; 
+            width: 74px; 
+            height: 74px; 
             border-radius: 10px; 
             border: 2px solid var(--border); 
             overflow: hidden; 
@@ -166,23 +196,14 @@
             opacity: 0.55; 
             transition: all 0.25s ease; 
         }
-        .filmstrip-thumb:hover { 
-            opacity: 0.85; 
-            border-color: rgba(56,189,248,0.5); 
-            transform: translateY(-2px); 
-        }
-        .filmstrip-thumb.active { 
-            opacity: 1; 
-            border-color: var(--accent); 
-            transform: translateY(-3px); 
-            box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35); 
-        }
+        .filmstrip-thumb:hover { opacity: 0.85; border-color: rgba(56,189,248,0.5); transform: translateY(-2px); }
+        .filmstrip-thumb.active { opacity: 1; border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 4px 16px var(--accent-glow); }
         .filmstrip-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* 引导下滚流分割线 */
+        /* 下滚引流分割线 */
         .stream-divider { 
             text-align: center; 
-            margin: 36px 0 28px 0; 
+            margin: 32px 0 24px 0; 
             color: var(--text-sub); 
             font-size: 0.75rem; 
             letter-spacing: 0.12em; 
@@ -195,7 +216,7 @@
         }
         .stream-divider::before, .stream-divider::after { content: ''; width: 80px; height: 1px; background: var(--border); }
 
-        /* Rich Content Section (A+ 模块化全景流) */
+        /* A+ 全景流模块 */
         .rich-section { 
             background: var(--card-bg); 
             border-radius: 20px; 
@@ -204,8 +225,8 @@
         }
         .rich-header { 
             font-size: 1.15rem; 
-            font-weight: 700;
-            margin-bottom: 24px; 
+            font-weight: 700; 
+            margin-bottom: 22px; 
             padding-bottom: 12px; 
             border-bottom: 1px solid var(--border); 
             display: flex; 
@@ -215,20 +236,20 @@
         
         .modules-wrapper { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; }
         .modules-wrapper.mobile-view { width: 380px; margin: 0 auto; border: 12px solid #334155; border-radius: 36px; padding: 10px; background: #000; }
-        .module-card { width: 100%; background: #000; border-radius: 10px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.05); }
+        .module-card { width: 100%; background: #000; border-radius: 10px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.06); }
         .module-card img { width: 100%; display: block; object-fit: cover; }
-        .module-info { padding: 10px 16px; background: #162032; color: var(--text-sub); font-size: 0.8rem; display: flex; justify-content: space-between; }
+        .module-info { padding: 10px 16px; background: var(--card-sub); color: var(--text-sub); font-size: 0.8rem; display: flex; justify-content: space-between; }
         
         .designer-spec { display: none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.85); color: var(--accent); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; border: 1px dashed var(--accent); backdrop-filter: blur(4px); }
         .show-spec .designer-spec { display: block; }
 
         .loading { text-align: center; padding: 60px; color: var(--text-sub); font-size: 1rem; }
-        
+
         @media(max-width: 768px) {
-            header { padding: 16px 20px; flex-direction: column; gap: 14px; }
-            .control-panel { flex-direction: column; gap: 12px; align-items: stretch; }
-            .product-select { max-width: 100%; }
-            .cinema-viewport { height: 360px; }
+            header { padding: 14px 20px; flex-direction: column; gap: 10px; }
+            .control-panel { flex-direction: column; align-items: stretch; }
+            .sku-select { max-width: 100%; }
+            .cinema-viewport { height: 350px; }
             .filmstrip-thumb { width: 60px; height: 60px; }
         }
     </style>
@@ -236,16 +257,9 @@
 <body>
 
     <header>
-        <div class="logo">
-            <h1>Cross-Border UI/UX Portfolio</h1>
-            <p>Amazon & Walmart & Wayfair & eBay Design Showcase</p>
-        </div>
-        <div class="platform-tabs" id="platformTabs">
-            <button class="tab-btn active" data-platform="all">全部平台</button>
-            <button class="tab-btn" data-platform="amazon">Amazon</button>
-            <button class="tab-btn" data-platform="walmart">Walmart</button>
-            <button class="tab-btn" data-platform="wayfair">Wayfair</button>
-            <button class="tab-btn" data-platform="ebay">eBay</button>
+        <div class="logo-wrap">
+            <h1><span class="brand-badge">AMAZON</span>大型充气类视觉设计作品集</h1>
+            <p>Inflatable Architecture · 3D Commercial Renders · PDP & A+ Showcase</p>
         </div>
     </header>
 
@@ -255,11 +269,20 @@
 
     <script>
         let allProducts = [];
-        let currentPlatform = 'all';
+        let currentCategory = 'all';
         let currentProductId = null;
         let activeThumbIndex = 0;
         let isMobileView = false;
         let isDesignerMode = false;
+
+        // 四大核心类目定义
+        const categoryMap = [
+            { key: 'all', name: '全部作品' },
+            { key: 'bouncers-slides', name: '🏰 城堡跳滑与庭院水滑梯' },
+            { key: 'sports-games', name: '🏅 体育竞技与拓展互动' },
+            { key: 'holiday-decor', name: '🎄 圣诞冬季与节日美陈' },
+            { key: 'aesthetic-bubble', name: '🔮 网红观景与美学打卡' }
+        ];
 
         async function init() {
             try {
@@ -270,58 +293,100 @@
                 }
                 render();
             } catch (e) {
-                document.getElementById('app').innerHTML = `<div class="loading">数据加载失败，请检查 products.json 路径与格式是否正确。</div>`;
+                document.getElementById('app').innerHTML = `
+                    <div class="loading" style="color:#ef4444;">
+                        <h3>⚠️ 数据加载失败</h3>
+                        <p style="font-size:0.85rem; margin-top:8px; color:var(--text-sub);">${e.message}</p>
+                        <p style="font-size:0.8rem; margin-top:4px; color:var(--text-sub);">请检查 products.json 语法是否合规（最外层必须是中括号 [ ]）。</p>
+                    </div>`;
             }
         }
 
         function render() {
             const app = document.getElementById('app');
-            const filteredProducts = currentPlatform === 'all' 
-                ? allProducts 
-                : allProducts.filter(p => p.platform === currentPlatform);
+
+            // 过滤当前类目下的产品
+            const filteredProducts = currentCategory === 'all'
+                ? allProducts
+                : allProducts.filter(p => p.categoryKey === currentCategory);
 
             if (filteredProducts.length === 0) {
-                app.innerHTML = `<div class="loading">该平台分类下暂无设计作品。</div>`;
+                app.innerHTML = `<div class="loading">该类目下暂无上架作品，请先切换其他类目。</div>`;
                 return;
             }
 
-            const currentProduct = filteredProducts.find(p => p.id === currentProductId) || filteredProducts[0];
-            currentProductId = currentProduct.id;
+            // 保持当前选中的 SKU 或默认取第一个
+            let currentProduct = filteredProducts.find(p => p.id === currentProductId);
+            if (!currentProduct) {
+                currentProduct = filteredProducts[0];
+                currentProductId = currentProduct.id;
+                activeThumbIndex = 0;
+            }
 
-            // 安全防越界保护
+            // 越界保护
             if (activeThumbIndex >= currentProduct.gallery.length) {
                 activeThumbIndex = 0;
             }
             const currentGalleryItem = currentProduct.gallery[activeThumbIndex] || currentProduct.gallery[0];
 
+            // 组织 <optgroup> 数据结构
+            const groupedOptions = {};
+            filteredProducts.forEach(p => {
+                if (!groupedOptions[p.categoryName]) {
+                    groupedOptions[p.categoryName] = [];
+                }
+                groupedOptions[p.categoryName].push(p);
+            });
+
             let html = `
+        <!-- 一级：四大类目胶囊切换栏 -->
+        <div class="category-capsules">
+            ${categoryMap.map(cat => {
+                const count = cat.key === 'all' ? allProducts.length : allProducts.filter(p => p.categoryKey === cat.key).length;
+                return `
+                    <button class="capsule-btn ${currentCategory === cat.key ? 'active' : ''}" onclick="switchCategory('${cat.key}')">
+                        <span>${cat.name}</span>
+                        <span class="capsule-count">(${count})</span>
+                    </button>
+                `;
+            }).join('')}
+        </div>
+
+        <!-- 二级：方式 B 结构化下拉选择器 + 模式切换 -->
         <div class="control-panel">
-            <div>
-                <label style="font-size: 0.85rem; color: var(--text-sub); margin-right: 10px;">选择作品:</label>
-                <select class="product-select" id="productSelect" onchange="handleProductChange(this.value)">
-                    ${filteredProducts.map(p => `<option value="${p.id}" ${p.id === currentProductId ? 'selected' : ''}>[${p.platform.toUpperCase()}] ${p.title}</option>`).join('')}
+            <div class="sku-selector-wrap">
+                <label>🎯 选择产品 (SKU):</label>
+                <select class="sku-select" onchange="handleProductChange(this.value)">
+                    ${Object.keys(groupedOptions).map(catName => `
+                        <optgroup label="${catName}">
+                            ${groupedOptions[catName].map(p => `
+                                <option value="${p.id}" ${p.id === currentProductId ? 'selected' : ''}>
+                                    ${p.title}
+                                </option>
+                            `).join('')}
+                        </optgroup>
+                    `).join('')}
                 </select>
             </div>
             <div class="view-modes">
                 <button class="mode-btn ${isMobileView ? 'active' : ''}" onclick="toggleMobileView()">📱 手机仿真视图</button>
-                <button class="mode-btn ${isDesignerMode ? 'active' : ''}" onclick="toggleDesignerMode()">📐 设计师标注模式</button>
+                <button class="mode-btn ${isDesignerMode ? 'active' : ''}" onclick="toggleDesignerMode()">📐 亚马逊Listing合规模式</button>
             </div>
         </div>
 
-        <!-- 居中巨幕展厅流 (Cinema Stage) -->
+        <!-- 三级：居中巨幕展厅流 (Hero Cinema Stage) -->
         <div class="showcase-stage-card">
             <div class="stage-hud">
                 <div class="stage-title-wrap">
                     <h2>${currentProduct.title}</h2>
                 </div>
                 <div class="stage-tags">
-                    <span class="tag">平台: ${currentProduct.platform.toUpperCase()}</span>
-                    <span class="tag">类目: ${currentProduct.category}</span>
+                    <span class="tag">品类: ${currentProduct.categoryName}</span>
+                    <span class="tag" style="background:rgba(234,179,8,0.1); color:#facc15; border-color:rgba(234,179,8,0.25);">规格: ${currentProduct.compliance || 'ASTM-F963 / CPSC'}</span>
                     ${currentProduct.tools ? currentProduct.tools.map(t => `<span class="tag tag-tool">${t}</span>`).join('') : ''}
                 </div>
             </div>
 
-            <!-- 主图舞台 -->
             <div class="cinema-viewport">
                 <img src="${currentGalleryItem.url}" alt="${currentGalleryItem.tag || 'Hero Render'}">
                 <div class="stage-frosted-badge">
@@ -347,7 +412,7 @@
         <div class="rich-section">
             <div class="rich-header">
                 <span>详情页 / A+ 模块化全景流</span>
-                <span style="font-size: 0.8rem; color: var(--text-sub);">Format: ${currentProduct.richContent ? currentProduct.richContent.type : 'Standard Module'}</span>
+                <span style="font-size: 0.8rem; color: var(--text-sub);">Format: ${currentProduct.richContent ? currentProduct.richContent.type : 'Amazon Standard A+'}</span>
             </div>
             <div class="modules-wrapper ${isMobileView ? 'mobile-view' : ''} ${isDesignerMode ? 'show-spec' : ''}">
                 ${(currentProduct.richContent && currentProduct.richContent.modules) ? currentProduct.richContent.modules.map(mod => `
@@ -365,6 +430,18 @@
             `;
 
             app.innerHTML = html;
+        }
+
+        function switchCategory(key) {
+            currentCategory = key;
+            const filtered = currentCategory === 'all' 
+                ? allProducts 
+                : allProducts.filter(p => p.categoryKey === currentCategory);
+            if (filtered.length > 0) {
+                currentProductId = filtered[0].id;
+                activeThumbIndex = 0;
+            }
+            render();
         }
 
         function handleProductChange(id) {
@@ -387,16 +464,6 @@
             isDesignerMode = !isDesignerMode;
             render();
         }
-
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                currentPlatform = e.target.getAttribute('data-platform');
-                activeThumbIndex = 0;
-                render();
-            });
-        });
 
         init();
     </script>

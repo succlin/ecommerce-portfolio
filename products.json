@@ -1,24 +1,25 @@
 [
   {
-    "id": "amz-bounce-house",
-    "platform": "amazon",
-    "title": "Children's Backyard Inflatable Bounce House with Air Blower",
-    "category": "Outdoor Play & Toys",
+    "id": "amz-bounce-slide-combo",
+    "categoryKey": "bouncers-slides",
+    "categoryName": "🏰 1. 城堡跳滑与庭院水滑梯",
+    "title": "Children's Backyard Inflatable Bounce House with Air Blower (充气跳滑一体机)",
+    "compliance": "ASTM-F963 / 0.55mm PVC",
     "tools": ["Blender", "KeyShot", "Photoshop"],
     "gallery": [
       {
         "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
-        "tag": "首图/白底",
+        "tag": "首图/白底合规",
         "caption": "合规纯白底，正45度主视角突出整体结构"
       },
       {
         "url": "assets/products/amz-sample/main/fast-setup-blow-up-castle-blower.jpg",
-        "tag": "功能/充气泵",
+        "tag": "功能/充气泵拆解",
         "caption": "大功率鼓风机疾速充气演示与收纳分解"
       },
       {
         "url": "assets/products/amz-sample/main/heavy-duty-pvc-bouncing-castle-slide.jpg",
-        "tag": "材质/安全",
+        "tag": "材质/双针缝纫",
         "caption": "加厚夹网 PVC 耐磨防穿刺微距特写"
       },
       {
@@ -39,13 +40,65 @@
           "title": "大功率鼓风机 · 3分钟极速澎湃充气",
           "specSize": "970 × 600 px",
           "imageUrl": "assets/products/amz-sample/main/fast-setup-blow-up-castle-blower.jpg"
-        },
-        {
-          "title": "加厚抗撕裂 PVC · 欧盟安全认证面料",
-          "specSize": "970 × 600 px",
-          "imageUrl": "assets/products/amz-sample/main/heavy-duty-pvc-bouncing-castle-slide.jpg"
         }
       ]
+    }
+  },
+  {
+    "id": "amz-soccer-dart-target",
+    "categoryKey": "sports-games",
+    "categoryName": "🏅 2. 体育竞技与拓展互动",
+    "title": "Giant Inflatable Soccer Dart Board with Kick Balls (充气足球标靶)",
+    "compliance": "Commercial Grade Tarpaulin",
+    "tools": ["3ds Max", "Substance Painter", "Photoshop"],
+    "gallery": [
+      {
+        "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "首图/双面标靶",
+        "caption": "双面魔术贴超大靶盘渲染"
+      }
+    ],
+    "richContent": {
+      "type": "Amazon Premium A+",
+      "modules": []
+    }
+  },
+  {
+    "id": "amz-xmas-snow-globe",
+    "categoryKey": "holiday-decor",
+    "categoryName": "🎄 3. 圣诞冬季与节日美陈",
+    "title": "Giant Inflatable Christmas Snow Globe with LED (充气雪花球)",
+    "compliance": "IP44 Waterproof Blower",
+    "tools": ["Blender", "Marvelous Designer", "Photoshop"],
+    "gallery": [
+      {
+        "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "首图/夜间灯效",
+        "caption": "内置全彩 LED 梦幻发光效果"
+      }
+    ],
+    "richContent": {
+      "type": "Amazon Standard A+",
+      "modules": []
+    }
+  },
+  {
+    "id": "amz-bubble-house-glamping",
+    "categoryKey": "aesthetic-bubble",
+    "categoryName": "🔮 4. 网红观景与美学打卡",
+    "title": "Transparent Commercial Inflatable Bubble House (网红充气泡泡屋)",
+    "compliance": "0.8mm High Transparency TPU",
+    "tools": ["Blender", "Octane Render", "Photoshop"],
+    "gallery": [
+      {
+        "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "tag": "首图/全透球幕",
+        "caption": "高透光 TPU 户外露营实景合成"
+      }
+    ],
+    "richContent": {
+      "type": "Amazon Premium A+",
+      "modules": []
     }
   }
 ]
