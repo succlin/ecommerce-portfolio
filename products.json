@@ -1,61 +1,91 @@
 [
   {
-    "id": "amz-bounce-slide-combo",
+    "id": "King61",
     "categoryKey": "bouncers-slides",
-    "categoryName": "🏰 1. 城堡跳滑与庭院水滑梯",
-    "title": "Children's Backyard Inflatable Bounce House with Air Blower (充气跳滑一体机)",
-    "compliance": "ASTM-F963 / 0.55mm PVC",
+    "categoryName": "🏰 城堡跳滑 · 02-跳滑一体机系列",
+    "title": "[King61] Commercial Bounce House & Water Slide Combo with Blower (充气跳滑一体机)",
+    "compliance": "ASTM-F963 / CPSC · 0.55mm 夹网PVC",
     "tools": ["Blender", "KeyShot", "Photoshop"],
     "gallery": [
       {
-        "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
+        "url": "assets/products/1-bouncers-slides/02-combo-slides/King61/main/1.jpg",
         "tag": "首图/白底合规",
-        "caption": "合规纯白底，正45度主视角突出整体结构"
+        "caption": "合规纯白底，正45度主视角突出整体跳滑双通道结构"
       },
       {
-        "url": "assets/products/amz-sample/main/fast-setup-blow-up-castle-blower.jpg",
+        "url": "assets/products/1-bouncers-slides/02-combo-slides/King61/main/2.jpg",
         "tag": "功能/充气泵拆解",
-        "caption": "大功率鼓风机疾速充气演示与收纳分解"
+        "caption": "大功率专用鼓风机极速充气与便携收纳规范"
       },
       {
-        "url": "assets/products/amz-sample/main/heavy-duty-pvc-bouncing-castle-slide.jpg",
+        "url": "assets/products/1-bouncers-slides/02-combo-slides/King61/main/3.jpg",
         "tag": "材质/双针缝纫",
-        "caption": "加厚夹网 PVC 耐磨防穿刺微距特写"
+        "caption": "商用加厚 0.55mm PVC 耐磨防穿刺微距特写"
       },
       {
-        "url": "assets/products/amz-sample/main/kids-jumping-castle-water-park-playhouse.jpg",
-        "tag": "场景/水上乐园",
-        "caption": "后院水上滑梯实景渲染，突出清凉互动感"
+        "url": "assets/products/1-bouncers-slides/02-combo-slides/King61/main/4.jpg",
+        "tag": "场景/庭院水上乐园",
+        "caption": "后院草坪夏日实景渲染，突出清凉儿童互动"
       }
     ],
     "richContent": {
       "type": "Amazon Standard A+",
       "modules": [
         {
-          "title": "后院欢乐水乐园 · 场景化多功能分区",
+          "title": "后院欢乐水乐园 · 场景化多功能戏水区",
           "specSize": "970 × 600 px",
-          "imageUrl": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg"
+          "imageUrl": "assets/products/1-bouncers-slides/02-combo-slides/King61/aplus/1.jpg"
         },
         {
-          "title": "大功率鼓风机 · 3分钟极速澎湃充气",
+          "title": "强力充气动力泵 · 3分钟极速澎湃成型",
           "specSize": "970 × 600 px",
-          "imageUrl": "assets/products/amz-sample/main/fast-setup-blow-up-castle-blower.jpg"
+          "imageUrl": "assets/products/1-bouncers-slides/02-combo-slides/King61/aplus/2.jpg"
         }
       ]
     }
   },
   {
-    "id": "amz-soccer-dart-target",
-    "categoryKey": "sports-games",
-    "categoryName": "🏅 2. 体育竞技与拓展互动",
-    "title": "Giant Inflatable Soccer Dart Board with Kick Balls (充气足球标靶)",
-    "compliance": "Commercial Grade Tarpaulin",
-    "tools": ["3ds Max", "Substance Painter", "Photoshop"],
+    "id": "King27",
+    "categoryKey": "bouncers-slides",
+    "categoryName": "🏰 城堡跳滑 · 02-跳滑一体机系列",
+    "title": "[King27] Dual Rainbow Slide Inflatable Jumping Castle (粉绿双滑梯城堡一体机)",
+    "compliance": "ASTM-F963 · 840D/420D Oxford Fabric",
+    "tools": ["Blender", "Cycles", "Photoshop"],
     "gallery": [
       {
-        "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
-        "tag": "首图/双面标靶",
-        "caption": "双面魔术贴超大靶盘渲染"
+        "url": "assets/products/1-bouncers-slides/02-combo-slides/King27/main/1.jpg",
+        "tag": "首图/白底合规",
+        "caption": "高饱和度马卡龙配色，突出双轨竞速滑道与爬梯"
+      },
+      {
+        "url": "assets/products/1-bouncers-slides/02-combo-slides/King27/main/2.jpg",
+        "tag": "尺寸/承重指标",
+        "caption": "最多容纳4名儿童同时游玩，三维尺寸精密标注"
+      }
+    ],
+    "richContent": {
+      "type": "Amazon Standard A+",
+      "modules": [
+        {
+          "title": "双滑道加速设计 · 激发孩子运动天赋",
+          "specSize": "970 × 600 px",
+          "imageUrl": "assets/products/1-bouncers-slides/02-combo-slides/King27/aplus/1.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "id": "King09",
+    "categoryKey": "bouncers-slides",
+    "categoryName": "🏰 城堡跳滑 · 01-充气跳床系列",
+    "title": "[King09] Pure White Wedding Bouncer Inflatable Castle (全白梦幻派对跳床)",
+    "compliance": "ASTM-F963 / EN71 · Heavy-Duty PVC",
+    "tools": ["KeyShot", "Photoshop", "Lightroom"],
+    "gallery": [
+      {
+        "url": "assets/products/1-bouncers-slides/01-bounce-houses/King09/main/1.jpg",
+        "tag": "首图/美学白模",
+        "caption": "极简纯白婚礼/派对充气城堡高光反射质感渲染"
       }
     ],
     "richContent": {
@@ -64,17 +94,22 @@
     }
   },
   {
-    "id": "amz-xmas-snow-globe",
-    "categoryKey": "holiday-decor",
-    "categoryName": "🎄 3. 圣诞冬季与节日美陈",
-    "title": "Giant Inflatable Christmas Snow Globe with LED (充气雪花球)",
-    "compliance": "IP44 Waterproof Blower",
-    "tools": ["Blender", "Marvelous Designer", "Photoshop"],
+    "id": "King13",
+    "categoryKey": "sports-games",
+    "categoryName": "🏅 体育竞技 · 02-足球标靶系列",
+    "title": "[King13] Giant 10ft Inflatable Soccer Dart Board with Balls (充气足球飞镖靶)",
+    "compliance": "CPSC Certified · Commercial Grade Tarpaulin",
+    "tools": ["3ds Max", "Substance Painter", "Photoshop"],
     "gallery": [
       {
-        "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
-        "tag": "首图/夜间灯效",
-        "caption": "内置全彩 LED 梦幻发光效果"
+        "url": "assets/products/2-sports-games/02-soccer-darts/King13/main/1.jpg",
+        "tag": "首图/竞技靶盘",
+        "caption": "双面魔术贴超大靶面，正视点高辨识度视角"
+      },
+      {
+        "url": "assets/products/2-sports-games/02-soccer-darts/King13/main/2.jpg",
+        "tag": "玩法/计分规则",
+        "caption": "足球击中粘附细节与多场景对抗赛制图解"
       }
     ],
     "richContent": {
@@ -83,17 +118,60 @@
     }
   },
   {
-    "id": "amz-bubble-house-glamping",
+    "id": "King10",
+    "categoryKey": "sports-games",
+    "categoryName": "🏅 体育竞技 · 03-多用途球场系列",
+    "title": "[King10] Inflatable Water Volleyball Arena & Barrier (充气多用途排球场围挡)",
+    "compliance": "Waterproof / UV Resistant 0.6mm PVC",
+    "tools": ["Blender", "Photoshop"],
+    "gallery": [
+      {
+        "url": "assets/products/2-sports-games/03-volleyball-courts/King10/main/1.jpg",
+        "tag": "首图/场地鸟瞰",
+        "caption": "高角度俯视全景，展现充气球网与全包围充气边界"
+      }
+    ],
+    "richContent": {
+      "type": "Amazon Standard A+",
+      "modules": []
+    }
+  },
+  {
+    "id": "King06",
+    "categoryKey": "holiday-decor",
+    "categoryName": "🎄 节日美陈 · 01-圣诞老人系列",
+    "title": "[King06] 8ft Giant Inflatable Waving Santa Claus with LED (向右招手款充气圣诞老人)",
+    "compliance": "UL588 / IP44 Waterproof Built-in Blower",
+    "tools": ["Marvelous Designer", "Blender", "Photoshop"],
+    "gallery": [
+      {
+        "url": "assets/products/3-holiday-decor/01-santa-claus/King06/main/1.jpg",
+        "tag": "首图/节日场景",
+        "caption": "夜间庭院雪景烘托，内置高亮 LED 发光效果表现"
+      }
+    ],
+    "richContent": {
+      "type": "Amazon Standard A+",
+      "modules": []
+    }
+  },
+  {
+    "id": "King08",
     "categoryKey": "aesthetic-bubble",
-    "categoryName": "🔮 4. 网红观景与美学打卡",
-    "title": "Transparent Commercial Inflatable Bubble House (网红充气泡泡屋)",
-    "compliance": "0.8mm High Transparency TPU",
+    "categoryName": "🔮 网红打卡 · 01-充气泡泡屋系列",
+    "title": "[King08] Luxury 360° Panoramic Inflatable Bubble Tent Dome (全透双球美学泡泡屋)",
+    "compliance": "0.8mm High Clarity TPU · Commercial Grade",
     "tools": ["Blender", "Octane Render", "Photoshop"],
     "gallery": [
       {
-        "url": "assets/products/amz-sample/main/backyard-inflatable-bounce-house-lawn-playground.jpg",
-        "tag": "首图/全透球幕",
-        "caption": "高透光 TPU 户外露营实景合成"
+        "url": "assets/products/4-aesthetic-bubble/01-bubble-tents/King08/main/1.jpg",
+        "tag": "首图/星空全景",
+        "caption": "360度高透光球面光学折射与轻奢露营实景合成"
+      },
+      {
+        "url": "assets/products/4-aesthetic-bubble/01-bubble-tents/King08/main/2.jpg",
+        "tag": "结构/气柱风道",
+        "caption": "静音静压鼓风循环风道与门闸出入抗风压结构"
       }
     ],
     "richContent": {
