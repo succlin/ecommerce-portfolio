@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazon.com: KING Inflatables Brand Store</title>
+    <title>KING INFLATABLES | 官方品牌旗舰店</title>
     <style>
         :root {
             --amz-dark: #131921;
             --amz-sub: #232f3e;
-            --amz-nav-sub: #2a384a;
             --amz-gold: #febd69;
             --amz-star: #ffa41c;
             --amz-prime-blue: #00a8e1;
@@ -26,7 +25,7 @@
         img { max-width: 100%; height: auto; display: block; }
 
         body { 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
             background-color: var(--bg-color); 
             color: var(--text-main); 
             line-height: 1.5; 
@@ -34,7 +33,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Amazon Global Top Utility Header */
+        /* 顶部状态与辅助栏 */
         .amz-top-utility {
             background: #000;
             padding: 8px 36px;
@@ -48,7 +47,7 @@
         .amz-top-utility a { color: var(--amz-gold); text-decoration: none; margin-left: 14px; font-weight: 500; }
         .amz-top-utility a:hover { text-decoration: underline; }
 
-        /* Store Header (Amazon Storefront Standard) */
+        /* 品牌旗舰店主头部 */
         .store-header {
             background: var(--amz-dark);
             padding: 16px 36px;
@@ -84,7 +83,7 @@
         }
         .btn-follow:hover { background: var(--amz-gold); color: #000; }
 
-        /* Store Navigation Menu */
+        /* 旗舰店专属专区导航栏 */
         .store-nav {
             background: var(--amz-sub);
             display: flex;
@@ -125,8 +124,8 @@
 
         .container { max-width: 1320px; margin: 0 auto; padding: 28px 30px; }
 
-        /* ================= 1. STOREFRONT VIEW ================= */
-        /* Hero Billboard Banner */
+        /* ================= 1. 店铺首页与货架专区 ================= */
+        /* 巨幅品牌广告看板 (Billboard) */
         .store-billboard {
             width: 100%;
             height: 340px;
@@ -141,9 +140,9 @@
             margin-bottom: 32px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
-        .billboard-content { z-index: 2; max-width: 620px; }
+        .billboard-content { z-index: 2; max-width: 650px; }
         .billboard-tag { color: var(--amz-gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
-        .billboard-title { font-size: 2.3rem; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.02em; }
+        .billboard-title { font-size: 2.3rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
         .billboard-desc { color: var(--text-sub); font-size: 0.95rem; line-height: 1.6; margin-bottom: 22px; }
         .btn-primary { 
             background: var(--amz-gold); 
@@ -158,7 +157,7 @@
         }
         .btn-primary:hover { background: #f3a847; }
 
-        /* Brand Value Pillars */
+        /* 三大品质核心保障条 */
         .store-features-strip {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -178,7 +177,7 @@
         .feature-text h4 { font-size: 0.92rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
         .feature-text p { font-size: 0.78rem; color: var(--text-sub); }
 
-        /* Category Visual Tiles (Interactive Grid) */
+        /* 四大类目视觉磁贴 (支持交互点击跳转) */
         .category-tiles-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -207,7 +206,7 @@
         .cat-tile-img img { max-height: 100%; object-fit: contain; }
         .cat-tile-link { font-size: 0.8rem; color: var(--amz-link); font-weight: 600; text-decoration: none; }
 
-        /* Store Product Shelf */
+        /* 货架商品展台 */
         .shelf-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--card-border); }
         .shelf-title { font-size: 1.35rem; font-weight: 700; color: #fff; }
         .shelf-count { font-size: 0.85rem; color: var(--text-sub); }
@@ -256,14 +255,14 @@
         .product-card:hover .card-btn { background: var(--amz-gold); color: #000; border-color: var(--amz-gold); }
 
 
-        /* ================= 2. AUTHENTIC AMAZON PDP VIEW ================= */
+        /* ================= 2. 真实亚马逊 Listing 详情页 (PDP) ================= */
         .pdp-back-bar { margin-bottom: 24px; }
         .pdp-back-btn { background: transparent; border: 1px solid var(--card-border); color: #c9d1d9; padding: 8px 18px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
-        .pdp-back-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .pdp-back-btn:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: #fff; }
 
         .pdp-hero-layout { display: grid; grid-template-columns: 55% 45%; gap: 40px; margin-bottom: 60px; }
         
-        /* Left: Vertical Filmstrip + Main Viewport */
+        /* 左栏：1+6 竖排胶卷相册与主视窗 */
         .pdp-gallery-wrap { display: flex; gap: 16px; }
         .pdp-thumbs-col { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; scrollbar-width: none; }
         .pdp-thumbs-col::-webkit-scrollbar { display: none; }
@@ -276,11 +275,11 @@
         .pdp-main-stage img { max-width: 92%; max-height: 92%; object-fit: contain; }
         .pdp-stage-badge { position: absolute; bottom: 14px; left: 14px; background: rgba(0,0,0,0.85); color: #fff; font-size: 0.75rem; padding: 4px 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15); }
 
-        /* Right: Authentic Amazon Buy Area & Bullet Points */
+        /* 右栏：真实转化要素与五点卖点 */
         .pdp-info-col { display: flex; flex-direction: column; }
         .pdp-store-link { font-size: 0.82rem; color: var(--amz-link); text-decoration: none; font-weight: 500; margin-bottom: 6px; }
         .pdp-store-link:hover { text-decoration: underline; color: #ff9900; }
-        .pdp-title { font-size: 1.5rem; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 10px; }
+        .pdp-title { font-size: 1.45rem; font-weight: 700; color: #fff; line-height: 1.35; margin-bottom: 10px; }
         
         .pdp-rating-row { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--card-border); margin-bottom: 16px; font-size: 0.84rem; }
         .pdp-stars { color: var(--amz-star); font-size: 0.95rem; }
@@ -289,7 +288,7 @@
         .choice-badge { background: var(--amz-dark); color: #fff; font-size: 0.72rem; padding: 3px 8px; border-radius: 3px; font-weight: 700; margin-left: auto; border: 1px solid rgba(255,255,255,0.2); }
         .choice-badge span { color: #ff9900; }
 
-        /* Price & Buy Section */
+        /* 价格与现货服务 */
         .pdp-price-box { margin-bottom: 18px; }
         .pdp-price { font-size: 1.7rem; font-weight: 700; color: #fff; }
         .pdp-price sup { font-size: 0.9rem; }
@@ -297,19 +296,19 @@
         .pdp-delivery strong { color: #fff; }
         .in-stock { color: var(--amz-green); font-size: 0.95rem; font-weight: 700; margin-top: 6px; }
 
-        /* Specifications Grid */
+        /* 规格参数表 */
         .pdp-specs-grid { background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; font-size: 0.82rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .spec-item { color: var(--text-sub); }
         .spec-item strong { color: #fff; font-weight: 600; }
 
-        /* "About this item" (Bullet Points) */
+        /* 五点卖点描述 (About this item) */
         .pdp-bullets-box h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
         .pdp-bullets-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
         .pdp-bullet { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; position: relative; padding-left: 18px; }
         .pdp-bullet::before { content: '•'; position: absolute; left: 4px; color: var(--amz-gold); font-size: 1.1rem; top: -1px; }
         .pdp-bullet strong { color: #fff; }
 
-        /* Downstream: A+ Enhanced Brand Content (Continuous Flow) */
+        /* 下滚直通：A+ 官方品牌长卷流 (绝对无缝拼合) */
         .pdp-aplus-section { width: 100%; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--card-border); }
         .aplus-heading { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 12px; }
         .aplus-heading::after { content: ''; flex-grow: 1; height: 1px; background: var(--card-border); }
@@ -331,41 +330,41 @@
 </head>
 <body>
 
-    <!-- Amazon Global Utility Header -->
+    <!-- 顶部状态条 -->
     <div class="amz-top-utility">
-        <span>Official Amazon Brand Store · Commercial Inflatables</span>
+        <span>KING 品牌官方旗舰店 · 商用充气模型出海专区</span>
         <div>
-            <span>Verified Brand Supplier</span>
-            <a href="javascript:void(0)" onclick="switchNav('home')">Storefront Home</a>
+            <span>官方认证供货商</span>
+            <a href="javascript:void(0)" onclick="switchNav('home')">旗舰店首页</a>
         </div>
     </div>
 
-    <!-- Brand Storefront Header -->
+    <!-- 品牌旗舰店主头部 -->
     <header class="store-header">
         <div class="brand-block" onclick="switchNav('home')">
             <div class="brand-badge-logo">KING</div>
             <div class="brand-title-wrap">
                 <h1>KING INFLATABLES</h1>
-                <div class="brand-verified">✓ Amazon Brand Registry Certified</div>
+                <div class="brand-verified">✓ 亚马逊品牌注册 (Brand Registry) 官方认证</div>
             </div>
         </div>
         <div class="store-actions">
-            <button class="btn-follow" onclick="alert('You are now following KING INFLATABLES!')">+ Follow</button>
+            <button class="btn-follow" onclick="alert('感谢关注 KING 品牌官方旗舰店！')">+ 关注店铺</button>
         </div>
     </header>
 
-    <!-- Storefront Section Navigation -->
+    <!-- 旗舰店官方专区导航栏 -->
     <nav class="store-nav" id="storeNav">
-        <button class="nav-item active" data-tab="home" onclick="switchNav('home')">Storefront Home</button>
-        <button class="nav-item" data-tab="bouncers-slides" onclick="switchNav('bouncers-slides')">Bounce Houses & Water Slides</button>
-        <button class="nav-item" data-tab="sports-games" onclick="switchNav('sports-games')">Sports & Interactive Games</button>
-        <button class="nav-item" data-tab="holiday-decor" onclick="switchNav('holiday-decor')">Holiday & Seasonal Decor</button>
-        <button class="nav-item" data-tab="aesthetic-bubble" onclick="switchNav('aesthetic-bubble')">Bubble Domes & Glamping</button>
+        <button class="nav-item active" data-tab="home" onclick="switchNav('home')">店铺首页</button>
+        <button class="nav-item" data-tab="bouncers-slides" onclick="switchNav('bouncers-slides')">🏰 城堡跳滑与水滑梯</button>
+        <button class="nav-item" data-tab="sports-games" onclick="switchNav('sports-games')">🏅 体育竞技与拓展互动</button>
+        <button class="nav-item" data-tab="holiday-decor" onclick="switchNav('holiday-decor')">🎄 圣诞冬季与节日美陈</button>
+        <button class="nav-item" data-tab="aesthetic-bubble" onclick="switchNav('aesthetic-bubble')">🔮 网红观景与美学泡泡屋</button>
     </nav>
 
-    <!-- Main Dynamic Container -->
+    <!-- 主视窗挂载容器 -->
     <main class="container" id="app">
-        <div class="loading">Loading Amazon Storefront catalog...</div>
+        <div class="loading">正在加载旗舰店商品货架...</div>
     </main>
 
     <script>
@@ -374,23 +373,23 @@
         let currentPDPId = null;
         let pdpActiveThumb = 0;
 
-        // Clean Category English Titles
+        // 类目中文元数据
         const categoryMeta = {
             'bouncers-slides': {
-                name: 'Bounce Houses & Water Slides',
-                desc: 'Commercial 0.55mm PVC inflatable bouncers, obstacle courses and dual-lane water slides.'
+                name: '🏰 城堡跳滑与庭院水滑梯专区',
+                desc: '商用加厚 0.55mm PVC 充气跳床、双滑道竞技水滑梯及大型障碍冲关系列。'
             },
             'sports-games': {
-                name: 'Sports & Interactive Games',
-                desc: 'Inflatable soccer dart boards, competitive arenas, climbing walls, and volleyball courts.'
+                name: '🏅 体育竞技与拓展互动专区',
+                desc: '充气足球标靶、互动竞技球场、攀岩斜坡与多用途球网围挡全案。'
             },
             'holiday-decor': {
-                name: 'Holiday & Seasonal Decor',
-                desc: 'Giant commercial blow-up Santas, snow globes, and high-lumen festive lighting displays.'
+                name: '🎄 圣诞冬季与节日美陈专区',
+                desc: '超大型商用充气圣诞老人、发光雪人、充气雪花球及节日亮化美陈展品。'
             },
             'aesthetic-bubble': {
-                name: 'Bubble Domes & Glamping',
-                desc: '360° panoramic transparent commercial bubble tents for luxury glamping and photo events.'
+                name: '🔮 网红观景与美学打卡专区',
+                desc: '360° 全景高透光学级商用泡泡屋，专为轻奢露营、商业打卡与网红拍摄设计。'
             }
         };
 
@@ -402,7 +401,7 @@
             } catch (e) {
                 document.getElementById('app').innerHTML = `
                     <div class="loading" style="color:#ef4444;">
-                        <h3>⚠️ Error Loading Storefront Catalog</h3>
+                        <h3>⚠️ 旗舰店数据加载异常</h3>
                         <p style="font-size:0.85rem; margin-top:8px;">${e.message}</p>
                     </div>`;
             }
@@ -436,18 +435,18 @@
         function render() {
             const app = document.getElementById('app');
 
-            // View 1: Authentic Amazon PDP
+            // 模式 1：进入了原生亚马逊详情页 (PDP)
             if (currentPDPId) {
                 const product = allProducts.find(p => p.id === currentPDPId) || allProducts[0];
                 renderPDP(app, product);
                 return;
             }
 
-            // View 2: Amazon Storefront
+            // 模式 2：亚马逊旗舰店货架流
             renderStorefront(app);
         }
 
-        // Render Storefront (Home / Category View)
+        // 渲染店铺首页及专区货架
         function renderStorefront(app) {
             const isHome = currentTab === 'home';
             const displayProducts = isHome 
@@ -455,88 +454,88 @@
                 : allProducts.filter(p => p.categoryKey === currentTab);
 
             let html = `
-                <!-- 1. Hero Billboard Banner (Home Only) -->
+                <!-- 1. 品牌巨幅广告看板 (仅在首页显示) -->
                 ${isHome ? `
                 <div class="store-billboard">
                     <div class="billboard-content">
-                        <div class="billboard-tag">Commercial Grade Inflatables</div>
-                        <h1 class="billboard-title">Engineered For Joy & Commercial Durability</h1>
-                        <p class="billboard-desc">Discover industry-grade bounce houses, water slides, seasonal attractions, and transparent bubble tents built with puncture-resistant 0.55mm PVC.</p>
-                        <button class="btn-primary" onclick="switchNav('bouncers-slides')">Explore Catalog</button>
+                        <div class="billboard-tag">商用级高强度充气设备</div>
+                        <h1 class="billboard-title">专为欢乐与商业营运而生</h1>
+                        <p class="billboard-desc">严选 0.55mm 加厚夹网 PVC，严苛符合北美 ASTM-F963 安全合规，搭载大功率鼓风动力系统，打造具备极强商业吸引力的大型游乐与美陈空间。</p>
+                        <button class="btn-primary" onclick="switchNav('bouncers-slides')">浏览全系热销产品</button>
                     </div>
                 </div>
 
-                <!-- 2. Value Proposition Strip -->
+                <!-- 2. 三大品质核心保障专栏 -->
                 <div class="store-features-strip">
                     <div class="feature-box">
                         <div class="feature-icon">🛡️</div>
                         <div class="feature-text">
-                            <h4>0.55mm Tarpaulin PVC</h4>
-                            <p>Commercial-grade puncture resistance & double stitching.</p>
+                            <h4>0.55mm 商用夹网 PVC</h4>
+                            <p>耐磨抗撕裂，关键承重与跳跃受力点双至四道车缝加固。</p>
                         </div>
                     </div>
                     <div class="feature-box">
                         <div class="feature-icon">⚡</div>
                         <div class="feature-text">
-                            <h4>950W Heavy-Duty Blowers</h4>
-                            <p>Rapid 3-minute inflation with continuous air pressure.</p>
+                            <h4>配备 950W 强劲鼓风机</h4>
+                            <p>3分钟极速安全充气，高风压持续支撑澎湃回弹。</p>
                         </div>
                     </div>
                     <div class="feature-box">
                         <div class="feature-icon">🏅</div>
                         <div class="feature-text">
-                            <h4>ASTM & CPSC Certified</h4>
-                            <p>Complies with all North American safety regulations.</p>
+                            <h4>ASTM & CPSC 国际安全认证</h4>
+                            <p>符合北美严苛玩具安全标准与商业充气设备合规要求。</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. Category Visual Showcase (Interactive Grid) -->
+                <!-- 3. 四大类目视觉磁贴 (支持交互点击跳转) -->
                 <div class="category-tiles-grid">
                     <div class="cat-tile" onclick="switchNav('bouncers-slides')">
-                        <h3 class="cat-tile-title">Bounce Houses & Slides</h3>
+                        <h3 class="cat-tile-title">🏰 城堡跳滑与水滑梯</h3>
                         <div class="cat-tile-img">
-                            <img src="${getCategorySampleImg('bouncers-slides')}" alt="Bouncers">
+                            <img src="${getCategorySampleImg('bouncers-slides')}" alt="城堡跳滑">
                         </div>
-                        <span class="cat-tile-link">Shop Category &rarr;</span>
+                        <span class="cat-tile-link">进入专区货架 &rarr;</span>
                     </div>
                     <div class="cat-tile" onclick="switchNav('sports-games')">
-                        <h3 class="cat-tile-title">Sports & Interactive</h3>
+                        <h3 class="cat-tile-title">🏅 体育竞技与互动拓展</h3>
                         <div class="cat-tile-img">
-                            <img src="${getCategorySampleImg('sports-games')}" alt="Sports">
+                            <img src="${getCategorySampleImg('sports-games')}" alt="体育竞技">
                         </div>
-                        <span class="cat-tile-link">Shop Category &rarr;</span>
+                        <span class="cat-tile-link">进入专区货架 &rarr;</span>
                     </div>
                     <div class="cat-tile" onclick="switchNav('holiday-decor')">
-                        <h3 class="cat-tile-title">Holiday & Seasonal</h3>
+                        <h3 class="cat-tile-title">🎄 圣诞冬季与节日美陈</h3>
                         <div class="cat-tile-img">
-                            <img src="${getCategorySampleImg('holiday-decor')}" alt="Holiday">
+                            <img src="${getCategorySampleImg('holiday-decor')}" alt="节日美陈">
                         </div>
-                        <span class="cat-tile-link">Shop Category &rarr;</span>
+                        <span class="cat-tile-link">进入专区货架 &rarr;</span>
                     </div>
                     <div class="cat-tile" onclick="switchNav('aesthetic-bubble')">
-                        <h3 class="cat-tile-title">Bubble Domes & Glamping</h3>
+                        <h3 class="cat-tile-title">🔮 网红泡泡屋露营打卡</h3>
                         <div class="cat-tile-img">
-                            <img src="${getCategorySampleImg('aesthetic-bubble')}" alt="Bubble">
+                            <img src="${getCategorySampleImg('aesthetic-bubble')}" alt="泡泡屋">
                         </div>
-                        <span class="cat-tile-link">Shop Category &rarr;</span>
+                        <span class="cat-tile-link">进入专区货架 &rarr;</span>
                     </div>
                 </div>
                 ` : `
-                <!-- Category Specific Header Banner -->
+                <!-- 分类专区顶通横幅 -->
                 <div class="store-billboard" style="height: 220px; margin-bottom: 28px;">
                     <div class="billboard-content">
-                        <div class="billboard-tag">Official Store Collection</div>
-                        <h1 class="billboard-title" style="font-size: 1.8rem;">${categoryMeta[currentTab] ? categoryMeta[currentTab].name : 'Catalog'}</h1>
+                        <div class="billboard-tag">官方旗舰店专区</div>
+                        <h1 class="billboard-title" style="font-size: 1.8rem;">${categoryMeta[currentTab] ? categoryMeta[currentTab].name : '专区产品'}</h1>
                         <p class="billboard-desc" style="margin-bottom:0;">${categoryMeta[currentTab] ? categoryMeta[currentTab].desc : ''}</p>
                     </div>
                 </div>
                 `}
 
-                <!-- 4. Amazon Product Shelf -->
+                <!-- 4. 货架商品展台 -->
                 <div class="shelf-header">
-                    <h2 class="shelf-title">${isHome ? 'Featured Commercial Products' : 'Available Models'}</h2>
-                    <span class="shelf-count">${displayProducts.length} Results</span>
+                    <h2 class="shelf-title">${isHome ? '精选热销爆款矩阵' : '在售产品款号'}</h2>
+                    <span class="shelf-count">共 ${displayProducts.length} 款产品在线</span>
                 </div>
 
                 <div class="product-grid">
@@ -556,13 +555,13 @@
                                 <div class="card-rating">
                                     <span>★★★★★</span>
                                     <span>4.9</span>
-                                    <span class="card-reviews">(${reviews})</span>
+                                    <span class="card-reviews">(${reviews}+ 真实评价)</span>
                                 </div>
                                 <div class="card-price-row">
                                     <span class="card-price"><sup>$</sup>${price}</span>
                                     <span class="prime-badge">prime</span>
                                 </div>
-                                <div class="card-btn">View Listing Details</div>
+                                <div class="card-btn">查看 Listing 详情 & A+</div>
                             </div>
                         </div>
                         `;
@@ -573,23 +572,23 @@
             app.innerHTML = html;
         }
 
-        // Render Authentic Amazon PDP View
+        // 渲染原生亚马逊 PDP 详情页
         function renderPDP(app, p) {
             if (pdpActiveThumb >= p.gallery.length) pdpActiveThumb = 0;
-            const currentImg = p.gallery[pdpActiveThumb] || { url: '', tag: 'Main View' };
+            const currentImg = p.gallery[pdpActiveThumb] || { url: '', tag: '主视角' };
             const price = (799.99).toFixed(2);
 
             let html = `
-                <!-- Back Navigation -->
+                <!-- 返回店铺导航 -->
                 <div class="pdp-back-bar">
                     <button class="pdp-back-btn" onclick="switchNav('${p.categoryKey || 'home'}')">
-                        &larr; Back to ${getCategoryShortName(p.categoryKey)} Collection
+                        &larr; 返回 ${getCategoryShortName(p.categoryKey)} 专区货架
                     </button>
                 </div>
 
-                <!-- Authentic Amazon 2-Column Listing Layout -->
+                <!-- 真实亚马逊 Listing 2 栏布局 -->
                 <div class="pdp-hero-layout">
-                    <!-- Left Column: Gallery Filmstrip & Hero View -->
+                    <!-- 左栏：1+6 胶卷相册与主视窗 -->
                     <div class="pdp-gallery-wrap">
                         <div class="pdp-thumbs-col">
                             ${p.gallery.map((item, idx) => `
@@ -600,70 +599,70 @@
                         </div>
                         <div class="pdp-main-stage" id="pdpMainStage">
                             <img src="${currentImg.url}" alt="${p.title}">
-                            <div class="pdp-stage-badge">${currentImg.tag || 'Hero View'}</div>
+                            <div class="pdp-stage-badge">${currentImg.tag || '主视角渲染'}</div>
                         </div>
                     </div>
 
-                    <!-- Right Column: Conversion Info & Buy Box -->
+                    <!-- 右栏：核心卖点与转化要素 -->
                     <div class="pdp-info-col">
-                        <a href="javascript:void(0)" onclick="switchNav('home')" class="pdp-store-link">Visit the KING INFLATABLES Store</a>
+                        <a href="javascript:void(0)" onclick="switchNav('home')" class="pdp-store-link">访问 KING INFLATABLES 官方品牌店铺</a>
                         <h1 class="pdp-title">${p.title}</h1>
                         
                         <div class="pdp-rating-row">
                             <span class="pdp-stars">★★★★★</span>
-                            <span class="pdp-rating-score">4.9</span>
-                            <a href="#reviews" class="pdp-rating-count">2,418 ratings</a>
+                            <span class="pdp-rating-score">4.9 颗星</span>
+                            <a href="#reviews" class="pdp-rating-count">(2,418 条真实好评)</a>
                             <div class="choice-badge">Amazon's <span>Choice</span></div>
                         </div>
 
-                        <!-- Price & Stock -->
+                        <!-- 价格与现货服务 -->
                         <div class="pdp-price-box">
                             <div class="pdp-price"><sup>$</sup>${price}</div>
-                            <div class="pdp-delivery"><span class="prime-badge">prime</span> <strong>FREE Delivery</strong> & Free 30-Day Returns</div>
-                            <div class="in-stock">In Stock</div>
+                            <div class="pdp-delivery"><span class="prime-badge">prime</span> <strong>免费配送</strong> · 支持 30 天无忧售后保障</div>
+                            <div class="in-stock">现货在售 · 亚马逊自营物流发货</div>
                         </div>
 
-                        <!-- Specs Table -->
+                        <!-- 工业级核心参数表 -->
                         <div class="pdp-specs-grid">
-                            <div class="spec-item">Model: <strong>${p.id}</strong></div>
-                            <div class="spec-item">Standard: <strong>${p.compliance || 'ASTM-F963 & CPSC'}</strong></div>
-                            <div class="spec-item">Material: <strong>0.55mm Tarpaulin PVC</strong></div>
-                            <div class="spec-item">Blower Included: <strong>950W Heavy-Duty</strong></div>
+                            <div class="spec-item">产品款号: <strong>${p.id}</strong></div>
+                            <div class="spec-item">执行标准: <strong>${p.compliance || 'ASTM-F963 & CPSC'}</strong></div>
+                            <div class="spec-item">核心材质: <strong>0.55mm 夹网 PVC</strong></div>
+                            <div class="spec-item">动力配置: <strong>配备 950W 工业级风机</strong></div>
                         </div>
 
-                        <!-- Five Amazon Bullet Points -->
+                        <!-- 核心五点卖点描述 (About this item) -->
                         <div class="pdp-bullets-box">
-                            <h3>About this item</h3>
+                            <h3>关于该商品 (核心卖点)</h3>
                             <ul class="pdp-bullets-list">
                                 <li class="pdp-bullet">
-                                    <strong>Commercial Grade Durability:</strong> Crafted from puncture-resistant 0.55mm reinforced PVC tarpaulin with heavy-duty double-to-quadruple stitching along key stress points.
+                                    <strong>【商用级耐磨耐用】:</strong> 采用 0.55mm 高强度抗撕裂加厚夹网 PVC，关键承重与跳跃受力点均经过双针至四道车缝精密加固。
                                 </li>
                                 <li class="pdp-bullet">
-                                    <strong>Rapid 3-Minute Inflation:</strong> Equipped with an industrial-grade high-CFM electric blower for effortless setup and continuous optimized air pressure.
+                                    <strong>【3分钟极速成型】:</strong> 配备大功率工业级高风压电动鼓风机，插电即充，3分钟内快速成型并持续提供稳定回弹气压。
                                 </li>
                                 <li class="pdp-bullet">
-                                    <strong>CPSC & ASTM Safety Verified:</strong> Fully tested and certified under strict North American toy and commercial inflatable safety standards.
+                                    <strong>【国际权威安全认证】:</strong> 严格通过北美 ASTM-F963 与 CPSC 严苛玩具安全检测，配置加固地面地锚点与密闭防护安全网。
                                 </li>
                                 <li class="pdp-bullet">
-                                    <strong>All-Inclusive Accessory Package:</strong> Comes complete with heavy-duty ground anchor stakes, commercial repair patch kits, and an oversized storage duffle bag.
+                                    <strong>【开箱即玩全套配件】:</strong> 出厂标配重型地锚地钉、高韧性修补包与加厚加大便携收纳包，运输存放省心便捷。
                                 </li>
                                 <li class="pdp-bullet">
-                                    <strong>Year-Round Weather Resistance:</strong> UV-coated and waterproof exterior engineered to withstand outdoor sun exposure, rain, and snow.
+                                    <strong>【全天候防风防紫外线】:</strong> 外层防紫外线 UV 涂层与专业防水面料，有效抵御户外烈日曝晒与雨雪天气，经久耐用。
                                 </li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
-                <!-- Downstream: Seamless A+ Enhanced Brand Content -->
+                <!-- 下方：A+ 官方品牌长卷流 (绝对无缝拼合) -->
                 <div class="pdp-aplus-section">
-                    <div class="aplus-heading">From the manufacturer · A+ Enhanced Brand Content</div>
+                    <div class="aplus-heading">来自制造商 · A+ 官方品牌故事长卷</div>
                     <div class="aplus-flow">
                         ${(p.richContent && p.richContent.modules && p.richContent.modules.length > 0) ? p.richContent.modules.map(mod => `
                             <div class="aplus-slice">
-                                <img src="${mod.imageUrl}" alt="A+ Content" loading="lazy">
+                                <img src="${mod.imageUrl}" alt="A+ 详情切片" loading="lazy">
                             </div>
-                        `).join('') : '<div style="color:var(--text-muted); padding:60px; text-align:center;">Product Description & A+ Content Coming Soon</div>'}
+                        `).join('') : '<div style="color:var(--text-muted); padding:60px; text-align:center;">商品图纸与 A+ 正在上传中</div>'}
                     </div>
                 </div>
             `;
@@ -679,24 +678,24 @@
                 thumb.classList.toggle('active', idx === pdpActiveThumb);
             });
 
-            const currentImg = product.gallery[pdpActiveThumb] || { url: '', tag: 'View' };
+            const currentImg = product.gallery[pdpActiveThumb] || { url: '', tag: '主视角' };
             const stage = document.getElementById('pdpMainStage');
             if (stage) {
                 stage.innerHTML = `
                     <img src="${currentImg.url}" alt="${product.title}">
-                    <div class="pdp-stage-badge">${currentImg.tag || 'Hero View'}</div>
+                    <div class="pdp-stage-badge">${currentImg.tag || '主视角渲染'}</div>
                 `;
             }
         }
 
         function getCategoryShortName(key) {
             const map = {
-                'bouncers-slides': 'Bouncers & Slides',
-                'sports-games': 'Sports & Interactive',
-                'holiday-decor': 'Holiday Decor',
-                'aesthetic-bubble': 'Bubble Domes'
+                'bouncers-slides': '城堡跳滑与水滑梯',
+                'sports-games': '体育竞技与互动',
+                'holiday-decor': '圣诞冬季美陈',
+                'aesthetic-bubble': '网红露营泡泡屋'
             };
-            return map[key] || 'Commercial Inflatables';
+            return map[key] || '商用充气系列';
         }
 
         function getCategorySampleImg(key) {
