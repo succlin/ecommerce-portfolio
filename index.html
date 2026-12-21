@@ -128,8 +128,50 @@
             const currentGalleryItem = currentProduct.gallery[activeThumbIndex] || currentProduct.gallery[0];
 
             let html = `
-                <div class="rich-header">
-                    <span>详情页 / A+ 模块化全景流</span>
+        <div class="control-panel">
+            <div>
+                <label style="font-size: 0.85rem; color: var(--text-sub); margin-right: 10px;">选择作品:</label>
+                <select class="product-select" id="productSelect" onchange="handleProductChange(this.value)">
+                    ${filteredProducts.map(p => `<option value="${p.id}" ${p.id === currentProductId ? 'selected' : ''}>[${p.platform.toUpperCase()}] ${p.title}</option>`).join('')}
+                </select>
+            </div>
+            <div class="view-modes">
+                <button class="mode-btn ${isMobileView ? 'active' : ''}" onclick="toggleMobileView()">📱 手机仿真视图</button>
+                <button class="mode-btn ${isDesignerMode ? 'active' : ''}" onclick="toggleDesignerMode()">📐 设计师标注模式</button>
+            </div>
+        </div>
+
+        <div class="product-layout">
+            <div class="gallery-container">
+                <div class="thumbs-list">
+                    ${currentProduct.gallery.map((item, idx) => `
+                        <div class="thumb-item ${idx === activeThumbIndex ? 'active' : ''}" onclick="switchThumb(${idx})">
+                            <img src="${item.url}" alt="thumb">
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="main-stage">
+                    <img src="${currentGalleryItem.url}" alt="Main Image">
+                    <div class="image-tag-badge">${currentGalleryItem.tag}</div>
+                </div>
+            </div>
+
+            <div class="meta-info">
+                <h2>${currentProduct.title}</h2>
+                <div class="meta-tags">
+                    <span class="tag">平台: ${currentProduct.platform.toUpperCase()}</span>
+                    <span class="tag">类目: ${currentProduct.category}</span>
+                    ${currentProduct.tools.map(t => `<span class="tag" style="background:rgba(16,185,129,0.1); color:#34d399; border-color:rgba(16,185,129,0.2);">${t}</span>`).join('')}
+                </div>
+                <div class="caption-box" style="margin-top: 20px;">
+                    <strong>🎨 视窗焦点:</strong> ${currentGalleryItem.tag} — ${currentGalleryItem.caption || '精细化电商视觉表达'}
+                </div>
+            </div>
+        </div>
+
+        <div class="rich-section">
+            <div class="rich-header">
+                <span>详情页 / A+ 模块化全景流</span>
                     <span style="font-size: 0.8rem; color: var(--text-sub);">Type: ${currentProduct.richContent.type}</span>
                 </div>
                     <div class="rich-header">
