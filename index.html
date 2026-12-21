@@ -34,19 +34,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 亚马逊官方全站极简顶通导航 */
-        .amz-global-bar {
-            background: #000;
-            padding: 8px 36px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: var(--text-sub);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-        .amz-global-bar a { color: var(--amz-gold); text-decoration: none; margin-left: 12px; }
-        .amz-global-bar a:hover { text-decoration: underline; }
 
         /* 品牌旗舰店品牌认证栏 */
         .store-brand-bar {
@@ -361,53 +348,41 @@
 
         .loading { text-align: center; padding: 120px; color: var(--text-sub); font-size: 1rem; }
 
-        /* 底部定制版权徽标 (SODA-达) */
+        /* 底部极简克制版权徽标 */
         .site-footer {
             margin-top: 80px;
-            padding: 40px 20px 60px 20px;
+            padding: 36px 20px 50px 20px;
             text-align: center;
-            position: relative;
         }
         .footer-divider-glow {
-            width: 240px;
-            height: 1.5px;
-            margin: 0 auto 24px auto;
-            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), rgba(254, 189, 105, 0.6), rgba(248, 113, 113, 0.4), transparent);
-            border-radius: 2px;
+            width: 60px;
+            height: 1px;
+            margin: 0 auto 16px auto;
+            background: rgba(255, 255, 255, 0.1);
         }
         .footer-text {
-            font-size: 0.88rem;
-            letter-spacing: 0.14em;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
             display: inline-flex;
             align-items: center;
-            gap: 14px;
-            font-weight: 500;
+            gap: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
         }
         .footer-quote {
-            color: #b96b5e;
-            letter-spacing: 0.16em;
+            color: var(--text-sub);
         }
         .footer-sep {
-            color: rgba(255, 255, 255, 0.2);
-            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.15);
         }
         .footer-copy {
-            color: #8fa0b5;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            letter-spacing: 0.12em;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
 
-    <!-- 顶部状态栏 -->
-    <div class="amz-global-bar">
-        <span>Amazon.com 官方认证品牌旗舰店</span>
-        <div>
-            <span>正品认证保障</span>
-            <a href="javascript:void(0)" onclick="switchNav('home')">旗舰店首页</a>
-        </div>
-    </div>
+    <!-- 品牌旗舰店认证栏 --
 
     <!-- 品牌旗舰店认证栏 -->
     <header class="store-brand-bar">
