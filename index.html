@@ -490,30 +490,29 @@
             });
         }
 
-        // 严格锁定每个专区探测 3 张海报 (1.jpg, 2.jpg, 3.jpg)
+        // 实时探测 3 张海报 (1.jpg, 2.jpg, 3.jpg)，优先直读仓库海报
         async function getBannersForCategory(catKey) {
-            if (bannerCache[catKey]) return bannerCache[catKey];
-
-            // 严格探测 1.jpg, 2.jpg, 3.jpg
             const probeTasks = [1, 2, 3].map(i => checkImage(`assets/banners/${catKey}/${i}.jpg`));
             const results = await Promise.all(probeTasks);
             let valid = results.filter(Boolean);
 
-            // 确保严格达到 3 张：若本地尚未传齐 3 张，自动使用该品类优秀爆款首图填补至 3 张
-            if (valid.length < 3) {
-                const prods = (catKey === 'home') 
-                    ? allProducts 
-                    : allProducts.filter(p => p.categoryKey === catKey);
-                for (let p of prods) {
-                    if (valid.length >= 3) break;
-                    if (p.gallery && p.gallery[0] && !valid.includes(p.gallery[0].url)) {
-                        valid.push(p.gallery[0].url);
-                    }
+            // 只要仓库里成功读到了图片（比如刚上传的 1, 2, 3），直接精准输出！
+            if (valid.length > 0) {
+                return valid.slice(0, 3);
+            }
+
+            // 仅在完全没有海报时，才调取商品图保底
+            const prods = (catKey === 'home') 
+                ? allProducts 
+                : allProducts.filter(p => p.categoryKey === catKey);
+            for (let p of prods) {
+                if (valid.length >= 3) break;
+                if (p.gallery && p.gallery[0] && !valid.includes(p.gallery[0].url)) {
+                    valid.push(p.gallery[0].url);
                 }
             }
 
-            bannerCache[catKey] = valid.slice(0, 3);
-            return bannerCache[catKey];
+            return valid.slice(0, 3);
         }
 
         async function init() {
