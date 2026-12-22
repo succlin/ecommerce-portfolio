@@ -480,39 +480,9 @@
             }
         };
 
-        // 探测本地/仓库图片是否存在
-        function checkImage(url) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.onload = () => resolve(url);
-                img.onerror = () => resolve(null);
-                img.src = url;
-            });
-        }
-
-        // 实时探测 3 张海报 (1.jpg, 2.jpg, 3.jpg)，优先直读仓库海报
-        async function getBannersForCategory(catKey) {
-            const probeTasks = [1, 2, 3].map(i => checkImage(`assets/banners/${catKey}/${i}.jpg`));
-            const results = await Promise.all(probeTasks);
-            let valid = results.filter(Boolean);
-
-            // 只要仓库里成功读到了图片（比如刚上传的 1, 2, 3），直接精准输出！
-            if (valid.length > 0) {
-                return valid.slice(0, 3);
-            }
-
-            // 仅在完全没有海报时，才调取商品图保底
-            const prods = (catKey === 'home') 
-                ? allProducts 
-                : allProducts.filter(p => p.categoryKey === catKey);
-            for (let p of prods) {
-                if (valid.length >= 3) break;
-                if (p.gallery && p.gallery[0] && !valid.includes(p.gallery[0].url)) {
-                    valid.push(p.gallery[0].url);
-                }
-            }
-
-            return valid.slice(0, 3);
+        // 规范已统一：直接精准直读各专区 1.jpg, 2.jpg, 3.jpg，彻底杜绝探针误判与串图
+        function getBannersForCategory(catKey) {
+            return [1, 2, 3].map(i => `assets/banners/${catKey}/${i}.jpg`);
         }
 
         async function init() {
