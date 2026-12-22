@@ -461,8 +461,27 @@
         let activeBanners = [];
         const bannerCache = {};
 
-        // 单图存在性轻量探测
-        function checkImageExists(url) {
+        const categoryMeta = {
+            'bouncers-slides': {
+                name: '城堡跳滑与水滑梯专区',
+                desc: '商用加厚 0.55mm PVC 充气跳床、双滑道水上乐园及大型障碍冲关系列。'
+            },
+            'sports-games': {
+                name: '体育竞技与拓展互动专区',
+                desc: '充气足球飞镖靶、多用途排球场围挡、攀岩斜坡等拓展互动设备。'
+            },
+            'holiday-decor': {
+                name: '圣诞冬季与节日美陈专区',
+                desc: '巨型商用充气圣诞老人、发光雪人及全彩 LED 节日美陈亮化展品。'
+            },
+            'aesthetic-bubble': {
+                name: '网红观景与美学泡泡屋专区',
+                desc: '360° 高透商用泡泡屋，专为轻奢露营体验与商业场景打卡定制。'
+            }
+        };
+
+        // 探测本地/仓库图片是否存在
+        function checkImage(url) {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = () => resolve(url);
@@ -471,127 +490,201 @@
             });
         }
 
-        // 自动探测该类目下的 1.jpg, 2.jpg, 3.jpg... 并返回有效图片数组
+        // 智能探针：探测 1.jpg ~ 6.jpg 并缓存
         async function getBannersForCategory(catKey) {
             if (bannerCache[catKey]) return bannerCache[catKey];
 
-            // 并发探测 1.jpg ~ 6.jpg
-            const probeTasks = [1, 2, 3, 4, 5, 6].map(i => checkImageExists(`assets/banners/${catKey}/${i}.jpg`));
+            const probeTasks = [1, 2, 3, 4, 5, 6].map(i => checkImage(`assets/banners/${catKey}/${i}.jpg`));
             const results = await Promise.all(probeTasks);
-            const validUrls = results.filter(Boolean);
+            let valid = results.filter(Boolean);
 
-            // 防御机制：如果仓库对应类目还没放海报，智能回退至该类目的首个真实产品主图
-            if (validUrls.length === 0) {
+            // 防御回退：若海报文件夹尚未放置海报，优雅调用该品类第一个产品的首图
+            if (valid.length === 0) {
                 const fallbackProd = (catKey === 'home') 
                     ? allProducts[0] 
                     : allProducts.find(p => p.categoryKey === catKey);
                 if (fallbackProd && fallbackProd.gallery && fallbackProd.gallery[0]) {
-                    validUrls.push(fallbackProd.gallery[0].url);
+                    valid.push(fallbackProd.gallery[0].url);
                 }
             }
 
-            bannerCache[catKey] = validUrls;
-            return validUrls;
+            bannerCache[catKey] = valid;
+            return valid;
         }
 
-        // 渲染旗舰店首页与专区货架（全类目支持海报自动加载与轮播）
+        async function init() {
+            try {
+                const response = await fetch('./products.json');
+                allProducts = await response.json();
+                render();
+            } catch (e) {
+                document.getElementById('app').innerHTML = `
+                    <div class="loading" style="color:#ef4444;">
+                        <h3>⚠️ 旗舰店数据加载异常</h3>
+                        <p style="font-size:0.85rem; margin-top:8px;">${e.message}</p>
+                    </div>`;
+            }
+        }
+
+        function switchNav(tab) {
+            currentTab = tab;
+            currentPDPId = null;
+            pdpActiveThumb = 0;
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+            });
+
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openPDP(id) {
+            currentPDPId = id;
+            pdpActiveThumb = 0;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchPDPThumb(idx) {
+            pdpActiveThumb = idx;
+            renderPDPStageOnly();
+        }
+
+        async function render() {
+            const app = document.getElementById('app');
+
+            if (currentPDPId) {
+                const product = allProducts.find(p => p.id === currentPDPId) || allProducts[0];
+                renderPDP(app, product);
+                return;
+            }
+
+            await renderStorefront(app);
+        }
+
+        // 渲染旗舰店首页与专区货架
         async function renderStorefront(app) {
+            clearInterval(bannerTimer);
             const isHome = currentTab === 'home';
             const displayProducts = isHome 
                 ? allProducts 
                 : allProducts.filter(p => p.categoryKey === currentTab);
 
-            // 动态读取当前类目的海报列表
             activeBanners = await getBannersForCategory(currentTab);
             currentBannerIndex = 0;
 
-            let html = `
-                <!-- 1. 每个类目统一支持的纯图自适应海报轮播视窗 -->
-                <div class="store-hero-banner" id="heroBanner" onmouseenter="pauseBannerAutoPlay()" onmouseleave="startBannerAutoPlay()">
-                    ${activeBanners.map((imgUrl, idx) => `
-                        <div class="banner-slide ${idx === 0 ? 'active' : ''}">
-                            <img src="${imgUrl}" alt="Category Banner ${idx + 1}">
-                        </div>
-                    `).join('')}
+            // 构建海报切片 HTML
+            let bannerSlidesHtml = '';
+            activeBanners.forEach((imgUrl, idx) => {
+                bannerSlidesHtml += `
+                    <div class="banner-slide ${idx === 0 ? 'active' : ''}">
+                        <img src="${imgUrl}" alt="Banner ${idx + 1}">
+                    </div>
+                `;
+            });
 
-                    <!-- 仅当超过 1 张海报时显示切换控件 -->
-                    ${activeBanners.length > 1 ? `
-                        <div class="banner-arrow arrow-prev" onclick="prevBanner()">&larr;</div>
-                        <div class="banner-arrow arrow-next" onclick="nextBanner()">&rarr;</div>
-                        <div class="banner-dots">
-                            ${activeBanners.map((_, idx) => `
-                                <div class="dot ${idx === 0 ? 'active' : ''}" onclick="setBanner(${idx})"></div>
-                            `).join('')}
+            // 构建轮播控件 HTML（多于1张时显示）
+            let bannerControlsHtml = '';
+            if (activeBanners.length > 1) {
+                let dotsHtml = '';
+                activeBanners.forEach((_, idx) => {
+                    dotsHtml += `<div class="dot ${idx === 0 ? 'active' : ''}" onclick="setBanner(${idx})"></div>`;
+                });
+
+                bannerControlsHtml = `
+                    <div class="banner-arrow arrow-prev" onclick="prevBanner()">&larr;</div>
+                    <div class="banner-arrow arrow-next" onclick="nextBanner()">&rarr;</div>
+                    <div class="banner-dots">${dotsHtml}</div>
+                `;
+            }
+
+            // 构建商品卡片 HTML
+            let productGridHtml = '';
+            displayProducts.forEach(p => {
+                const mainThumb = (p.gallery && p.gallery[0]) ? p.gallery[0].url : '';
+                productGridHtml += `
+                    <div class="product-card" onclick="openPDP('${p.id}')">
+                        <div class="card-img-wrap">
+                            <img src="${mainThumb}" alt="${p.id}" loading="lazy">
                         </div>
-                    ` : ''}
+                        <div class="card-body">
+                            <h3 class="card-title">${p.id}</h3>
+                            <div class="card-rating">
+                                <span>★★★★★</span>
+                                <span>4.9</span>
+                                <span class="card-reviews">(1,420)</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 组装整体页面结构
+            app.innerHTML = `
+                <div class="store-hero-banner" id="heroBanner" onmouseenter="pauseBannerAutoPlay()" onmouseleave="startBannerAutoPlay()">
+                    ${bannerSlidesHtml}
+                    ${bannerControlsHtml}
                 </div>
 
-                <!-- 2. 商品陈列货架 -->
                 <div class="shelf-header">
-                    <h2 class="shelf-title">${isHome ? '热销在售推荐' : '在售产品款号'}</h2>
+                    <h2 class="shelf-title">${isHome ? '热销在售推荐' : getCategoryShortName(currentTab)}</h2>
                     <span class="shelf-count">共 ${displayProducts.length} 款产品在线</span>
                 </div>
 
                 <div class="product-grid">
-                    ${displayProducts.map((p, idx) => {
-                        const price = (499 + (idx * 110) % 700).toFixed(2);
-                        const reviews = 420 + (idx * 137) % 1800;
-                        const mainThumb = (p.gallery && p.gallery[0]) ? p.gallery[0].url : '';
-                        return `
-                        <div class="product-card" onclick="openPDP('${p.id}')">
-                            <div class="card-img-wrap">
-                                <img src="${mainThumb}" alt="${p.id}" loading="lazy">
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">${p.id}</h3>
-                                <div class="card-rating">
-                                    <span>★★★★★</span>
-                                    <span>4.9</span>
-                                    <span class="card-reviews">(${reviews})</span>
-                                </div>
-                                </div>
-                        </div>
-                        `;
-                    }).join('')}
+                    ${productGridHtml}
                 </div>
             `;
 
-            app.innerHTML = html;
             startBannerAutoPlay();
         }
 
-        // 渲染原生亚马逊 PDP 详情页（970px 间隔 A+）
+        // 渲染原生亚马逊详情页 (PDP)
         function renderPDP(app, p) {
             clearInterval(bannerTimer);
             if (pdpActiveThumb >= p.gallery.length) pdpActiveThumb = 0;
-            const currentImg = p.gallery[pdpActiveThumb] || { url: '', tag: '主视角' };
-            const price = (799.99).toFixed(2);
+            const currentImg = p.gallery[pdpActiveThumb] || { url: '', tag: '主图' };
 
-            let html = `
-                <!-- 返回店铺导航 -->
+            let thumbsHtml = '';
+            p.gallery.forEach((item, idx) => {
+                thumbsHtml += `
+                    <div class="pdp-thumb ${idx === pdpActiveThumb ? 'active' : ''}" onclick="switchPDPThumb(${idx})">
+                        <img src="${item.url}" alt="thumb-${idx}">
+                    </div>
+                `;
+            });
+
+            let aplusModulesHtml = '';
+            if (p.richContent && p.richContent.modules && p.richContent.modules.length > 0) {
+                p.richContent.modules.forEach(mod => {
+                    aplusModulesHtml += `
+                        <div class="aplus-module-block">
+                            <img src="${mod.imageUrl}" alt="A+ 模块展示" loading="lazy">
+                        </div>
+                    `;
+                });
+            } else {
+                aplusModulesHtml = '<div style="color:var(--text-muted); padding:60px; text-align:center;">商品图纸与 A+ 正在上传中</div>';
+            }
+
+            app.innerHTML = `
                 <div class="pdp-back-bar">
                     <button class="pdp-back-btn" onclick="switchNav('${p.categoryKey || 'home'}')">
                         &larr; 返回 ${getCategoryShortName(p.categoryKey)} 专区
                     </button>
                 </div>
 
-                <!-- 真实两栏 PDP 布局 -->
                 <div class="pdp-hero-layout">
-                    <!-- 左栏：1+6 相册与主视窗 -->
                     <div class="pdp-gallery-wrap">
                         <div class="pdp-thumbs-col">
-                            ${p.gallery.map((item, idx) => `
-                                <div class="pdp-thumb ${idx === pdpActiveThumb ? 'active' : ''}" onclick="switchPDPThumb(${idx})">
-                                    <img src="${item.url}" alt="thumb-${idx}">
-                                </div>
-                            `).join('')}
+                            ${thumbsHtml}
                         </div>
                         <div class="pdp-main-stage" id="pdpMainStage">
                             <img src="${currentImg.url}" alt="${p.title}">
                         </div>
                     </div>
 
-                    <!-- 右栏：核心卖点与转化要素 -->
                     <div class="pdp-info-col">
                         <a href="javascript:void(0)" onclick="switchNav('home')" class="pdp-store-link">访问 KING 品牌官方旗舰店</a>
                         <h1 class="pdp-title">${p.title}</h1>
@@ -603,14 +696,6 @@
                             <div class="choice-badge">Amazon's <span>Choice</span></div>
                         </div>
 
-                        <!-- 价格与现货服务 -->
-                        <div class="pdp-price-box">
-                            <div class="pdp-price"><sup>$</sup>${price}</div>
-                            <div class="pdp-delivery"><span class="prime-badge">prime</span> <strong>免费配送</strong> · 支持 30 天无忧售后保障</div>
-                            <div class="in-stock">现货在售 · 亚马逊自营物流发货</div>
-                        </div>
-
-                        <!-- 规格参数表 -->
                         <div class="pdp-specs-grid">
                             <div class="spec-item">产品款号: <strong>${p.id}</strong></div>
                             <div class="spec-item">安全标准: <strong>${p.compliance || 'ASTM-F963 & CPSC'}</strong></div>
@@ -618,7 +703,6 @@
                             <div class="spec-item">配套动力: <strong>950W 工业级防水风机</strong></div>
                         </div>
 
-                        <!-- 核心五点卖点描述 (About this item) -->
                         <div class="pdp-bullets-box">
                             <h3>关于该商品</h3>
                             <ul class="pdp-bullets-list">
@@ -642,22 +726,14 @@
                     </div>
                 </div>
 
-                <!-- 3. 亚马逊官方标准 970px A+ 模块流 (无杂音标题，保留 24px 标准缝隙) -->
                 <div class="pdp-aplus-wrapper">
                     <div class="aplus-standard-container">
-                        ${(p.richContent && p.richContent.modules && p.richContent.modules.length > 0) ? p.richContent.modules.map(mod => `
-                            <div class="aplus-module-block">
-                                <img src="${mod.imageUrl}" alt="A+ 模块展示" loading="lazy">
-                            </div>
-                        `).join('') : '<div style="color:var(--text-muted); padding:60px; text-align:center;">商品图纸与 A+ 正在上传中</div>'}
+                        ${aplusModulesHtml}
                     </div>
                 </div>
             `;
-
-            app.innerHTML = html;
         }
 
-        // 主图視窗单独更新
         function renderPDPStageOnly() {
             const product = allProducts.find(p => p.id === currentPDPId);
             if (!product) return;
@@ -669,26 +745,8 @@
             const currentImg = product.gallery[pdpActiveThumb] || { url: '', tag: '主视角' };
             const stage = document.getElementById('pdpMainStage');
             if (stage) {
-                stage.innerHTML = `
-                    <img src="${currentImg.url}" alt="${product.title}">
-                `;
+                stage.innerHTML = `<img src="${currentImg.url}" alt="${product.title}">`;
             }
-        }
-
-        // 店招轮播逻辑
-        function nextBanner() {
-            currentBannerIndex = (currentBannerIndex + 1) % storeBanners.length;
-            updateBannerUI();
-        }
-
-        function prevBanner() {
-            currentBannerIndex = (currentBannerIndex - 1 + storeBanners.length) % storeBanners.length;
-            updateBannerUI();
-        }
-
-        function setBanner(idx) {
-            currentBannerIndex = idx;
-            updateBannerUI();
         }
 
         function updateBannerUI() {
