@@ -111,15 +111,16 @@
 
         .container { max-width: 1320px; margin: 0 auto; padding: 24px 30px; }
 
-        /* ================= 1. 交互式店招模块 (Store Banner Carousel) ================= */
+        /* ================= 1. 纯图全景自适应店招海报视窗 ================= */
         .store-hero-banner {
             width: 100%;
-            height: 340px;
+            height: 360px;
             border-radius: 12px;
             border: 1px solid var(--card-border);
             position: relative;
             overflow: hidden;
             margin-bottom: 36px;
+            background: #000;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
         .banner-slide {
@@ -129,31 +130,66 @@
             top: 0;
             left: 0;
             opacity: 0;
-            transition: opacity 0.6s ease;
-            display: flex;
-            align-items: center;
-            padding: 0 60px;
-            background-size: cover;
-            background-position: center;
+            transition: opacity 0.7s ease;
+            z-index: 1;
         }
-        .banner-slide.active { opacity: 1; z-index: 2; }
-        .banner-mask { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,17,23,0.95) 0%, rgba(13,17,23,0.7) 45%, rgba(13,17,23,0.1) 100%); }
-        .banner-content { position: relative; z-index: 3; max-width: 600px; }
-        .banner-pill { display: inline-block; background: rgba(254,189,105,0.15); color: var(--amz-gold); border: 1px solid rgba(254,189,105,0.3); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 12px; letter-spacing: 0.05em; }
-        .banner-title { font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
-        .banner-desc { color: var(--text-sub); font-size: 0.92rem; line-height: 1.6; margin-bottom: 22px; }
-        .banner-btn { background: var(--amz-gold); color: #000; border: none; padding: 10px 26px; border-radius: 20px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-        .banner-btn:hover { background: #f3a847; }
+        .banner-slide.active { 
+            opacity: 1; 
+            z-index: 2; 
+        }
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
-        /* 店招轮播控制器 */
-        .banner-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.2s; }
-        .banner-arrow:hover { background: rgba(0,0,0,0.8); border-color: #fff; }
-        .arrow-prev { left: 16px; }
-        .arrow-next { right: 16px; }
-        .banner-dots { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
-        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
-        .dot.active { background: var(--amz-gold); width: 22px; border-radius: 4px; }
-
+        /* 极简轮播控制器 */
+        .banner-arrow { 
+            position: absolute; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            width: 44px; 
+            height: 44px; 
+            background: rgba(0,0,0,0.45); 
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15); 
+            color: #fff; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            z-index: 10; 
+            transition: all 0.2s; 
+            user-select: none;
+        }
+        .banner-arrow:hover { background: rgba(0,0,0,0.85); border-color: #fff; }
+        .arrow-prev { left: 18px; }
+        .arrow-next { right: 18px; }
+        .banner-dots { 
+            position: absolute; 
+            bottom: 16px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            display: flex; 
+            gap: 8px; 
+            z-index: 10; 
+        }
+        .dot { 
+            width: 8px; 
+            height: 8px; 
+            border-radius: 50%; 
+            background: rgba(255,255,255,0.35); 
+            cursor: pointer; 
+            transition: all 0.25s ease; 
+        }
+        .dot.active { 
+            background: #fff; 
+            width: 22px; 
+            border-radius: 4px; 
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
         /* 货架商品展台 */
         .shelf-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--card-border); }
         .shelf-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
@@ -422,151 +458,73 @@
         let pdpActiveThumb = 0;
         let currentBannerIndex = 0;
         let bannerTimer = null;
+        let activeBanners = [];
+        const bannerCache = {};
 
-        // 交互式店招轮播数据
-        const storeBanners = [
-            {
-                tag: "2025 品牌旗舰首发",
-                title: "商用级耐磨充气设备生态",
-                desc: "全线采用 0.55mm 加厚高密度夹网 PVC，严苛符合北美 ASTM-F963 安全合规，搭载大功率动力风机，为商业营运提供稳定回弹保障。",
-                btnText: "查看城堡滑梯系列",
-                targetTab: "bouncers-slides",
-                bgGradient: "radial-gradient(circle at 85% 50%, #1e293b 0%, #0d1117 80%)"
-            },
-            {
-                tag: "节日季现货大促",
-                title: "巨型商用充气圣诞美陈系列",
-                desc: "20英尺至33英尺超高视觉冲击力，高透光内置高亮 LED 光效，耐低温严寒抗风拉力设计，打造顶级节日客流地标。",
-                btnText: "浏览节日美陈专区",
-                targetTab: "holiday-decor",
-                bgGradient: "radial-gradient(circle at 85% 50%, #311313 0%, #0d1117 80%)"
-            },
-            {
-                tag: "轻奢露营 · 美学打卡",
-                title: "360° 全景高透光学级泡泡屋",
-                desc: "航天级高纯净耐磨透光 TPU 材质，多重抗风压门闸风道设计，商业户外营地与网红拍摄首选爆款。",
-                btnText: "探索泡泡屋专区",
-                targetTab: "aesthetic-bubble",
-                bgGradient: "radial-gradient(circle at 85% 50%, #152636 0%, #0d1117 80%)"
-            }
-        ];
-
-        const categoryMeta = {
-            'bouncers-slides': {
-                name: '城堡跳滑与水滑梯专区',
-                desc: '商用加厚 0.55mm PVC 充气跳床、双滑道水上乐园及大型障碍冲关系列。'
-            },
-            'sports-games': {
-                name: '体育竞技与拓展互动专区',
-                desc: '充气足球飞镖靶、多用途排球场围挡、攀岩斜坡等拓展互动设备。'
-            },
-            'holiday-decor': {
-                name: '圣诞冬季与节日美陈专区',
-                desc: '巨型商用充气圣诞老人、发光雪人及全彩 LED 节日美陈亮化展品。'
-            },
-            'aesthetic-bubble': {
-                name: '网红观景与美学泡泡屋专区',
-                desc: '360° 高透商用泡泡屋，专为轻奢露营体验与商业场景打卡定制。'
-            }
-        };
-
-        async function init() {
-            try {
-                const response = await fetch('./products.json');
-                allProducts = await response.json();
-                render();
-            } catch (e) {
-                document.getElementById('app').innerHTML = `
-                    <div class="loading" style="color:#ef4444;">
-                        <h3>⚠️ 旗舰店数据加载失败</h3>
-                        <p style="font-size:0.85rem; margin-top:8px;">${e.message}</p>
-                    </div>`;
-            }
-        }
-
-        function switchNav(tab) {
-            currentTab = tab;
-            currentPDPId = null;
-            pdpActiveThumb = 0;
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        // 单图存在性轻量探测
+        function checkImageExists(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(url);
+                img.onerror = () => resolve(null);
+                img.src = url;
             });
-
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function openPDP(id) {
-            currentPDPId = id;
-            pdpActiveThumb = 0;
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        // 自动探测该类目下的 1.jpg, 2.jpg, 3.jpg... 并返回有效图片数组
+        async function getBannersForCategory(catKey) {
+            if (bannerCache[catKey]) return bannerCache[catKey];
 
-        function switchPDPThumb(idx) {
-            pdpActiveThumb = idx;
-            renderPDPStageOnly();
-        }
+            // 并发探测 1.jpg ~ 6.jpg
+            const probeTasks = [1, 2, 3, 4, 5, 6].map(i => checkImageExists(`assets/banners/${catKey}/${i}.jpg`));
+            const results = await Promise.all(probeTasks);
+            const validUrls = results.filter(Boolean);
 
-        function render() {
-            const app = document.getElementById('app');
-
-            // 1. PDP 真实亚马逊详情页模式
-            if (currentPDPId) {
-                const product = allProducts.find(p => p.id === currentPDPId) || allProducts[0];
-                renderPDP(app, product);
-                return;
+            // 防御机制：如果仓库对应类目还没放海报，智能回退至该类目的首个真实产品主图
+            if (validUrls.length === 0) {
+                const fallbackProd = (catKey === 'home') 
+                    ? allProducts[0] 
+                    : allProducts.find(p => p.categoryKey === catKey);
+                if (fallbackProd && fallbackProd.gallery && fallbackProd.gallery[0]) {
+                    validUrls.push(fallbackProd.gallery[0].url);
+                }
             }
 
-            // 2. 旗舰店货架模式
-            renderStorefront(app);
+            bannerCache[catKey] = validUrls;
+            return validUrls;
         }
 
-        // 渲染旗舰店首页与专区货架
-        function renderStorefront(app) {
+        // 渲染旗舰店首页与专区货架（全类目支持海报自动加载与轮播）
+        async function renderStorefront(app) {
             const isHome = currentTab === 'home';
             const displayProducts = isHome 
                 ? allProducts 
                 : allProducts.filter(p => p.categoryKey === currentTab);
 
+            // 动态读取当前类目的海报列表
+            activeBanners = await getBannersForCategory(currentTab);
+            currentBannerIndex = 0;
+
             let html = `
-                <!-- 1. 交互式品牌店招模块 (Banner Carousel - 仅首页显示) -->
-                ${isHome ? `
-                <div class="store-hero-banner" id="heroBanner">
-                    ${storeBanners.map((b, idx) => `
-                        <div class="banner-slide ${idx === currentBannerIndex ? 'active' : ''}" style="background-image:${b.bgGradient};">
-                            <div class="banner-mask"></div>
-                            <div class="banner-content">
-                                <span class="banner-pill">${b.tag}</span>
-                                <h2 class="banner-title">${b.title}</h2>
-                                <p class="banner-desc">${b.desc}</p>
-                                <button class="banner-btn" onclick="switchNav('${b.targetTab}')">${b.btnText}</button>
-                            </div>
+                <!-- 1. 每个类目统一支持的纯图自适应海报轮播视窗 -->
+                <div class="store-hero-banner" id="heroBanner" onmouseenter="pauseBannerAutoPlay()" onmouseleave="startBannerAutoPlay()">
+                    ${activeBanners.map((imgUrl, idx) => `
+                        <div class="banner-slide ${idx === 0 ? 'active' : ''}">
+                            <img src="${imgUrl}" alt="Category Banner ${idx + 1}">
                         </div>
                     `).join('')}
 
-                    <!-- 交互轮播箭头与圆点 -->
-                    <div class="banner-arrow arrow-prev" onclick="prevBanner()">&larr;</div>
-                    <div class="banner-arrow arrow-next" onclick="nextBanner()">&rarr;</div>
-                    <div class="banner-dots">
-                        ${storeBanners.map((_, idx) => `
-                            <div class="dot ${idx === currentBannerIndex ? 'active' : ''}" onclick="setBanner(${idx})"></div>
-                        `).join('')}
-                    </div>
-                </div>
-                ` : `
-                <!-- 分类专区顶通横幅 -->
-                <div class="store-hero-banner" style="height: 220px; margin-bottom: 28px;">
-                    <div class="banner-slide active" style="background: radial-gradient(circle at 85% 50%, #1e293b 0%, #0d1117 80%);">
-                        <div class="banner-content">
-                            <span class="banner-pill">官方正品货架</span>
-                            <h2 class="banner-title" style="font-size: 1.8rem;">${categoryMeta[currentTab] ? categoryMeta[currentTab].name : '专区产品'}</h2>
-                            <p class="banner-desc" style="margin-bottom:0;">${categoryMeta[currentTab] ? categoryMeta[currentTab].desc : ''}</p>
+                    <!-- 仅当超过 1 张海报时显示切换控件 -->
+                    ${activeBanners.length > 1 ? `
+                        <div class="banner-arrow arrow-prev" onclick="prevBanner()">&larr;</div>
+                        <div class="banner-arrow arrow-next" onclick="nextBanner()">&rarr;</div>
+                        <div class="banner-dots">
+                            ${activeBanners.map((_, idx) => `
+                                <div class="dot ${idx === 0 ? 'active' : ''}" onclick="setBanner(${idx})"></div>
+                            `).join('')}
                         </div>
-                    </div>
+                    ` : ''}
                 </div>
-                `}
 
                 <!-- 2. 商品陈列货架 -->
                 <div class="shelf-header">
@@ -742,11 +700,34 @@
             });
         }
 
+        function nextBanner() {
+            if (activeBanners.length <= 1) return;
+            currentBannerIndex = (currentBannerIndex + 1) % activeBanners.length;
+            updateBannerUI();
+        }
+
+        function prevBanner() {
+            if (activeBanners.length <= 1) return;
+            currentBannerIndex = (currentBannerIndex - 1 + activeBanners.length) % activeBanners.length;
+            updateBannerUI();
+        }
+
+        function setBanner(idx) {
+            currentBannerIndex = idx;
+            updateBannerUI();
+        }
+
         function startBannerAutoPlay() {
             clearInterval(bannerTimer);
-            bannerTimer = setInterval(() => {
-                nextBanner();
-            }, 6000);
+            if (activeBanners.length > 1) {
+                bannerTimer = setInterval(() => {
+                    nextBanner();
+                }, 5000);
+            }
+        }
+
+        function pauseBannerAutoPlay() {
+            clearInterval(bannerTimer);
         }
 
         function getCategoryShortName(key) {
