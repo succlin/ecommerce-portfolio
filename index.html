@@ -480,9 +480,9 @@
             }
         };
 
-        // 规范已统一：直接精准直读各专区 1.jpg, 2.jpg, 3.jpg，彻底杜绝探针误判与串图
+        // 采用标准明确相对路径 ./assets/banners/，彻底规避浏览器路径解析偶发异常
         function getBannersForCategory(catKey) {
-            return [1, 2, 3].map(i => `assets/banners/${catKey}/${i}.jpg`);
+            return [1, 2, 3].map(i => `./assets/banners/${catKey}/${i}.jpg`);
         }
 
         async function init() {
