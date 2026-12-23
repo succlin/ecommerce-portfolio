@@ -331,55 +331,35 @@
         .pdp-bullet::before { content: '•'; position: absolute; left: 4px; color: var(--amz-gold); font-size: 1.1rem; top: -1px; }
         .pdp-bullet strong { color: #fff; }
 
-        /* ================= 3. 亚马逊官方标准 970px A+ 模块流 (有标准缝隙) ================= */
+        /* ================= 3. 全平台自适应详情长图流 (无缝兼容独立站/沃尔玛/亚马逊/eBay) ================= */
         .pdp-aplus-wrapper { 
             width: 100%; 
             margin-top: 50px; 
             padding-top: 40px; 
             border-top: 1px solid var(--card-border); 
         }
-        .aplus-brand-header {
-            max-width: 970px;
-            margin: 0 auto 24px auto;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #fff;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--card-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .aplus-brand-header span:last-child {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-
-        /* 严格采用 970px 亚马逊 A+ 标准宽度，切片之间保留 24px 标准模块间距 */
         .aplus-standard-container {
-            max-width: 970px;
+            width: 100%;
+            max-width: 1280px; /* 弹性上限，完美贴合独立站宽屏画卷与亚马逊A+ */
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 24px; /* 亚马逊官方标准模块垂直间隔 */
+            gap: 24px;
+            align-items: center;
         }
         .aplus-module-block {
             width: 100%;
-            background: #000;
-            border-radius: 8px;
+            background: transparent;
+            border-radius: 10px;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-            transition: transform 0.2s ease;
-        }
-        .aplus-module-block:hover {
-            border-color: rgba(255,255,255,0.18);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.5);
         }
         .aplus-module-block img {
             width: 100%;
+            height: auto; /* 核心：彻底解除高度约束，按原图真实比例等比自适应 */
             display: block;
-            object-fit: cover;
+            object-fit: contain; /* 核心：严禁裁切，确保每张切片细节与文案百分百完整呈现 */
         }
 
         .loading { text-align: center; padding: 120px; color: var(--text-sub); font-size: 1rem; }
